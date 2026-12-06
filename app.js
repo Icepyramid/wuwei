@@ -131,14 +131,21 @@
     const titleEl = readerBodyEl.querySelector(".reader-chapter-title");
     const metaEl = readerBodyEl.querySelector(".reader-chapter-meta");
     const proseEl = readerBodyEl.querySelector(".reader-prose");
-    if (titleEl) EXCERPTS[activeExcerptKey].title = titleEl.innerText.trim();
-    if (metaEl) EXCERPTS[activeExcerptKey].meta = metaEl.innerText.trim();
+    if (titleEl) EXCERPTS[activeExcerptKey].title = titleEl.textContent.trim();
+    if (metaEl) EXCERPTS[activeExcerptKey].meta = metaEl.textContent.trim();
     if (proseEl) {
-      const rawLines = proseEl.innerText
-        .split(/\n+/)
-        .map((s) => s.trim())
+      const paras = Array.from(proseEl.querySelectorAll("p"))
+        .map((p) => p.textContent.trim())
         .filter(Boolean);
-      if (rawLines.length) EXCERPTS[activeExcerptKey].paragraphs = rawLines;
+      if (paras.length) {
+        EXCERPTS[activeExcerptKey].paragraphs = paras;
+      } else {
+        const rawLines = proseEl.innerText
+          .split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (rawLines.length) EXCERPTS[activeExcerptKey].paragraphs = rawLines;
+      }
     }
   }
 
@@ -320,7 +327,7 @@
   /* ------------------------------------------------------------------------
      5. Inline Text Editing + Persistence (content-overrides.json)
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "wuwei_portfolio_overrides_v2";
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v3";
   const EDITABLE_SELECTOR = [
     "main h1",
     "main h2",
@@ -801,7 +808,7 @@
   /* ------------------------------------------------------------------------
      7. Topic-Based View Switching & Easter Egg Toggle
      ------------------------------------------------------------------------ */
-  const VALID_TOPICS = ["home", "winter-whispered", "fragile-world", "before-www"];
+  const VALID_TOPICS = ["home", "fragile-world", "before-www"];
   const topicViews = document.querySelectorAll("[data-topic-view]");
   const topicNavLinks = document.querySelectorAll(".nav-links [data-topic-link]");
 
@@ -842,10 +849,10 @@
 
   function resolveTopicFromHash() {
     const hash = (window.location.hash || "").replace(/^#/, "");
-    if (!hash || hash === "top" || hash === "home" || hash === "about") {
-      activateTopic("home", hash === "about" ? "about" : null, false);
-    } else if (hash === "winter-whispered" || hash === "reader") {
-      activateTopic("winter-whispered", hash === "reader" ? "reader" : null, false);
+    if (!hash || hash === "top" || hash === "home") {
+      activateTopic("home", null, false);
+    } else if (hash === "about" || hash === "winter-whispered" || hash === "reader") {
+      activateTopic("home", hash, false);
     } else if (hash === "fragile-world" || hash.startsWith("fw-stage-")) {
       activateTopic("fragile-world", hash.startsWith("fw-stage-") ? hash : null, false);
     } else if (hash === "before-www") {

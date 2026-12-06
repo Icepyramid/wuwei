@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -25,12 +25,10 @@
         <span class="brand-cn">吴为</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#home" class="is-active" data-topic-link="home">Home</a>
-        <a href="#winter-whispered" data-topic-link="winter-whispered">Where Winter Whispered</a>
-        <a href="#fragile-world" data-topic-link="fragile-world">Fragile World</a>
-        <a href="#before-www" data-topic-link="before-www">Before WWW</a>
+        <a href="#home" class="is-active" data-topic-link="home">Home &amp; Story</a>
+        <a href="#before-www" data-topic-link="before-www">Before Works</a>
+        <a href="#fragile-world" data-topic-link="fragile-world">After Works</a>
       </nav>
-      <a href="#reader" class="nav-cta" data-topic-link="winter-whispered" data-scroll-target="reader">Read Excerpts</a>
     </div>
   </header>
 
@@ -53,7 +51,7 @@
               Godot digital game, even though I don’t come from a coding background.
             </p>
             <div class="hero-actions">
-              <a href="#winter-whispered" class="btn btn-primary" data-topic-link="winter-whispered">Enter Where Winter Whispered</a>
+              <a href="#winter-whispered" class="btn btn-primary" data-topic-link="home" data-scroll-target="winter-whispered">Enter Where Winter Whispered</a>
               <a href="#fragile-world" class="btn btn-secondary" data-topic-link="fragile-world">Explore Fragile World</a>
             </div>
             <div class="hero-facts">
@@ -74,7 +72,7 @@
 
           <!-- Story-Centered Flagship Cards -->
           <aside class="hero-showcase" aria-label="Featured works">
-            <a href="#winter-whispered" class="showcase-card showcase-card--winter" data-topic-link="winter-whispered">
+            <a href="#winter-whispered" class="showcase-card showcase-card--winter" data-topic-link="home" data-scroll-target="winter-whispered">
               <div class="showcase-thumb">
                 <img
                   id="hero-www-thumb"
@@ -155,12 +153,11 @@
           </div>
         </div>
       </section>
-    </div>
 
-    <!-- ====================================================================
-         TOPIC VIEW: WHERE WINTER WHISPERED
-         ==================================================================== -->
-    <section id="winter-whispered" class="section section--winter topic-view" data-topic-view="winter-whispered">
+      <!-- ====================================================================
+           CENTERPIECE: WHERE WINTER WHISPERED (PART OF HOME)
+           ==================================================================== -->
+      <section id="winter-whispered" class="section section--winter">
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title">Where Winter Whispered</h2>
@@ -328,14 +325,30 @@
             <span id="reader-scroll-hint">Scrollable chapter view</span>
           </div>
         </div>
+
+        <!-- Branch Into Before Works & After Works -->
+        <div class="branch-nav reveal" aria-label="Explore works before and after Where Winter Whispered">
+          <a href="#before-www" class="branch-card branch-card--before" data-topic-link="before-www">
+            <span class="branch-dir">&larr; Before Works</span>
+            <h3>Before Where Winter Whispered</h3>
+            <p>Earlier stories, creative experiments, and travel reflections that led into this world.</p>
+          </a>
+          <a href="#fragile-world" class="branch-card branch-card--after" data-topic-link="fragile-world">
+            <span class="branch-dir">After Works &rarr;</span>
+            <h3>Fragile World (千行彰) &amp; Beyond</h3>
+            <p>Secret Chapter 2.5—from cardboard board game to registered studio, Godot game, and a hidden jam Easter egg.</p>
+          </a>
+        </div>
       </div>
     </section>
+    </div>
 
     <!-- ====================================================================
-         TOPIC VIEW: FRAGILE WORLD (SECRET CHAPTER 2.5)
+         TOPIC VIEW: AFTER WORKS — FRAGILE WORLD (SECRET CHAPTER 2.5)
          ==================================================================== -->
     <section id="fragile-world" class="section section--alt topic-view" data-topic-view="fragile-world">
       <div class="container">
+        <a href="#home" class="topic-back" data-topic-link="home">&larr; Back to Home &amp; Where Winter Whispered</a>
         <div class="section-header reveal">
           <h2 class="section-title">Fragile World (千行彰) &mdash; Secret Chapter 2.5</h2>
           <p class="section-subtitle">
@@ -365,31 +378,43 @@
             <span class="media-caption-float">Click any image on this page to zoom</span>
           </div>
 
-          <!-- Playable Builds Download Card (Ready to link later) -->
+          <!-- Playable Builds Download Card -->
           <div class="download-card">
             <div>
               <h3>Try Fragile World</h3>
               <p>
-                Playable builds exported from Godot 4.7 for Windows and macOS (Apple Silicon &amp; Intel) will be
-                linked here as downloadable <code>.zip</code> packages once the public demo links are ready.
+                Download playable builds exported from Godot 4.7 for Windows and macOS (Apple Silicon &amp; Intel)
+                as standalone <code>.zip</code> packages.
               </p>
             </div>
 
             <div class="download-list">
-              <div class="download-slot" aria-disabled="true">
+              <a
+                id="fw-download-windows"
+                class="download-slot download-slot--live"
+                href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.Windows.zip"
+                download
+                rel="noopener"
+              >
                 <div>
                   <strong>Windows Build</strong>
-                  <span>Godot 4.7 &middot; Windows x64 (.zip)</span>
+                  <span>Godot 4.7 &middot; Windows x64 (.zip &middot; ~185 MB)</span>
                 </div>
-                <span class="download-badge">Coming soon</span>
-              </div>
-              <div class="download-slot" aria-disabled="true">
+                <span class="download-badge download-badge--live">Download .zip &darr;</span>
+              </a>
+              <a
+                id="fw-download-macos"
+                class="download-slot download-slot--live"
+                href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.macOS.zip"
+                download
+                rel="noopener"
+              >
                 <div>
                   <strong>macOS Build</strong>
-                  <span>Godot 4.7 &middot; Universal Apple Silicon &amp; Intel (.zip)</span>
+                  <span>Godot 4.7 &middot; Universal Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
                 </div>
-                <span class="download-badge">Coming soon</span>
-              </div>
+                <span class="download-badge download-badge--live">Download .zip &darr;</span>
+              </a>
             </div>
 
             <p class="download-footnote">
@@ -637,7 +662,7 @@
                 <p>
                   Built for <strong>Epic Games’ 2026 AI MegaJam</strong> around the official theme
                   <strong>“Director’s Cut”</strong>, in remote GitHub collaboration with my friend James—each of us
-                  directing AI coding tools inside Unreal Engine 5.8 (C++) without hand-coding.
+                  directing AI coding tools inside Unreal Engine 5.8 (C++) without hand-coding (as required) within 4 days.
                 </p>
                 <p>
                   Instead of making a literal film-editing game, I flipped <em>Director’s Cut</em> into a
@@ -656,9 +681,17 @@
                 <div class="easter-egg-download">
                   <div>
                     <strong>God Said Cut, Amen! &mdash; Windows Build</strong>
-                    <span>Unreal Engine 5.8 &middot; <code>God said cut Amen 12.6.26.zip</code></span>
+                    <span>Unreal Engine 5.8 &middot; <code>God said cut Amen 12.6.26.zip</code> (439 MB)</span>
                   </div>
-                  <span class="easter-egg-pill">Download link coming soon</span>
+                  <a
+                    id="gsca-download-link"
+                    class="easter-egg-dl-btn"
+                    href="https://github.com/Icepyramid/wuwei/releases/download/gsca-2026-12-06/God.said.cut.Amen.12.6.26.zip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download Windows (.zip) &darr;
+                  </a>
                 </div>
               </div>
 
@@ -701,6 +734,7 @@
          ==================================================================== -->
     <section id="before-www" class="section topic-view" data-topic-view="before-www">
       <div class="container">
+        <a href="#home" class="topic-back" data-topic-link="home">&larr; Back to Home &amp; Where Winter Whispered</a>
         <div class="section-header reveal">
           <h2 class="section-title">Before Where Winter Whispered</h2>
           <p class="section-subtitle">
@@ -758,10 +792,9 @@
         </p>
       </div>
       <div class="footer-links">
-        <a href="#home" data-topic-link="home">Home</a>
-        <a href="#winter-whispered" data-topic-link="winter-whispered">Where Winter Whispered</a>
-        <a href="#fragile-world" data-topic-link="fragile-world">Fragile World</a>
-        <a href="#before-www" data-topic-link="before-www">Before WWW</a>
+        <a href="#home" data-topic-link="home">Home &amp; Story</a>
+        <a href="#before-www" data-topic-link="before-www">Before Works</a>
+        <a href="#fragile-world" data-topic-link="fragile-world">After Works</a>
       </div>
     </div>
   </footer>
@@ -773,6 +806,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

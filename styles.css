@@ -1925,3 +1925,139 @@ body.is-editing .reader-card [data-editable="true"]:focus {
     padding: 1.45rem;
   }
 }
+
+/* ==========================================================================
+   Branch Navigation (Home & WWW -> Before Works / After Works) & Live Downloads
+   ========================================================================== */
+
+.branch-nav {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.branch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.75rem 1.9rem;
+  border-radius: var(--radius-lg);
+  background: var(--winter-surface);
+  border: 1px solid var(--winter-border);
+  color: var(--winter-ink);
+  transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.branch-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--winter-frost);
+  background: var(--winter-surface-2);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.branch-card--after:hover {
+  border-color: var(--winter-ember);
+}
+
+.branch-dir {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--winter-frost);
+}
+
+.branch-card--after .branch-dir {
+  color: var(--winter-ember);
+}
+
+.branch-card h3 {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.branch-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--winter-soft);
+  line-height: 1.6;
+}
+
+.topic-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.topic-back:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  transform: translateX(-2px);
+}
+
+.download-slot--live {
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.download-slot--live:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-terra);
+  box-shadow: var(--shadow-soft);
+}
+
+.download-slot .download-badge--live {
+  background: var(--accent-terra);
+  color: #fff;
+  font-weight: 600;
+}
+
+.download-slot--live:hover .download-badge--live {
+  background: #b55434;
+}
+
+.easter-egg-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #f4c675;
+  color: #140f24;
+  white-space: nowrap;
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.easter-egg-dl-btn:hover {
+  background: #ffe0a3;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(244, 198, 117, 0.25);
+}
+
+@media (max-width: 760px) {
+  .branch-nav {
+    grid-template-columns: 1fr;
+  }
+}
