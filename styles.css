@@ -2144,6 +2144,11 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   padding: 0.55rem;
 }
 
+.media-frame--contain-slate img {
+  object-fit: contain;
+  background: #36415c;
+}
+
 .media-frame--span2 {
   grid-column: 1 / -1;
 }
