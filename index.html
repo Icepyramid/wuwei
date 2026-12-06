@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -368,6 +368,17 @@
           </blockquote>
         </div>
 
+        <!-- Opening Showcase Visual (Separated from Playable Demo Downloads) -->
+        <div class="fw-showcase-banner reveal">
+          <div class="fw-banner-media fw-banner-media--contain" data-lightbox-src="assets/fw-godot-capsule.jpg" data-lightbox-caption="Fragile World digital showcase — modular country tiles, colored route lines, legal move highlights, and vine-locked rotation states.">
+            <img
+              src="assets/fw-godot-capsule.jpg"
+              alt="Fragile World digital showcase showing modular country tiles and colored routes"
+            />
+            <span class="media-caption-float">Click any image on this page to zoom</span>
+          </div>
+        </div>
+
         <!-- Why It Is Special & How It Is Devised (4 Pillars from Pitch Deck) -->
         <div class="pillars-grid reveal">
           <div class="pillar-card">
@@ -692,60 +703,49 @@
           </article>
         </div>
 
-        <!-- Playable Demo Banner + Download Card -->
-        <div id="fw-demo" class="fw-hero-banner reveal">
-          <div class="fw-banner-media fw-banner-media--contain" data-lightbox-src="assets/fw-godot-capsule.jpg" data-lightbox-caption="Fragile World digital showcase — modular country tiles, colored route lines, legal move highlights, and vine-locked rotation states.">
-            <img
-              src="assets/fw-godot-capsule.jpg"
-              alt="Fragile World digital showcase showing modular country tiles and colored routes"
-            />
-            <span class="media-caption-float">Click any image on this page to zoom</span>
-          </div>
-
-          <!-- Playable Builds Download Card -->
-          <div class="download-card">
-            <div>
-              <h3>Try the Fragile World Demo</h3>
-              <p>
-                <em>Fragile World</em> is not a finished release yet—it is an actively developing playable demo,
-                with art and music polish still underway as this site is being made, so you may encounter
-                occasional bugs. Download the current desktop demo below to try it early.
-              </p>
-            </div>
-
-            <div class="download-list">
-              <a
-                id="fw-download-windows"
-                class="download-slot download-slot--live"
-                href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.Windows.zip"
-                download
-                rel="noopener"
-              >
-                <div>
-                  <strong>Windows Demo Build</strong>
-                  <span>Work-in-progress demo &middot; Windows x64 (.zip &middot; ~185 MB)</span>
-                </div>
-                <span class="download-badge download-badge--live">Download .zip &darr;</span>
-              </a>
-              <a
-                id="fw-download-macos"
-                class="download-slot download-slot--live"
-                href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.macOS.zip"
-                download
-                rel="noopener"
-              >
-                <div>
-                  <strong>macOS Demo Build</strong>
-                  <span>Work-in-progress demo &middot; Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
-                </div>
-                <span class="download-badge download-badge--live">Download .zip &darr;</span>
-              </a>
-            </div>
-
-            <p class="download-footnote">
-              Includes local play, self-play trained AI opponents, and room-code online play. Art, music, and bug fixes are actively ongoing.
+        <!-- Playable Demo Download Card (Beneath the AI Story) -->
+        <div id="fw-demo" class="download-card download-card--wide reveal">
+          <div>
+            <h3>Try the Fragile World Demo</h3>
+            <p>
+              <em>Fragile World</em> is not a finished release yet—it is an actively developing playable demo,
+              with art and music polish still underway as this site is being made, so you may encounter
+              occasional bugs. Download the current desktop demo below to try it early.
             </p>
           </div>
+
+          <div class="download-list download-list--row">
+            <a
+              id="fw-download-windows"
+              class="download-slot download-slot--live"
+              href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.Windows.zip"
+              download
+              rel="noopener"
+            >
+              <div>
+                <strong>Windows Demo Build</strong>
+                <span>Work-in-progress demo &middot; Windows x64 (.zip &middot; ~185 MB)</span>
+              </div>
+              <span class="download-badge download-badge--live">Download .zip &darr;</span>
+            </a>
+            <a
+              id="fw-download-macos"
+              class="download-slot download-slot--live"
+              href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.macOS.zip"
+              download
+              rel="noopener"
+            >
+              <div>
+                <strong>macOS Demo Build</strong>
+                <span>Work-in-progress demo &middot; Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
+              </div>
+              <span class="download-badge download-badge--live">Download .zip &darr;</span>
+            </a>
+          </div>
+
+          <p class="download-footnote">
+            Includes local play, self-play trained AI opponents, and room-code online play. Art, music, and bug fixes are actively ongoing.
+          </p>
         </div>
 
         <!-- EASTER EGG: GOD SAID CUT, AMEN! (2026 EPIC AI MEGAJAM) -->
