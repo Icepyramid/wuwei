@@ -593,9 +593,8 @@
               <span class="stage-tag stage-tag--blue">Behind the Scenes &middot; Training the AI</span>
               <h3>Why Chess AI Wasn’t Enough—And How We Trained a Mind for Hidden Information</h3>
               <p>
-                One of the hardest—and most unexpectedly revealing—chapters of building the digital demo was
-                trying to create an AI opponent that could genuinely challenge human players without cheating.
-                Click any chapter below to read at your own pace.
+                Teaching a computer to play a game where nobody tells the truth turned out to be wildly harder—and
+                funnier—than expected. Click any chapter below.
               </p>
             </div>
 
@@ -604,18 +603,16 @@
                 <summary class="ai-step-summary">
                   <div class="ai-step-heading">
                     <span class="ai-step-num">01 &middot; The Moment I Beat My Own AI</span>
-                    <h4>“Pick France instead—because it’s less obvious of his motive.”</h4>
+                    <h4>“Pick France instead—he won’t see it coming.”</h4>
                   </div>
                   <span class="ai-step-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="ai-step-body">
                   <p>
-                    Our earliest AI worked like classic chess engines: a table of hand-tuned number weights scoring
-                    every move. When I played against it, I kept beating it—not because its math was wrong, but
-                    because it was <em>readable</em>. Unlike chess or Go, where everything is visible on the board,
-                    <em>Fragile World</em> is a hidden-information game closer to poker: a “strong” move becomes a
-                    weak move the moment your opponent can predict your motive. That led to the turning-point
-                    question: how do we stop hand-feeding human assumptions and let the AI discover strategy on its own?
+                    Our first AI worked like an old chess bot: hand-picked math weights scoring every move. So I sat
+                    down and kept beating it—because it played like a terrible poker player showing its whole hand. In
+                    a hidden-information game, the “smartest” move is actually dumb the second your opponent can read
+                    your motive. We had to stop spoon-feeding it human rules and let it learn on its own.
                   </p>
                 </div>
               </details>
@@ -624,18 +621,17 @@
                 <summary class="ai-step-summary">
                   <div class="ai-step-heading">
                     <span class="ai-step-num">02 &middot; Breaking the Speed Wall</span>
-                    <h4>From 40 Seconds per Match Down to Milliseconds</h4>
+                    <h4>40 Seconds a Game? No Thanks—Make It Milliseconds</h4>
                   </div>
                   <span class="ai-step-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="ai-step-body">
                   <p>
-                    Real self-play learning requires tens of thousands of matches, but running games inside the
-                    visual engine dragged along graphics, text, and animations—taking roughly <strong>40 seconds per
-                    game</strong>, making serious learning impossible. So we extracted the entire rulebook into a
-                    pure, stripped-down simulation core with zero graphics and verified it move-for-move against the
-                    real game across thousands of state checks with zero mismatches. Suddenly a match took
-                    <strong>milliseconds</strong>—turning a year of training into an afternoon on a single computer.
+                    Self-play needs tens of thousands of matches, but running them inside the real game dragged along
+                    all the art and animations—<strong>40 seconds per match</strong>, which meant waiting over a year
+                    to train anything. So we ripped out the graphics and built a bare-bones simulation core verified
+                    move-for-move against the real rules. Suddenly a match took <strong>milliseconds</strong>,
+                    shrinking a year of homework into one afternoon.
                   </p>
                 </div>
               </details>
@@ -643,20 +639,18 @@
               <details class="ai-step">
                 <summary class="ai-step-summary">
                   <div class="ai-step-heading">
-                    <span class="ai-step-num">03 &middot; Obstacle 1: A Different Board Every Match</span>
-                    <h4>266 Billion Distinct Boards—Even After Symmetry</h4>
+                    <span class="ai-step-num">03 &middot; Obstacle 1: A Brand-New Board Every Match</span>
+                    <h4>266 Billion Boards (And About 350 Years Too Slow)</h4>
                   </div>
                   <span class="ai-step-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="ai-step-body">
                   <p>
-                    Simply copying AlphaZero wasn’t enough. Chess and Go are played on one fixed board, so an AI can
-                    memorize recurring patterns over millions of games. <em>Fragile World</em> deals a brand-new map
-                    every match: roughly <strong>2.13 trillion</strong> legal opening layouts. Even after folding away
-                    board rotations, reflections, and color symmetry, around <strong>266 billion</strong> distinct
-                    boards remain. Across all our training runs, the AI almost never saw the exact same situation
-                    twice—and even at raw speed, playing just two games on every board would take roughly
-                    <strong>350+ years</strong>. Memorizing all boards was mathematically impossible.
+                    Chess and Go cheat—they use the exact same board every single time. <em>Fragile World</em> deals a
+                    fresh map every match: <strong>2.13 trillion</strong> legal setups, and still <strong>266
+                    billion</strong> distinct boards even after folding away rotations, reflections, and color swaps.
+                    Across all our training, the AI almost never saw the same situation twice. Playing just two
+                    practice games on every board would take <strong>350+ years</strong>—even I’m not that patient.
                   </p>
                 </div>
               </details>
@@ -665,19 +659,17 @@
                 <summary class="ai-step-summary">
                   <div class="ai-step-heading">
                     <span class="ai-step-num">04 &middot; Obstacle 2: Multi-Step Turns &amp; Two Heads</span>
-                    <h4>Why Wide Chess-Style Search Went Blind</h4>
+                    <h4>Why a Chess-Style Brain Went Cross-Eyed</h4>
                   </div>
                   <span class="ai-step-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="ai-step-body">
                   <p>
-                    We trained the neural network with <strong>two heads</strong>: one judging <em>who is winning</em>
-                    and one choosing <em>the best move here</em>. Yet unlike chess’s single move per turn, a single
-                    turn in <em>Fragile World</em> can chain up to <strong>6 linked actions</strong> (turn choice,
-                    seeking, hiding, token spending, lifting/placing, and tile rotation), branching into huge
-                    combinations of choices. Where a chess engine could search to the end of a game, wide search here
-                    burned through tens of thousands of steps while barely seeing 2–3 turns ahead—leaving the
-                    “who is winning” head blind to long-term outcomes.
+                    We trained the AI with <strong>two heads</strong>: one guessing <em>who’s winning</em> and one
+                    picking <em>the best move right now</em>. Problem: chess gives you one move per turn, while one
+                    turn here can chain up to <strong>6 linked actions</strong>, exploding into huge combinations.
+                    Wide chess-style search burned tens of thousands of steps just to peek 2–3 turns ahead—never
+                    seeing the endgame, leaving the “who’s winning” head completely clueless about who actually wins.
                   </p>
                 </div>
               </details>
@@ -686,21 +678,20 @@
                 <summary class="ai-step-summary">
                   <div class="ai-step-heading">
                     <span class="ai-step-num">05 &middot; The Two Breakthroughs</span>
-                    <h4>Search Deeper—And Think in the Shadows on This Board</h4>
+                    <h4>Think Deeper—And Study in the Shadows on Your Clock</h4>
                   </div>
                   <span class="ai-step-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="ai-step-body">
                   <p>
-                    We built a strict <strong>champion-versus-challenger league</strong> so every new generation had
-                    to earn its crown on unseen boards—and then solved both obstacles at match time. First,
-                    <strong>narrow-deep search</strong>: instead of trying every wide option, the AI focuses on its
-                    sharpest lines and searches much deeper into future turns so it can actually see the endgame
-                    (beating standard wide search <strong>212–103</strong> at equal time, and <strong>575–217</strong>
-                    overall). Second, <strong>learning in the shadows</strong>: the instant a match starts, the AI
-                    uses <em>your</em> thinking time to quietly study the exact unseen board in front of you across
-                    possible hidden positions. The longer you think, the stronger it becomes on that specific board
-                    (scoring <strong>119–1</strong> against the same brain given no background thinking time).
+                    First, we threw new AI generations into a ruthless <strong>champion-vs-challenger league</strong>—beat
+                    the champ on unseen boards, or get deleted. Then we cracked both walls live during the match:
+                    <strong>narrow-deep search</strong> skips noisy side branches and follows the sharpest lines deep
+                    enough to see the endgame (crushing wide search <strong>212–103</strong> at equal time,
+                    <strong>575–217</strong> overall), while <strong>thinking in the shadows</strong> uses
+                    <em>your</em> turn time to quietly study the exact board in front of you. The longer you stare at
+                    the board, the scarier it gets (<strong>119–1</strong> against the same brain with no background
+                    thinking).
                   </p>
                 </div>
               </details>
@@ -709,20 +700,18 @@
                 <summary class="ai-step-summary">
                   <div class="ai-step-heading">
                     <span class="ai-step-num">06 &middot; Where the AI Lives in the Demo Today</span>
-                    <h4>One Generation 5 Brain, Four Tiers, and Still No Ceiling</h4>
+                    <h4>One Generation 5 Brain, Four Tiers—Still No Ceiling</h4>
                   </div>
                   <span class="ai-step-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="ai-step-body">
                   <p>
-                    When early tests made it look like deeper search had hit a ceiling, I spotted the flaw in the
-                    benchmark: the fixed opponent had simply topped out. Scaling both sides up together proved every
-                    doubling of thinking depth still wins roughly <strong>7 out of 10 games</strong>—meaning the
-                    game’s true strategic depth still lies beyond what we’ve reached. In the playable demo today,
-                    that single <strong>Generation 5</strong> brain powers <strong>four calibrated difficulty
-                    tiers</strong>—<strong>Learner, Rival, Strong, and Master</strong>—alongside an in-game
-                    <strong>AI Hint</strong> and post-match <strong>Review Coach</strong>, ready to test against real
-                    human players as development continues.
+                    When tests made it look like deeper thinking had peaked, I caught the joke: our fixed sparring bot
+                    had simply topped out. Scaling both sides up proved every doubling of depth still wins roughly
+                    <strong>7 out of 10 games</strong>—nobody has found <em>Fragile World</em>’s skill ceiling yet.
+                    Today, that single <strong>Generation 5</strong> brain powers <strong>four difficulty
+                    tiers</strong> in the demo—<strong>Learner, Rival, Strong, and Master</strong>—plus an
+                    <strong>AI Hint</strong> and <strong>Review Coach</strong> ready to humble (or help) real players.
                   </p>
                 </div>
               </details>
