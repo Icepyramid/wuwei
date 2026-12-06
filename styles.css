@@ -2090,6 +2090,71 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   background: #2f5b4d;
 }
 
+.rulebook-link--terra:hover {
+  border-color: var(--accent-terra);
+}
+
+/* Between Stage 02 & 03: Early Web Experiments Bridge Card */
+
+.stage-tag--plum {
+  background: rgba(126, 92, 168, 0.12);
+  color: var(--accent-plum);
+}
+
+.web-bridge-card {
+  padding: 2rem 2.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.web-bridge-copy h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.42rem, 2vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.24;
+}
+
+.web-bridge-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 76ch;
+}
+
+.web-bridge-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.web-link:hover {
+  border-color: var(--accent-plum);
+}
+
+.download-slot .download-badge--plum {
+  background: var(--accent-plum);
+  color: #fff;
+  font-weight: 600;
+}
+
+.web-link:hover .download-badge--plum {
+  background: #614486;
+}
+
+@media (max-width: 760px) {
+  .web-bridge-card {
+    padding: 1.5rem;
+  }
+  .web-bridge-links {
+    grid-template-columns: 1fr;
+  }
+}
+
 .easter-egg-dl-btn {
   display: inline-flex;
   align-items: center;
