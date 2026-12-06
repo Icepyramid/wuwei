@@ -2170,15 +2170,9 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   transform: scale(1.06);
 }
 
-.ai-nav-btn--next {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-  color: #fff;
-}
-
-.ai-nav-btn--next:hover {
-  background: #2b4a6e;
-  border-color: #2b4a6e;
+.ai-nav-btn.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .ai-carousel-dots {

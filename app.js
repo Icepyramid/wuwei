@@ -895,17 +895,28 @@
   if (aiSlides.length) {
     let aiIdx = 0;
     function showAiSlide(index) {
-      aiIdx = (index + aiSlides.length) % aiSlides.length;
+      aiIdx = Math.max(0, Math.min(aiSlides.length - 1, index));
       aiSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === aiIdx));
       aiDots.forEach((dot, i) => {
         const active = i === aiIdx;
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-selected", String(active));
       });
+      if (aiPrevBtn) {
+        const hidePrev = aiIdx === 0;
+        aiPrevBtn.classList.toggle("is-hidden", hidePrev);
+        aiPrevBtn.disabled = hidePrev;
+      }
+      if (aiNextBtn) {
+        const hideNext = aiIdx === aiSlides.length - 1;
+        aiNextBtn.classList.toggle("is-hidden", hideNext);
+        aiNextBtn.disabled = hideNext;
+      }
     }
     if (aiPrevBtn) aiPrevBtn.addEventListener("click", () => showAiSlide(aiIdx - 1));
     if (aiNextBtn) aiNextBtn.addEventListener("click", () => showAiSlide(aiIdx + 1));
     aiDots.forEach((dot, i) => dot.addEventListener("click", () => showAiSlide(i)));
+    showAiSlide(0);
   }
 
   initLivingWatercolor();
