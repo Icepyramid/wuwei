@@ -2072,6 +2072,24 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   background: #b55434;
 }
 
+.rulebook-link {
+  margin-top: 1.35rem;
+}
+
+.rulebook-link:hover {
+  border-color: var(--accent-sage);
+}
+
+.download-slot .download-badge--sage {
+  background: var(--accent-sage);
+  color: #fff;
+  font-weight: 600;
+}
+
+.rulebook-link:hover .download-badge--sage {
+  background: #2f5b4d;
+}
+
 .easter-egg-dl-btn {
   display: inline-flex;
   align-items: center;
