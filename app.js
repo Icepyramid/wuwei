@@ -887,6 +887,27 @@
     });
   }
 
+  // AI Story single-card carousel
+  const aiSlides = Array.from(document.querySelectorAll("[data-ai-slide]"));
+  const aiDots = Array.from(document.querySelectorAll("[data-ai-dot]"));
+  const aiPrevBtn = document.getElementById("ai-prev-btn");
+  const aiNextBtn = document.getElementById("ai-next-btn");
+  if (aiSlides.length) {
+    let aiIdx = 0;
+    function showAiSlide(index) {
+      aiIdx = (index + aiSlides.length) % aiSlides.length;
+      aiSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === aiIdx));
+      aiDots.forEach((dot, i) => {
+        const active = i === aiIdx;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+    }
+    if (aiPrevBtn) aiPrevBtn.addEventListener("click", () => showAiSlide(aiIdx - 1));
+    if (aiNextBtn) aiNextBtn.addEventListener("click", () => showAiSlide(aiIdx + 1));
+    aiDots.forEach((dot, i) => dot.addEventListener("click", () => showAiSlide(i)));
+  }
+
   initLivingWatercolor();
   loadInitialContent();
   resolveTopicFromHash();
