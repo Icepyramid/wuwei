@@ -887,37 +887,114 @@
     });
   }
 
-  // AI Story single-card carousel
-  const aiSlides = Array.from(document.querySelectorAll("[data-ai-slide]"));
-  const aiDots = Array.from(document.querySelectorAll("[data-ai-dot]"));
-  const aiPrevBtn = document.getElementById("ai-prev-btn");
-  const aiNextBtn = document.getElementById("ai-next-btn");
-  if (aiSlides.length) {
-    let aiIdx = 0;
-    function showAiSlide(index) {
-      aiIdx = Math.max(0, Math.min(aiSlides.length - 1, index));
-      aiSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === aiIdx));
-      aiDots.forEach((dot, i) => {
-        const active = i === aiIdx;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
+  // AI Story Microscope Glass Lens
+  function initAiMicroscope() {
+    const stage = document.getElementById("ai-scope-stage");
+    const base = document.getElementById("ai-scope-base");
+    const lens = document.getElementById("ai-scope-lens");
+    const zoom = document.getElementById("ai-scope-zoom");
+    if (!stage || !base || !lens || !zoom) return;
+
+    const ZOOM = 1.78;
+    const RADIUS = 160; // half of 320px Liquid Glass lens
+    let active = false;
+
+    function syncClone() {
+      zoom.innerHTML = "";
+      const clone = base.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.querySelectorAll("[data-edit-key]").forEach((el) => {
+        el.removeAttribute("data-edit-key");
+        el.removeAttribute("data-editable");
+        el.removeAttribute("contenteditable");
       });
-      if (aiPrevBtn) {
-        const hidePrev = aiIdx === 0;
-        aiPrevBtn.classList.toggle("is-hidden", hidePrev);
-        aiPrevBtn.disabled = hidePrev;
-      }
-      if (aiNextBtn) {
-        const hideNext = aiIdx === aiSlides.length - 1;
-        aiNextBtn.classList.toggle("is-hidden", hideNext);
-        aiNextBtn.disabled = hideNext;
-      }
+      zoom.appendChild(clone);
+      measureClone();
     }
-    if (aiPrevBtn) aiPrevBtn.addEventListener("click", () => showAiSlide(aiIdx - 1));
-    if (aiNextBtn) aiNextBtn.addEventListener("click", () => showAiSlide(aiIdx + 1));
-    aiDots.forEach((dot, i) => dot.addEventListener("click", () => showAiSlide(i)));
-    showAiSlide(0);
+
+    function measureClone() {
+      const baseRect = base.getBoundingClientRect();
+      if (!baseRect.width) return;
+      zoom.style.width = `${baseRect.width}px`;
+      zoom.style.height = `${baseRect.height}px`;
+    }
+
+    function positionLens(clientX, clientY) {
+      const stageRect = stage.getBoundingClientRect();
+      const baseRect = base.getBoundingClientRect();
+      if (!baseRect.width) return;
+
+      // Cursor relative to stage (for placing lens) and relative to base grid (for exact optical magnification)
+      const sx = clientX - stageRect.left;
+      const sy = clientY - stageRect.top;
+      const bx = clientX - baseRect.left;
+      const by = clientY - baseRect.top;
+
+      stage.style.setProperty("--mx", `${((sx / stageRect.width) * 100).toFixed(1)}%`);
+      stage.style.setProperty("--my", `${((sy / stageRect.height) * 100).toFixed(1)}%`);
+
+      lens.style.transform = `translate3d(${(sx - RADIUS).toFixed(1)}px, ${(sy - RADIUS).toFixed(1)}px, 0)`;
+      zoom.style.transform = `translate3d(${(RADIUS - bx * ZOOM).toFixed(1)}px, ${(RADIUS - by * ZOOM).toFixed(1)}px, 0) scale(${ZOOM})`;
+    }
+
+    function parkRestingLens() {
+      const stageRect = stage.getBoundingClientRect();
+      const baseRect = base.getBoundingClientRect();
+      if (!baseRect.width) return;
+      // Gently rest over Card 1 so visitors immediately notice the glowing glass lens
+      const targetX = baseRect.left + baseRect.width * 0.18;
+      const targetY = baseRect.top + baseRect.height * 0.28;
+      measureClone();
+      positionLens(targetX, targetY);
+      lens.classList.add("is-visible");
+    }
+
+    stage.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch" || isEditing) return;
+      active = true;
+      measureClone();
+      positionLens(e.clientX, e.clientY);
+      lens.classList.add("is-visible");
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || isEditing) return;
+      if (!active) {
+        active = true;
+        measureClone();
+      }
+      positionLens(e.clientX, e.clientY);
+      lens.classList.add("is-visible");
+    });
+
+    stage.addEventListener("pointerleave", () => {
+      active = false;
+      lens.classList.remove("is-visible");
+    });
+
+    window.addEventListener("resize", () => {
+      measureClone();
+      if (!active && lens.classList.contains("is-visible")) {
+        parkRestingLens();
+      }
+    });
+
+    syncClone();
+    // Park resting lens once Fragile World becomes visible
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !active && window.innerWidth > 820) {
+            requestAnimationFrame(parkRestingLens);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(stage);
   }
+
+  initAiMicroscope();
 
   initLivingWatercolor();
   loadInitialContent();
