@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -576,25 +576,72 @@
               </ul>
             </div>
 
-            <div class="media-pair">
-              <figure class="media-frame media-frame--wide">
-                <img
-                  src="assets/fw-godot-menu.jpg"
-                  alt="Fragile World Godot Living Menu screen with floating tiles and character"
-                  data-lightbox-src="assets/fw-godot-menu.jpg"
-                  data-lightbox-caption="The Living Menu in the Fragile World demo—an interactive physics playground where board tiles and pawns drift and react before you press Play."
-                />
-                <figcaption>Living Menu in the developing demo</figcaption>
-              </figure>
-              <figure class="media-frame media-frame--wide">
-                <img
-                  src="assets/fw-godot-gameplay.png"
-                  alt="Fragile World live Godot match interface showing 12 tiles, legal movement highlights, and Hidden Information mode"
-                  data-lightbox-src="assets/fw-godot-gameplay.png"
-                  data-lightbox-caption="Live match view in the developing demo—automatic route calculation, green legal move previews, undo/rotate controls, replay history, and enforced hidden information."
-                />
-                <figcaption>Live match UI with hidden-info enforcement</figcaption>
-              </figure>
+            <div class="stage-side-stack">
+              <div class="media-pair">
+                <figure class="media-frame media-frame--wide">
+                  <img
+                    src="assets/fw-godot-menu.jpg"
+                    alt="Fragile World Godot Living Menu screen with floating tiles and character"
+                    data-lightbox-src="assets/fw-godot-menu.jpg"
+                    data-lightbox-caption="The Living Menu in the Fragile World demo—an interactive physics playground where board tiles and pawns drift and react before you press Play."
+                  />
+                  <figcaption>Living Menu in the developing demo</figcaption>
+                </figure>
+                <figure class="media-frame media-frame--wide">
+                  <img
+                    src="assets/fw-godot-gameplay.png"
+                    alt="Fragile World live Godot match interface showing 12 tiles, legal movement highlights, and Hidden Information mode"
+                    data-lightbox-src="assets/fw-godot-gameplay.png"
+                    data-lightbox-caption="Live match view in the developing demo—automatic route calculation, green legal move previews, undo/rotate controls, replay history, and enforced hidden information."
+                  />
+                  <figcaption>Live match UI with hidden-info enforcement</figcaption>
+                </figure>
+              </div>
+
+              <!-- Playable Demo Download Card -->
+              <div id="fw-demo" class="download-card download-card--nested">
+                <div>
+                  <h3>Try the Fragile World Demo</h3>
+                  <p>
+                    <em>Fragile World</em> is not a finished release yet—it is an actively developing playable demo,
+                    with art and music polish still underway as this site is being made, so you may encounter
+                    occasional bugs. Download the current desktop demo below to try it early.
+                  </p>
+                </div>
+
+                <div class="download-list">
+                  <a
+                    id="fw-download-windows"
+                    class="download-slot download-slot--live"
+                    href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.Windows.zip"
+                    download
+                    rel="noopener"
+                  >
+                    <div>
+                      <strong>Windows Demo Build</strong>
+                      <span>Work-in-progress demo &middot; Windows x64 (.zip &middot; ~185 MB)</span>
+                    </div>
+                    <span class="download-badge download-badge--live">Download .zip &darr;</span>
+                  </a>
+                  <a
+                    id="fw-download-macos"
+                    class="download-slot download-slot--live"
+                    href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.macOS.zip"
+                    download
+                    rel="noopener"
+                  >
+                    <div>
+                      <strong>macOS Demo Build</strong>
+                      <span>Work-in-progress demo &middot; Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
+                    </div>
+                    <span class="download-badge download-badge--live">Download .zip &darr;</span>
+                  </a>
+                </div>
+
+                <p class="download-footnote">
+                  Includes local play, self-play trained AI opponents, and room-code online play. Art, music, and bug fixes are actively ongoing.
+                </p>
+              </div>
             </div>
           </article>
 
@@ -701,51 +748,6 @@
               <button type="button" class="ai-dot" data-ai-dot="5" aria-label="Chapter 6" aria-selected="false"></button>
             </div>
           </article>
-        </div>
-
-        <!-- Playable Demo Download Card (Beneath the AI Story) -->
-        <div id="fw-demo" class="download-card download-card--wide reveal">
-          <div>
-            <h3>Try the Fragile World Demo</h3>
-            <p>
-              <em>Fragile World</em> is not a finished release yet—it is an actively developing playable demo,
-              with art and music polish still underway as this site is being made, so you may encounter
-              occasional bugs. Download the current desktop demo below to try it early.
-            </p>
-          </div>
-
-          <div class="download-list download-list--row">
-            <a
-              id="fw-download-windows"
-              class="download-slot download-slot--live"
-              href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.Windows.zip"
-              download
-              rel="noopener"
-            >
-              <div>
-                <strong>Windows Demo Build</strong>
-                <span>Work-in-progress demo &middot; Windows x64 (.zip &middot; ~185 MB)</span>
-              </div>
-              <span class="download-badge download-badge--live">Download .zip &darr;</span>
-            </a>
-            <a
-              id="fw-download-macos"
-              class="download-slot download-slot--live"
-              href="https://github.com/Icepyramid/wuwei/releases/download/fw-builds-2026-12-06/Fragile.World.macOS.zip"
-              download
-              rel="noopener"
-            >
-              <div>
-                <strong>macOS Demo Build</strong>
-                <span>Work-in-progress demo &middot; Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
-              </div>
-              <span class="download-badge download-badge--live">Download .zip &darr;</span>
-            </a>
-          </div>
-
-          <p class="download-footnote">
-            Includes local play, self-play trained AI opponents, and room-code online play. Art, music, and bug fixes are actively ongoing.
-          </p>
         </div>
 
         <!-- EASTER EGG: GOD SAID CUT, AMEN! (2026 EPIC AI MEGAJAM) -->
