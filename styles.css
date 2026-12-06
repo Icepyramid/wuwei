@@ -2114,7 +2114,7 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   border-radius: var(--radius-md);
   background: var(--surface-tint);
   border: 1px solid var(--border);
-  min-height: 185px;
+  min-height: 220px;
   animation: topicFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
