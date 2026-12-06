@@ -798,6 +798,89 @@
     rafId = requestAnimationFrame(frame);
   }
 
+  /* ------------------------------------------------------------------------
+     7. Topic-Based View Switching & Easter Egg Toggle
+     ------------------------------------------------------------------------ */
+  const VALID_TOPICS = ["home", "winter-whispered", "fragile-world", "before-www"];
+  const topicViews = document.querySelectorAll("[data-topic-view]");
+  const topicNavLinks = document.querySelectorAll(".nav-links [data-topic-link]");
+
+  function activateTopic(topicName, scrollTargetId, updateHash = true) {
+    const target = VALID_TOPICS.includes(topicName) ? topicName : "home";
+
+    topicViews.forEach((view) => {
+      const active = view.getAttribute("data-topic-view") === target;
+      view.classList.toggle("is-active", active);
+      if (active) {
+        view.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      }
+    });
+
+    topicNavLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("data-topic-link") === target);
+    });
+
+    if (updateHash) {
+      const nextHash = scrollTargetId ? `#${scrollTargetId}` : `#${target}`;
+      if (window.location.hash !== nextHash) {
+        history.pushState(null, "", nextHash);
+      }
+    }
+
+    if (scrollTargetId) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // Trigger resize so the living watercolor canvas measures immediately when shown
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  }
+
+  function resolveTopicFromHash() {
+    const hash = (window.location.hash || "").replace(/^#/, "");
+    if (!hash || hash === "top" || hash === "home" || hash === "about") {
+      activateTopic("home", hash === "about" ? "about" : null, false);
+    } else if (hash === "winter-whispered" || hash === "reader") {
+      activateTopic("winter-whispered", hash === "reader" ? "reader" : null, false);
+    } else if (hash === "fragile-world" || hash.startsWith("fw-stage-")) {
+      activateTopic("fragile-world", hash.startsWith("fw-stage-") ? hash : null, false);
+    } else if (hash === "before-www") {
+      activateTopic("before-www", null, false);
+    } else {
+      activateTopic("home", null, false);
+    }
+  }
+
+  document.querySelectorAll("[data-topic-link]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (isEditing && el.querySelector('[data-editable="true"]')) return;
+      e.preventDefault();
+      const topic = el.getAttribute("data-topic-link");
+      const scrollTarget = el.getAttribute("data-scroll-target");
+      activateTopic(topic, scrollTarget || null, true);
+    });
+  });
+
+  window.addEventListener("hashchange", resolveTopicFromHash);
+  window.addEventListener("popstate", resolveTopicFromHash);
+
+  const eggTrigger = document.getElementById("easter-egg-trigger");
+  const eggPanel = document.getElementById("easter-egg-panel");
+  const eggToggle = document.getElementById("easter-egg-toggle");
+  if (eggTrigger && eggPanel) {
+    eggTrigger.addEventListener("click", () => {
+      const opening = eggPanel.hidden;
+      eggPanel.hidden = !opening;
+      eggTrigger.setAttribute("aria-expanded", String(opening));
+      if (eggToggle) eggToggle.textContent = opening ? "Hide" : "Reveal";
+    });
+  }
+
   initLivingWatercolor();
   loadInitialContent();
+  resolveTopicFromHash();
 })();

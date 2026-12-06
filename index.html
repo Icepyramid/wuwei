@@ -14,149 +14,153 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="#home" class="brand" data-topic-link="home">
         <span>Wu Wei</span>
         <span class="brand-cn">吴为</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#winter-whispered">Where Winter Whispered</a>
-        <a href="#fragile-world">Fragile World</a>
-        <a href="#before-www">Before WWW</a>
+        <a href="#home" class="is-active" data-topic-link="home">Home</a>
+        <a href="#winter-whispered" data-topic-link="winter-whispered">Where Winter Whispered</a>
+        <a href="#fragile-world" data-topic-link="fragile-world">Fragile World</a>
+        <a href="#before-www" data-topic-link="before-www">Before WWW</a>
       </nav>
-      <a href="#reader" class="nav-cta">Read Excerpts</a>
+      <a href="#reader" class="nav-cta" data-topic-link="winter-whispered" data-scroll-target="reader">Read Excerpts</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Discovering a <em>story</em>—and the <em>game</em> its people play.</h1>
-          <p class="hero-lead">
-            I’m <strong>Wu Wei</strong>, a speculative fiction writer, game designer, and founder.
-            I don’t feel like I am inventing the world of <strong><em>Where Winter Whispered</em></strong>—I am
-            discovering it. Because I believe creating a board game is also a form of storytelling, I asked what
-            the people in that world would play, and created its secret <strong>Chapter 2.5</strong>:
-            <strong><em>Fragile World (千行彰)</em></strong>, an attempt to build a new strategy game that might
-            one day exceed chess—now grown into a registered company and a cross-platform Godot game.
-          </p>
-          <div class="hero-actions">
-            <a href="#winter-whispered" class="btn btn-primary">Enter Where Winter Whispered</a>
-            <a href="#fragile-world" class="btn btn-secondary">Explore Secret Ch. 2.5: Fragile World</a>
-          </div>
-          <div class="hero-facts">
-            <div>
-              <span class="fact-num">372</span>
-              <span class="fact-label">Story &amp; worldbuilding notes in iCloud</span>
-            </div>
-            <div>
-              <span class="fact-num">Ch. 2.5</span>
-              <span class="fact-label">Fragile World: tabletop &rarr; studio &rarr; Godot</span>
-            </div>
-            <div>
-              <span class="fact-num">30+</span>
-              <span class="fact-label">Countries traveled across 6 continents</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Story-Centered Flagship Cards -->
-        <aside class="hero-showcase" aria-label="Featured works">
-          <a href="#winter-whispered" class="showcase-card showcase-card--winter">
-            <div class="showcase-thumb">
-              <img
-                id="hero-www-thumb"
-                src="assets/www-tent-watercolor-final.jpg"
-                alt="Watercolor painting of a solitary closed white round tent on a misty snowy cliff"
-                onerror="this.style.display='none'"
-              />
-            </div>
-            <div>
-              <div class="showcase-kicker">Centerpiece &middot; The Story World</div>
-              <h2 class="showcase-title">Where Winter Whispered</h2>
-              <p class="showcase-desc">
-                The core speculative novel and living archive—asking what happens to people and civilization
-                when the future becomes scarce currency.
-              </p>
-              <span class="showcase-arrow">Enter the story atlas &rarr;</span>
-            </div>
-          </a>
-
-          <a href="#fragile-world" class="showcase-card">
-            <div class="showcase-thumb">
-              <img
-                src="assets/fw-pdf-hero.jpg"
-                alt="Handmade Fragile World board game tiles and pieces on dark stone"
-              />
-            </div>
-            <div>
-              <div class="showcase-kicker">Secret Chapter 2.5 &middot; Storytelling Through Play</div>
-              <h2 class="showcase-title">Fragile World (千行彰)</h2>
-              <p class="showcase-desc">
-                The game people play inside <em>Where Winter Whispered</em>—a zero-luck strategy game devised to
-                reimagine chess, now a studio and Godot digital game.
-              </p>
-              <span class="showcase-arrow">Read the story behind the game &rarr;</span>
-            </div>
-          </a>
-
-          <div class="showcase-note">
-            <span>Earlier works from <strong>before Where Winter Whispered</strong> will be added next.</span>
-            <span class="badge-pill">Expanding</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- About Strip -->
-    <section id="about" class="about-strip">
-      <div class="container">
-        <div class="about-box reveal">
+    <!-- ====================================================================
+         TOPIC VIEW: HOME (HERO + ABOUT)
+         ==================================================================== -->
+    <div class="topic-view is-active" data-topic-view="home">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
           <div>
-            <h2 class="about-heading">Curiosity across borders, disciplines, and mediums.</h2>
-            <p class="about-meta">
-              Beijing &middot; Chengdu &middot; U.S. &amp; Canada &middot; Baret Scholars Inaugural Cohort (2024–2025)
+            <h1>At the center is a <em>story</em>—and the <em>world</em> that grew out of it.</h1>
+            <p class="hero-lead">
+              I’m <strong>Wu Wei</strong>, a speculative fiction writer, game designer, and founder.
+              At the heart of my work is <strong><em>Where Winter Whispered</em></strong>—a living novel and
+              worldbuilding archive exploring prophecy, economics, and human choice. Inside that universe lives
+              its secret <strong>Chapter 2.5</strong>, <strong><em>Fragile World (千行彰)</em></strong>: a strategy
+              board game created for that world that went on to become a registered game company and a cross-platform
+              Godot digital game, even though I don’t come from a coding background.
             </p>
+            <div class="hero-actions">
+              <a href="#winter-whispered" class="btn btn-primary" data-topic-link="winter-whispered">Enter Where Winter Whispered</a>
+              <a href="#fragile-world" class="btn btn-secondary" data-topic-link="fragile-world">Explore Fragile World</a>
+            </div>
+            <div class="hero-facts">
+              <div>
+                <span class="fact-num">372</span>
+                <span class="fact-label">Story &amp; worldbuilding notes in iCloud</span>
+              </div>
+              <div>
+                <span class="fact-num">1 World</span>
+                <span class="fact-label">Novel &rarr; Board game &rarr; Studio &rarr; Godot</span>
+              </div>
+              <div>
+                <span class="fact-num">30+</span>
+                <span class="fact-label">Countries traveled across 6 continents</span>
+              </div>
+            </div>
           </div>
-          <div class="about-copy">
-            <p>
-              Growing up, I studied across the U.S., Canada, Beijing (Moonshot Academy), and Chengdu, and traveled
-              across six continents—from Antarctica at age seven to the Arctic, the Amazon, and the Gal&aacute;pagos.
-              Halfway through high school, I stepped away from a conventional STEM track to follow my real pull:
-              creative fiction, visual storytelling, and systems thinking.
-            </p>
-            <p>
-              In 2024, I joined the inaugural cohort of <strong>Baret Scholars</strong>—a global gap-year fellowship
-              spanning seven regions and 20+ countries alongside 180 peers from 40+ nations. While discovering the
-              world of <em>Where Winter Whispered</em>, I realized its people needed their own chess—a playable
-              secret chapter of the story. That became <em>Fragile World</em>, which I playtested across continents
-              before turning down a full-scholarship return to high school to incorporate a studio and build it
-              across both tabletop and digital platforms.
-            </p>
-            <div class="pill-list">
-              <span class="pill">Speculative Fiction</span>
-              <span class="pill">Worldbuilding</span>
-              <span class="pill">Game Systems Design</span>
-              <span class="pill">Product Direction</span>
-              <span class="pill">AI-Assisted Prototyping</span>
+
+          <!-- Story-Centered Flagship Cards -->
+          <aside class="hero-showcase" aria-label="Featured works">
+            <a href="#winter-whispered" class="showcase-card showcase-card--winter" data-topic-link="winter-whispered">
+              <div class="showcase-thumb">
+                <img
+                  id="hero-www-thumb"
+                  src="assets/www-tent-watercolor-final.jpg"
+                  alt="Watercolor painting of a solitary closed white round tent on a misty snowy cliff"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div>
+                <div class="showcase-kicker">Centerpiece &middot; The Story World</div>
+                <h2 class="showcase-title">Where Winter Whispered</h2>
+                <p class="showcase-desc">
+                  The core speculative novel and living archive—asking what happens to people and civilization
+                  when the future becomes scarce currency.
+                </p>
+                <span class="showcase-arrow">Enter the story atlas &rarr;</span>
+              </div>
+            </a>
+
+            <a href="#fragile-world" class="showcase-card" data-topic-link="fragile-world">
+              <div class="showcase-thumb">
+                <img
+                  src="assets/fw-godot-capsule.jpg"
+                  alt="Fragile World board tiles and colored routes"
+                />
+              </div>
+              <div>
+                <div class="showcase-kicker">Secret Chapter 2.5 &middot; Game &amp; Studio</div>
+                <h2 class="showcase-title">Fragile World (千行彰)</h2>
+                <p class="showcase-desc">
+                  A zero-luck strategy board game created for the world of <em>Where Winter
+                  Whispered</em>—grown into a registered company and a Godot digital game.
+                </p>
+                <span class="showcase-arrow">Follow the 3-stage journey &rarr;</span>
+              </div>
+            </a>
+
+            <a href="#before-www" class="showcase-note" data-topic-link="before-www">
+              <span>Earlier works from <strong>before Where Winter Whispered</strong> will be added next.</span>
+              <span class="badge-pill">Open &rarr;</span>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About Strip -->
+      <section id="about" class="about-strip">
+        <div class="container">
+          <div class="about-box reveal">
+            <div>
+              <h2 class="about-heading">Curiosity across borders, disciplines, and mediums.</h2>
+              <p class="about-meta">
+                Beijing &middot; Chengdu &middot; U.S. &amp; Canada &middot; Baret Scholars Inaugural Cohort (2024–2025)
+              </p>
+            </div>
+            <div class="about-copy">
+              <p>
+                Growing up, I studied across the U.S., Canada, Beijing (Moonshot Academy), and Chengdu, and traveled
+                across six continents—from Antarctica at age seven to the Arctic, the Amazon, and the Gal&aacute;pagos.
+                Halfway through high school, I stepped away from a conventional STEM track to follow my real pull:
+                creative fiction, visual storytelling, and systems thinking.
+              </p>
+              <p>
+                In 2024, I joined the inaugural cohort of <strong>Baret Scholars</strong>—a global gap-year fellowship
+                spanning seven regions and 20+ countries alongside 180 peers from 40+ nations. While building the
+                fictional universe of <em>Where Winter Whispered</em>, I created a strategy board game meant for that
+                world—<em>Fragile World</em>—playtested it across continents, and later turned down a full-scholarship
+                return to high school so I could incorporate a studio and build it across both tabletop and digital platforms.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Speculative Fiction</span>
+                <span class="pill">Worldbuilding</span>
+                <span class="pill">Game Systems Design</span>
+                <span class="pill">Product Direction</span>
+                <span class="pill">AI-Assisted Prototyping</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ====================================================================
-         CENTERPIECE: WHERE WINTER WHISPERED
+         TOPIC VIEW: WHERE WINTER WHISPERED
          ==================================================================== -->
-    <section id="winter-whispered" class="section section--winter">
+    <section id="winter-whispered" class="section section--winter topic-view" data-topic-view="winter-whispered">
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title">Where Winter Whispered</h2>
@@ -328,9 +332,9 @@
     </section>
 
     <!-- ====================================================================
-         SECRET CHAPTER 2.5: FRAGILE WORLD
+         TOPIC VIEW: FRAGILE WORLD (SECRET CHAPTER 2.5)
          ==================================================================== -->
-    <section id="fragile-world" class="section section--alt">
+    <section id="fragile-world" class="section section--alt topic-view" data-topic-view="fragile-world">
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title">Fragile World (千行彰) &mdash; Secret Chapter 2.5</h2>
@@ -351,14 +355,14 @@
           </blockquote>
         </div>
 
-        <!-- Banner + Playable Builds Placeholder (PDF Hero Photo) -->
+        <!-- Restored Banner + Playable Builds Placeholder -->
         <div class="fw-hero-banner reveal">
-          <div class="fw-banner-media" data-lightbox-src="assets/fw-pdf-hero.jpg" data-lightbox-caption="Fragile World physical prototype — hand-drawn modular route tiles with red and yellow player pieces on dark stone.">
+          <div class="fw-banner-media fw-banner-media--contain" data-lightbox-src="assets/fw-godot-capsule.jpg" data-lightbox-caption="Fragile World digital showcase — modular country tiles, colored route lines, legal move highlights, and vine-locked rotation states.">
             <img
-              src="assets/fw-pdf-hero.jpg"
-              alt="Fragile World handmade prototype tiles with red cone and yellow block on dark stone"
+              src="assets/fw-godot-capsule.jpg"
+              alt="Fragile World digital showcase showing modular country tiles and colored routes"
             />
-            <span class="media-caption-float">Click any photo to zoom</span>
+            <span class="media-caption-float">Click any image on this page to zoom</span>
           </div>
 
           <!-- Playable Builds Download Card (Ready to link later) -->
@@ -436,37 +440,54 @@
 
         <!-- Stage Jump Pills -->
         <div class="journey-nav reveal" aria-label="Fragile World evolution stages">
-          <a href="#fw-stage-1" class="stage-pill is-active"><span class="stage-num">01</span> How It Came to Be (2024–2025)</a>
-          <a href="#fw-stage-2" class="stage-pill"><span class="stage-num">02</span> Global Playtesting &amp; Tournament</a>
-          <a href="#fw-stage-3" class="stage-pill"><span class="stage-num">03</span> Studio, Five Elements &amp; Godot Engine</a>
+          <a href="#fw-stage-1" class="stage-pill is-active"><span class="stage-num">01</span> The Board Game (2024–2025)</a>
+          <a href="#fw-stage-2" class="stage-pill"><span class="stage-num">02</span> The Company &amp; Physical Edition (2025–2026)</a>
+          <a href="#fw-stage-3" class="stage-pill"><span class="stage-num">03</span> The Digital Game in Godot (2026)</a>
         </div>
 
-        <!-- 3-Stage Storyboard (Using ONLY Photos from the PDF) -->
+        <!-- 3-Stage Storyboard -->
         <div class="journey-stack">
-          <!-- STAGE 1: HOW IT CAME TO BE -->
-          <article id="fw-stage-1" class="stage-card reveal">
+          <!-- STAGE 1: EXPANDED BOARD GAME ORIGIN & PDF PHOTOS -->
+          <article id="fw-stage-1" class="stage-card stage-card--expanded reveal">
             <div class="stage-content">
-              <span class="stage-tag stage-tag--terra">Stage 01 &middot; Origin &amp; Invention</span>
-              <h3>From a Curiosity About My Story World to Twelve Squares of Cardboard</h3>
+              <span class="stage-tag stage-tag--terra">Stage 01 &middot; Origin, Design &amp; Global Playtesting</span>
+              <h3>From a Secret Chapter of My Story World to Twelve Squares of Cardboard</h3>
               <p>
-                During the inaugural <strong>Baret Scholars</strong> global gap year, I entered Chris Whittle’s
+                During the inaugural <strong>Baret Scholars</strong> global gap year, I joined Chris Whittle’s
                 entrepreneurship seminar wanting to test a complete real-world creative loop—and to build something
-                playful that could spark deep conversations with classmates and mentors across seven global regions.
+                playful that could connect classmates and mentors across seven global regions. I drew from route-deduction
+                classics like <em>Scotland Yard</em> and the pure logic of 1v1 chess, stripping away dice, card draws,
+                and numerical stats until only geometry, timing, and asymmetric human psychology remained.
               </p>
               <p>
-                Drawing inspiration from route-deduction classics like <em>Scotland Yard</em> and the pure logic of
-                1v1 chess, I stripped away dice, cards, and numerical stats until only geometry, timing, and hidden
-                intent remained. Every tile carries two intersecting colored lines; your goal is either to reach key
-                destinations first or track down and capture your hidden opponent.
+                Every tile carries two intersecting colored lines. Players alternate between <strong>Seeking</strong>
+                (visible on the map) and <strong>Hiding</strong> (secretly recording their destination), rotating tiles
+                to reshape the map mid-match and spending movement tokens from a shared circulating pool so every token
+                you spend eventually fuels your opponent. To win, you either reach your target destinations first or
+                deduce and capture your hidden rival.
+              </p>
+              <p>
+                By graduation week, those handmade cardboard squares had grown into multi-table tournament brackets with
+                peers from 40+ countries leaning into every hidden-move reveal—proving the game wasn’t just deep to play,
+                but genuinely dramatic to watch.
               </p>
               <ul class="stage-highlights">
-                <li><strong>Storytelling through mechanics:</strong> Designed as the secret Chapter 2.5 of <em>Where Winter Whispered</em>—exploring the same themes of hidden knowledge, anticipation, and fragile balance through play.</li>
-                <li><strong>Built to connect across cultures:</strong> Because rules are visual (shapes and colors instead of heavy text), students from 40+ countries could sit down and play within minutes.</li>
-                <li><strong>Iterated live on the road:</strong> Refined across North America, South America, Europe, the Middle East, Africa, South Asia, and East Asia with over 100 peers and mentors from Harvard, MIT, Oxford, Cambridge, Stanford, and Yale.</li>
+                <li><strong>Playtested across 40+ nationalities:</strong> Over 100 peers and faculty mentors from Harvard, MIT, Oxford, Cambridge, Stanford, and Yale played the cardboard prototype across seven global regions.</li>
+                <li><strong>Graduation-week tournament:</strong> Organized group brackets and live matches during Baret Scholars graduation week to stress-test balance, replayability, and spectator tension.</li>
+                <li><strong>Entrepreneurship seminar project:</strong> Developed inside Chris Whittle’s entrepreneurship seminar during Baret Scholars, shaping the prototype into a structured product and business plan.</li>
               </ul>
             </div>
 
-            <div class="media-pair">
+            <div class="media-quad">
+              <figure class="media-frame">
+                <img
+                  src="assets/fw-pdf-hero.jpg"
+                  alt="Handmade Fragile World board game prototype mid-match with red clay cone and yellow wooden block"
+                  data-lightbox-src="assets/fw-pdf-hero.jpg"
+                  data-lightbox-caption="Handmade physical prototype in play—red and yellow pieces navigating modular hand-drawn route tiles on dark stone."
+                />
+                <figcaption>Handmade prototype tiles &amp; pieces</figcaption>
+              </figure>
               <figure class="media-frame">
                 <img
                   src="assets/fw-pdf-stage.jpg"
@@ -474,118 +495,211 @@
                   data-lightbox-src="assets/fw-pdf-stage.jpg"
                   data-lightbox-caption="Presenting Fragile World on stage during Baret Scholars—explaining how hidden-information map deduction evolves beyond classics like Scotland Yard."
                 />
-                <figcaption>Presenting the game concept on stage</figcaption>
+                <figcaption>Presenting the concept on stage</figcaption>
               </figure>
               <figure class="media-frame">
                 <img
                   src="assets/fw-pdf-playtest.jpg"
                   alt="Two Baret Scholars classmates laughing and strategizing over a Fragile World playtest match"
                   data-lightbox-src="assets/fw-pdf-playtest.jpg"
-                  data-lightbox-caption="Playtesting the handmade prototype with classmates—hand-drawn tiles, red and yellow pieces, and circulating color tokens."
+                  data-lightbox-caption="Mid-match playtest with classmates—hand-drawn tiles, secret moves, and circulating color tokens."
                 />
-                <figcaption>Mid-match playtest with classmates</figcaption>
+                <figcaption>Playtesting with classmates</figcaption>
               </figure>
-            </div>
-          </article>
-
-          <!-- STAGE 2: GLOBAL TOURNAMENT & PURE STRATEGY PROOF -->
-          <article id="fw-stage-2" class="stage-card stage-card--reverse reveal">
-            <div class="media-pair">
               <figure class="media-frame">
                 <img
                   src="assets/fw-pdf-tournament-1.jpg"
                   alt="International students gathered around a table playing Fragile World during graduation week"
                   data-lightbox-src="assets/fw-pdf-tournament-1.jpg"
-                  data-lightbox-caption="Graduation-week Fragile World tournament—group brackets with peers from around the world leaning into every hidden-move reveal."
+                  data-lightbox-caption="Graduation-week Fragile World tournament—international scholars competing in live group brackets."
                 />
                 <figcaption>Graduation-week group tournament</figcaption>
               </figure>
-              <figure class="media-frame">
+            </div>
+          </article>
+
+          <!-- STAGE 2: RESTORED INTACT — COMPANY & PHYSICAL EDITION -->
+          <article id="fw-stage-2" class="stage-card stage-card--reverse reveal">
+            <div class="media-pair">
+              <figure class="media-frame media-frame--tall">
                 <img
-                  src="assets/fw-pdf-tournament-2.jpg"
-                  alt="Overhead photo of students recording hidden moves behind paper sheets during a Fragile World tournament"
-                  data-lightbox-src="assets/fw-pdf-tournament-2.jpg"
-                  data-lightbox-caption="Overhead view of tournament play—players privately logging hidden destinations while managing shared green, blue, and pink tokens."
+                  src="assets/fw-wuxing-tiles.jpg"
+                  alt="15 black-and-linework Chinese Five Elements tiles for 千行彰 Fragile World physical edition"
+                  data-lightbox-src="assets/fw-wuxing-tiles.jpg"
+                  data-lightbox-caption="The Five Elements (五行 / 千行彰) physical edition: 15 black-and-linework tiles themed around Metal, Wood, Water, Fire, and Earth with poetic classical art and gold/cyan/white route lines."
                 />
-                <figcaption>Hidden-move deduction &amp; token strategy live</figcaption>
+                <figcaption>Five Elements (五行) factory-ready physical tile set</figcaption>
+              </figure>
+              <figure class="media-frame media-frame--tall">
+                <img
+                  src="assets/fw-box-lid.jpg"
+                  alt="Black and white yin-yang illustrated box lid artwork for 千行彰 Fragile World"
+                  data-lightbox-src="assets/fw-box-lid.jpg"
+                  data-lightbox-caption="Box lid artwork for the 千行彰 (Fragile World) physical release—contrasting stark ink tiles, shifting landscapes, and dual-orientation calligraphy."
+                />
+                <figcaption>Factory-ready physical box lid design</figcaption>
               </figure>
             </div>
 
             <div class="stage-content">
-              <span class="stage-tag stage-tag--sage">Stage 02 &middot; Playtesting, Tournament &amp; Visual Identity</span>
-              <h3>Stress-Tested in a Live International Tournament</h3>
+              <span class="stage-tag stage-tag--sage">Stage 02 &middot; Company, IP &amp; Physical Edition</span>
+              <h3>Turning a Prototype into a Registered Studio and Factory-Ready Edition</h3>
               <p>
-                By Baret Scholars graduation week, the prototype had grown from a solo experiment into a community
-                obsession. We organized multi-table group brackets where players from dozens of countries competed
-                head-to-head—confirming that the game wasn’t just fun to play, but genuinely suspenseful to watch
-                as spectators saw both players’ secret intentions collide.
+                After the gap year ended, I declined an invitation to return to my international school on full
+                scholarship—even with a startup office offered—to commit fully to building <em>Fragile World</em>
+                as a real business.
               </p>
               <p>
-                That energy convinced me to take it further. I declined an invitation to return to my international
-                school on full scholarship (even with a startup office offered) so I could build a real studio around
-                the game, gather international collaborators across art, music, and engineering, and turn the rules into
-                a lasting physical and digital work.
+                I incorporated a dedicated game studio in Chengdu High-Tech Zone (<strong>Laibuding Digital
+                Technology / 来布丁数字科技</strong>), brought together international collaborators from Israel,
+                Kenya, Morocco, Hong Kong, and China across art, music, engineering, and translation, and prepared
+                the <strong>Five Elements (五行 / 千行彰)</strong> physical edition for factory production—while the
+                country-themed edition lives in the digital game.
               </p>
               <ul class="stage-highlights stage-highlights--sage">
-                <li><strong>High replayability &amp; watchability:</strong> Every turn hinges on visible risk-versus-reward trade-offs—making matches natural for post-game review, strategy study, and spectating.</li>
-                <li><strong>Story-infused physical design:</strong> Developed the Chinese <strong>Five Elements (五行 / 千行彰)</strong> edition—with tiles like Waterfall (<em>瀑布</em>) and Silver Dune (<em>银沙丘</em>) echoing the landscapes of <em>Where Winter Whispered</em>.</li>
-                <li><strong>Chinese IP &amp; factory preparation:</strong> Incorporated <strong>Laibuding Digital Technology (来布丁数字科技)</strong> in Chengdu High-Tech Zone (May 2026), secured Chinese copyright registration (Sichuan Provincial Copyright Bureau) and Chinese trademark protection, and prepared the Five Elements edition for factory production.</li>
+                <li><strong>Incorporated entity (May 2026):</strong> Formally registered a digital &amp; tabletop game company in Chengdu High-Tech Zone to hold IP, manage manufacturing, and operate releases.</li>
+                <li><strong>Chinese copyright &amp; trademark:</strong> Secured official Chinese copyright registration for the rulebook (Sichuan Provincial Copyright Bureau, May 2026) alongside Chinese trademark protection for <em>千行彰</em>.</li>
+                <li><strong>Factory-ready Five Elements edition:</strong> Built complete component specification sheets, box-insert layouts, factory quote packs, and print artwork for the 15-tile Chinese Five Elements tabletop release.</li>
               </ul>
             </div>
           </article>
 
-          <!-- STAGE 3: FROM VISUAL DESIGN & STUDIO TO GODOT ENGINE -->
+          <!-- STAGE 3: RESTORED INTACT — DIGITAL GAME IN GODOT -->
           <article id="fw-stage-3" class="stage-card reveal">
             <div class="stage-content">
-              <span class="stage-tag stage-tag--blue">Stage 03 &middot; Physical Craft &amp; Godot Digital Game</span>
-              <h3>Bringing Fragile World Into Godot—Without a Coding Background</h3>
+              <span class="stage-tag stage-tag--blue">Stage 03 &middot; Digital Game in Godot Engine</span>
+              <h3>Shipping a Networked Strategy Game in Godot—Without a Coding Background</h3>
               <p>
-                Tabletop hidden-information games have one real friction point: tracking private positions by hand
-                takes discipline, and you always need a second person across the table. Digitizing <em>Fragile World</em>
-                wasn’t just porting cardboard to a screen—it was rebuilding the experience so rules teach themselves
-                through clear visual feedback, matches move faster, and players can review every turn like chess.
+                Physical board games face a natural bottleneck: hidden-information rules are easy to misplay by
+                hand, and players need someone across the table to practice. Even though I do not write code by
+                hand, I learned how to direct software architecture, test edge cases ruthlessly, and collaborate
+                with AI coding tools to build the full digital version in <strong>Godot 4.7 (.NET / C# + GDScript)</strong>.
               </p>
               <p>
-                Even though I don’t code by hand, I directed the entire digital build in <strong>Godot 4.7 (.NET / C# +
-                GDScript)</strong> for Windows, macOS (Universal), and Android—pairing the Five Elements physical edition
-                with a digital country-themed release complete with trained AI and online play.
+                What started as a simple 4&times;4 movement test grew into a cross-platform game targeting
+                <strong>Steam (Windows &amp; macOS Universal)</strong> and <strong>Android</strong>—complete with
+                a C# self-play AI training engine, US-hosted online multiplayer, phase-accurate match replay, and
+                interactive tutorials.
               </p>
               <ul class="stage-highlights stage-highlights--blue">
-                <li><strong>Exact digital rule engine:</strong> Enforces both <em>Beginner Hide &amp; Seek</em> and full <em>Continental Visa</em> (Lift-Bombing, Traps, Open Sheet records, outside-map travel, and strict resolution ordering) while keeping hidden positions truly private.</li>
+                <li><strong>Exact digital rulebook enforcement:</strong> Supports both <em>Beginner Hide &amp; Seek</em> (3&times;4) and full <em>Continental Visa</em> (4&times;4 with Lift-Bombing, Traps, Open Sheet records, outside-map travel, and strict resolution ordering).</li>
                 <li><strong>Custom C# trained AI (<code>fastcore</code>):</strong> Runs high-speed headless match simulations to train multi-generation AI opponents, plus an in-game AI Hint and post-match Review Coach.</li>
-                <li><strong>Online multiplayer &amp; competitive integrity:</strong> Room-code online matches with 5-minute reconnects, server-refereed ranked matchmaking, phase-accurate replay/rewind, interactive tutorials, EN/ZH localization, and custom piano phase music.</li>
+                <li><strong>Online multiplayer &amp; competitive integrity:</strong> Room-code matches with 5-minute reconnects, server-refereed ranked matchmaking, sealed hidden information, and anti-bot / anti-boost defenses.</li>
+                <li><strong>Craft &amp; player experience:</strong> Interactive lessons, custom puzzle workshop, English &amp; Chinese localization, classical piano phase music, living physics title screen, and an optional 3D top-angle perspective shader.</li>
               </ul>
             </div>
 
             <div class="media-pair">
-              <figure class="media-frame">
+              <figure class="media-frame media-frame--wide">
                 <img
-                  src="assets/fw-pdf-wuxing-grid.jpg"
-                  alt="Four Five Elements collector tile designs from 千行彰: Plum Blossom in Snow, Waterfall, Silver Dune, and Crescent Moon"
-                  data-lightbox-src="assets/fw-pdf-wuxing-grid.jpg"
-                  data-lightbox-caption="Story-driven Five Elements (五行 / 千行彰) tile designs prepared for the Chinese physical edition: Plum Blossom in Snow (梅雪), Waterfall (瀑布), Silver Dune (银沙丘), and Crescent Moon (月牙)."
+                  src="assets/fw-godot-menu.jpg"
+                  alt="Fragile World Godot Living Menu screen with floating tiles and character"
+                  data-lightbox-src="assets/fw-godot-menu.jpg"
+                  data-lightbox-caption="The Living Menu in Godot 4.7—an interactive physics playground where board tiles and pawns drift and react before you press Play."
                 />
-                <figcaption>Five Elements (千行彰) story-driven tile art</figcaption>
+                <figcaption>Living Menu built in Godot 4.7 (.NET)</figcaption>
               </figure>
-              <figure class="media-frame">
+              <figure class="media-frame media-frame--wide">
                 <img
-                  src="assets/fw-pdf-board.jpg"
-                  alt="Close-up of Fragile World modular route tiles arranged across a dark textured table"
-                  data-lightbox-src="assets/fw-pdf-board.jpg"
-                  data-lightbox-caption="Modular tile geometry in play—colored route intersections turning every board layout into a fresh strategic puzzle."
+                  src="assets/fw-godot-gameplay.png"
+                  alt="Fragile World live Godot match interface showing 12 tiles, legal movement highlights, and Hidden Information mode"
+                  data-lightbox-src="assets/fw-godot-gameplay.png"
+                  data-lightbox-caption="Live match view in Godot—automatic route calculation, green legal move previews, undo/rotate controls, replay history, and enforced hidden information."
                 />
-                <figcaption>Modular tile geometry &amp; route intersections</figcaption>
+                <figcaption>Live match UI with hidden-info enforcement</figcaption>
               </figure>
             </div>
           </article>
+        </div>
+
+        <!-- EASTER EGG: GOD SAID CUT, AMEN! (2026 EPIC AI MEGAJAM) -->
+        <div class="easter-egg-wrap reveal">
+          <button
+            type="button"
+            class="easter-egg-trigger"
+            id="easter-egg-trigger"
+            aria-expanded="false"
+            aria-controls="easter-egg-panel"
+          >
+            <span class="easter-egg-spark">&#10022;</span>
+            <span class="easter-egg-copy">
+              <strong>Easter Egg &middot; Fragile World isn’t the only game I made.</strong>
+              <span>Uncover a cosmic puzzle game built for Epic Games’ 2026 AI MegaJam &rarr;</span>
+            </span>
+            <span class="easter-egg-toggle" id="easter-egg-toggle">Reveal</span>
+          </button>
+
+          <div class="easter-egg-panel" id="easter-egg-panel" hidden>
+            <div class="easter-egg-grid">
+              <div class="easter-egg-story">
+                <span class="easter-egg-badge">2026 Epic AI MegaJam &middot; Unreal Engine 5.8</span>
+                <h3>God Said Cut, Amen!</h3>
+                <p>
+                  Built for <strong>Epic Games’ 2026 AI MegaJam</strong> around the official theme
+                  <strong>“Director’s Cut”</strong>, in remote GitHub collaboration with my friend James—each of us
+                  directing AI coding tools inside Unreal Engine 5.8 (C++) without hand-coding.
+                </p>
+                <p>
+                  Instead of making a literal film-editing game, I flipped <em>Director’s Cut</em> into a
+                  <strong>prophecy-fulfilling cosmic sandbox</strong>: you are not a movie director—you are carrying out
+                  the will of God. Each puzzle shows you <strong>The Prophecy</strong>, a strange future snapshot of the
+                  solar system (a vanished Sun, planets shattered into debris rings, oxygen-filled space, or wormholes).
+                  Starting from the real solar system, you edit physics—swap planets, alter gravity, launch or pin worlds—let
+                  time run forward, and press <strong>Cut</strong> at the exact moment reality fulfills the prophecy.
+                </p>
+                <ul class="easter-egg-list">
+                  <li><strong>19 handcrafted cosmic puzzles</strong> arranged in a branching <em>Puzzle Tree</em>—from <em>The Sunless Sky</em> and <em>The Polar Flame</em> to <em>Ring from Ruins</em>, <em>White Hole</em>, <em>Wormhole Drift</em>, and <em>The Last Prophecy</em>.</li>
+                  <li><strong>“Make a Prophecy” creator:</strong> Design your own altered solar systems and share prophecies with others.</li>
+                  <li><strong>Visual deduction first:</strong> No heavy text walls—you infer altered physics directly from planetary rings, lighting, orbits, and debris.</li>
+                </ul>
+
+                <div class="easter-egg-download">
+                  <div>
+                    <strong>God Said Cut, Amen! &mdash; Windows Build</strong>
+                    <span>Unreal Engine 5.8 &middot; <code>God said cut Amen 12.6.26.zip</code></span>
+                  </div>
+                  <span class="easter-egg-pill">Download link coming soon</span>
+                </div>
+              </div>
+
+              <div class="easter-egg-gallery">
+                <figure class="easter-egg-shot easter-egg-shot--hero">
+                  <img
+                    src="assets/gsca-cover.png"
+                    alt="God Said Cut, Amen! illustrated title art with cosmic hand plucking a star"
+                    data-lightbox-src="assets/gsca-cover.png"
+                    data-lightbox-caption="God Said Cut, Amen! — Official cover art for the 2026 Epic AI MegaJam (Theme: Director's Cut)."
+                  />
+                </figure>
+                <div class="easter-egg-subgrid">
+                  <figure class="easter-egg-shot">
+                    <img
+                      src="assets/gsca-gameplay.png"
+                      alt="God Said Cut, Amen! gameplay showing Ring from Ruins puzzle and The Prophecy stained-glass panel"
+                      data-lightbox-src="assets/gsca-gameplay.png"
+                      data-lightbox-caption="In-game orbital puzzle ('Ring from Ruins')—comparing live solar system physics against The Prophecy before pressing Cut."
+                    />
+                  </figure>
+                  <figure class="easter-egg-shot">
+                    <img
+                      src="assets/gsca-tree.png"
+                      alt="God Said Cut, Amen! 19-level branching Puzzle Tree screen"
+                      data-lightbox-src="assets/gsca-tree.png"
+                      data-lightbox-caption="The 19-level branching Puzzle Tree plus custom 'Paste prophecy' sharing."
+                    />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         BEFORE WHERE WINTER WHISPERED (EARLIER PROJECTS SLOT)
+         TOPIC VIEW: BEFORE WHERE WINTER WHISPERED
          ==================================================================== -->
-    <section id="before-www" class="section">
+    <section id="before-www" class="section topic-view" data-topic-view="before-www">
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title">Before Where Winter Whispered</h2>
@@ -644,10 +758,10 @@
         </p>
       </div>
       <div class="footer-links">
-        <a href="#winter-whispered">Where Winter Whispered</a>
-        <a href="#fragile-world">Fragile World</a>
-        <a href="#before-www">Before WWW</a>
-        <a href="#top">Back to Top &uarr;</a>
+        <a href="#home" data-topic-link="home">Home</a>
+        <a href="#winter-whispered" data-topic-link="winter-whispered">Where Winter Whispered</a>
+        <a href="#fragile-world" data-topic-link="fragile-world">Fragile World</a>
+        <a href="#before-www" data-topic-link="before-www">Before WWW</a>
       </div>
     </div>
   </footer>
@@ -659,6 +773,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
