@@ -1,0 +1,803 @@
+/* ==========================================================================
+   Wu Wei Portfolio — Interactive Components & Local Inline Text Editor
+   ========================================================================== */
+
+(() => {
+  /* ------------------------------------------------------------------------
+     1. Where Winter Whispered — Interactive World Atlas Data
+     ------------------------------------------------------------------------ */
+  const DEFAULT_ATLAS = {
+    tent: {
+      kicker: "Core Premise & Epistemic Rule",
+      title: "The White Tent on the Bearing",
+      paragraphs: [
+        "High above the cloudbound peaks of Cloudsway stands a solitary white tent with no priests, idols, or throne—only a wooden box, a hanging cord, and a warning card: “Ponder before pulling.” A visitor holds a question silently in mind, pulls the cord, and receives an answer that burns to ash after being read.",
+        "Society repeats three rules as fact: one draw per decade, one question per card, and whatever is written comes to pass. Yet the deepest twist is epistemic: the Tent answers inside the boundaries of the asker’s own understanding—leaving room for misinterpretation, puppets, institutional staging, and human hands behind apparent divinity.",
+      ],
+    },
+    tgs: {
+      kicker: "Economic Institution",
+      title: "True Goods Society (TGS)",
+      paragraphs: [
+        "Founded by merchants to protect trade routes (“camels from foxes”), the True Goods Society grows into the world’s premier coordinator of specialists, routes, and contracted questions. Its stated horizon is the Ultimate Sight: enough knowledge and abundance to free humanity from involuntary labor.",
+        "Its structural paradox drives much of the novel: perpetual progress demands constant sacrifice, discipline, and deferred happiness—meaning the Society may never allow humanity to actually arrive at the freedom it promises.",
+      ],
+    },
+    voice: {
+      kicker: "Old Authority & Statecraft",
+      title: "The Voice & The Court of Card",
+      paragraphs: [
+        "Predating the Tent, the Voice began as an imperial religious-administrative order placing Guidances beside local rulers. Once prophecy weakens conventional armies—because surprise, logistics, and secrets can be queried—the Voice struggles to preserve authority through access, law, and moral framing.",
+        "Meanwhile, the Court of Card adjudicates disputes between buyers and contracted askers who sell their once-a-decade opportunity—exposing the impossibility of verifying an unspoken question or a personalized answer.",
+      ],
+    },
+    lands: {
+      kicker: "World Geography",
+      title: "Fallspray, Silversand & The Table Sea",
+      paragraphs: [
+        "Fallspray is a kingdom built around an immense falling-and-ascending water phenomenon where mist rises like clouds—later scarred by the Triple Years Drought. Beyond it lies Silversand, a reflective desert targeted by Hagon and Edal’s atmospheric “path above,” and Autumnpole, famed for purple apples and the Leaf King.",
+        "At the eastern edge stretches the nearly waveless Table Sea, where gravity weakens, air thins, and the horizon refuses ordinary curvature—a laboratory for mathematicians studying eclipses, cosmic rays, and the physics of value.",
+      ],
+    },
+    pink: {
+      kicker: "Monetary Speculation",
+      title: "Pink & Time-Lock Matter",
+      paragraphs: [
+        "When prophecy makes discovering new gold mines—or even alchemical gold—inevitable, gold collapses as a store of value. The Three Fruits (Tomato, Grape, and Strawberry) debate how to build a currency that survives total knowledge of its own origin.",
+        "The answer is Pink: time-lock matter engineered to resist alteration until scheduled divisions. Yet even the perfect anti-alchemy currency reveals a dark institutional truth—power doesn’t merely solve crises; it stages the crisis after the solution is ready.",
+      ],
+    },
+    colorful: {
+      kicker: "Philosophical Counterpoint",
+      title: "Colorful Questions",
+      paragraphs: [
+        "Against merchants and rulers who weaponize prophecy for leverage, Strawberry dreams of “colorful questions”—spending a once-in-a-decade card on beauty, memory, unseen colors, or tenderness no ordinary science would ever chase.",
+        "Even this ideal refuses easy sentimentality: if authorities encourage citizens to spend their rare opportunities on harmless private beauty, romance itself becomes a political safety valve that leaves power unchallenged.",
+      ],
+    },
+  };
+
+  /* ------------------------------------------------------------------------
+     2. Story Excerpt Reader Data
+     ------------------------------------------------------------------------ */
+  const DEFAULT_EXCERPTS = {
+    ch3: {
+      title: "Chapter Three: Sunken Sun",
+      meta: "Opening passage — English Fable edition",
+      paragraphs: [
+        "Gold did not first lose its value when men discovered a new mine. It lost its value when they learned that a new mine could always be discovered.",
+        "Above the mountains of Cloudsway, where the snow moved sideways and the sun seemed no warmer than a painted coin, there stood a white tent. No one remembered seeing it built. Inside were no idols, no priests, and no throne—only a table, a wooden box, and a cord hanging from the box.",
+        "A visitor entered alone, held a question in mind, and pulled the cord. A card fell from the box with an answer written upon it. The question did not need to be spoken. This made lying difficult to detect and truth almost impossible to prove.",
+        "In time, three rules came to be repeated as fact. A person could draw only once in ten years. A card answered only one question. Whatever was written upon it would come to pass. People who pulled too soon received blank cards. Cards that had been read burned of their own accord, and water would not put them out.",
+        "The world had acquired one possession that could not be stolen, stored, or inherited. It could only be awaited. From that time onward, questions became money. And money, in return, became the question.",
+        "The True Goods Society summoned three men to solve the problem. They were called Tomato, Grape, and Strawberry. Later histories named them the Three Fruits, as though they had ripened on the same branch and were destined to sit at the same table. In truth, they trusted one another only slightly more than they trusted the gold.",
+      ],
+    },
+    ch1: {
+      title: "Chapter One: Where Winter Whispered",
+      meta: "Excerpt — Dan meets the Merchant outside the white Tent",
+      paragraphs: [
+        "His name was Dan, son of the Councilor of Fallspray. Wishing to see the world before he died unexpectedly someday, he left home at the age of sixteen and came to Cloudsway, upon the mountains, where a round white tent awaited the few. On a table inside rested a flipped card that read: “Ponder before pulling.”",
+        "“What are you asking?” shouted the Merchant standing on the snowy ground before the entrance, holding the carved walking stick of the True Goods Society.",
+        "“I want to know when I’ll die so I can plan my life well,” Dan answered. “I’m not afraid of death.”",
+        "“Of course,” the Merchant smiled faintly, “but what about dying? Can you live to die? Leave this place. It’s not wise to know how a story ends before it begins.”",
+        "“How would you know? You didn’t ask—”",
+        "“I did,” the Merchant replied in an unbelievably peaceful voice. “When I was a boy. I asked it, came back, asked the same question, and got the same answer. Then I knew my story had been decided. I was never free, yet I had years ahead. One day before I had enough fear, I would die... at least till today.”",
+      ],
+    },
+  };
+
+  const ATLAS_ENTRIES = JSON.parse(JSON.stringify(DEFAULT_ATLAS));
+  const EXCERPTS = JSON.parse(JSON.stringify(DEFAULT_EXCERPTS));
+
+  let activeAtlasKey = "tent";
+  let activeExcerptKey = "ch3";
+  let isEditing = false;
+
+  const atlasTabs = document.querySelectorAll("[data-atlas]");
+  const atlasEntryEl = document.getElementById("atlas-entry");
+
+  const excerptTabs = document.querySelectorAll("[data-excerpt]");
+  const readerBodyEl = document.getElementById("reader-body");
+  const readerScrollEl = document.getElementById("reader-scroll");
+  const readerProgressBar = document.getElementById("reader-progress-bar");
+  const readerScrollHint = document.getElementById("reader-scroll-hint");
+
+  function syncDynamicAtlasEdits() {
+    if (!atlasEntryEl || !ATLAS_ENTRIES[activeAtlasKey]) return;
+    const kickerEl = atlasEntryEl.querySelector(".atlas-entry-kicker");
+    const titleEl = atlasEntryEl.querySelector("h4");
+    const bodyEl = atlasEntryEl.querySelector(".atlas-entry-paragraphs");
+    if (kickerEl) ATLAS_ENTRIES[activeAtlasKey].kicker = kickerEl.innerText.trim();
+    if (titleEl) ATLAS_ENTRIES[activeAtlasKey].title = titleEl.innerText.trim();
+    if (bodyEl) {
+      const paras = Array.from(bodyEl.querySelectorAll("p"))
+        .map((p) => p.innerText.trim())
+        .filter(Boolean);
+      if (paras.length) {
+        ATLAS_ENTRIES[activeAtlasKey].paragraphs = paras;
+      } else {
+        const split = bodyEl.innerText
+          .split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (split.length) ATLAS_ENTRIES[activeAtlasKey].paragraphs = split;
+      }
+    }
+  }
+
+  function syncDynamicExcerptEdits() {
+    if (!readerBodyEl || !EXCERPTS[activeExcerptKey]) return;
+    const titleEl = readerBodyEl.querySelector(".reader-chapter-title");
+    const metaEl = readerBodyEl.querySelector(".reader-chapter-meta");
+    const proseEl = readerBodyEl.querySelector(".reader-prose");
+    if (titleEl) EXCERPTS[activeExcerptKey].title = titleEl.innerText.trim();
+    if (metaEl) EXCERPTS[activeExcerptKey].meta = metaEl.innerText.trim();
+    if (proseEl) {
+      const rawLines = proseEl.innerText
+        .split(/\n+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (rawLines.length) EXCERPTS[activeExcerptKey].paragraphs = rawLines;
+    }
+  }
+
+  function applyEditableFlag(el, enabled) {
+    if (!el) return;
+    el.setAttribute("data-editable", "true");
+    el.setAttribute("contenteditable", enabled ? "true" : "false");
+    if (enabled) el.setAttribute("spellcheck", "true");
+  }
+
+  function renderAtlas(key) {
+    activeAtlasKey = key;
+    const entry = ATLAS_ENTRIES[key];
+    if (!entry || !atlasEntryEl) return;
+    atlasEntryEl.innerHTML = `
+      <div class="atlas-entry-kicker"></div>
+      <h4></h4>
+      <div class="atlas-entry-paragraphs"></div>
+    `;
+    const kickerEl = atlasEntryEl.querySelector(".atlas-entry-kicker");
+    const titleEl = atlasEntryEl.querySelector("h4");
+    const bodyEl = atlasEntryEl.querySelector(".atlas-entry-paragraphs");
+    kickerEl.textContent = entry.kicker;
+    titleEl.textContent = entry.title;
+    entry.paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      bodyEl.appendChild(p);
+    });
+    applyEditableFlag(kickerEl, isEditing);
+    applyEditableFlag(titleEl, isEditing);
+    applyEditableFlag(bodyEl, isEditing);
+  }
+
+  atlasTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (isEditing) syncDynamicAtlasEdits();
+      const key = tab.getAttribute("data-atlas");
+      atlasTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      renderAtlas(key);
+    });
+  });
+
+  function updateReaderProgress() {
+    if (!readerScrollEl || !readerProgressBar) return;
+    const maxScroll = readerScrollEl.scrollHeight - readerScrollEl.clientHeight;
+    if (maxScroll <= 4) {
+      readerProgressBar.style.width = "100%";
+      if (readerScrollHint) readerScrollHint.textContent = "Scrollable chapter view";
+      return;
+    }
+    const pct = Math.min(100, Math.max(0, Math.round((readerScrollEl.scrollTop / maxScroll) * 100)));
+    readerProgressBar.style.width = `${pct}%`;
+    if (readerScrollHint) readerScrollHint.textContent = `Reading progress: ${pct}%`;
+  }
+
+  function renderExcerpt(key) {
+    activeExcerptKey = key;
+    const data = EXCERPTS[key];
+    if (!data || !readerBodyEl) return;
+    readerBodyEl.innerHTML = `
+      <h3 class="reader-chapter-title"></h3>
+      <p class="reader-chapter-meta"></p>
+      <div class="reader-prose"></div>
+    `;
+    const titleEl = readerBodyEl.querySelector(".reader-chapter-title");
+    const metaEl = readerBodyEl.querySelector(".reader-chapter-meta");
+    const proseEl = readerBodyEl.querySelector(".reader-prose");
+    titleEl.textContent = data.title;
+    metaEl.textContent = data.meta;
+    data.paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      proseEl.appendChild(p);
+    });
+    applyEditableFlag(titleEl, isEditing);
+    applyEditableFlag(metaEl, isEditing);
+    applyEditableFlag(proseEl, isEditing);
+
+    if (readerScrollEl) {
+      readerScrollEl.scrollTop = 0;
+      requestAnimationFrame(updateReaderProgress);
+    }
+  }
+
+  if (readerScrollEl) {
+    readerScrollEl.addEventListener("scroll", updateReaderProgress, { passive: true });
+    window.addEventListener("resize", updateReaderProgress);
+  }
+
+  excerptTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (isEditing) syncDynamicExcerptEdits();
+      const key = tab.getAttribute("data-excerpt");
+      excerptTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      renderExcerpt(key);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     3. Lightbox Image Zoom
+     ------------------------------------------------------------------------ */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  function openLightbox(src, caption) {
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "Expanded project visual";
+    lightboxCaption.textContent = caption || "";
+    lightbox.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (isEditing) return;
+      const src = el.getAttribute("data-lightbox-src");
+      const caption = el.getAttribute("data-lightbox-caption") || "";
+      if (src) openLightbox(src, caption);
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  /* ------------------------------------------------------------------------
+     4. Stage Pills Active Sync & Scroll Reveal
+     ------------------------------------------------------------------------ */
+  const stagePills = document.querySelectorAll(".stage-pill");
+  stagePills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      stagePills.forEach((p) => p.classList.remove("is-active"));
+      pill.classList.add("is-active");
+    });
+  });
+
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Inline Text Editing + Persistence (content-overrides.json)
+     ------------------------------------------------------------------------ */
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v2";
+  const EDITABLE_SELECTOR = [
+    "main h1",
+    "main h2",
+    "main h3",
+    "main p",
+    "main blockquote",
+    "main figcaption",
+    ".fact-num",
+    ".fact-label",
+    ".www-stat strong",
+    ".www-stat span",
+    ".stage-tag",
+    ".stage-highlights li",
+    ".chapter-item strong",
+    ".chapter-item > div > span",
+    ".pill",
+    ".pillar-num",
+    ".showcase-kicker",
+    ".showcase-arrow",
+    ".showcase-note span",
+    ".download-slot strong",
+    ".download-slot span",
+    ".download-badge",
+    ".badge-pill",
+    ".footer-note",
+  ].join(", ");
+
+  const staticEditableEls = Array.from(document.querySelectorAll(EDITABLE_SELECTOR)).filter(
+    (el) => !el.closest("#atlas-entry") && !el.closest("#reader-body") && !el.closest(".reader-footer")
+  );
+
+  const initialDomSnapshots = {};
+  staticEditableEls.forEach((el, idx) => {
+    const key = `el-${idx}`;
+    el.setAttribute("data-edit-key", key);
+    el.setAttribute("data-editable", "true");
+    initialDomSnapshots[key] = el.innerHTML;
+  });
+
+  function applyOverrides(data) {
+    if (!data || typeof data !== "object") return;
+    if (data.dom && typeof data.dom === "object") {
+      staticEditableEls.forEach((el) => {
+        const key = el.getAttribute("data-edit-key");
+        if (key && Object.prototype.hasOwnProperty.call(data.dom, key)) {
+          el.innerHTML = data.dom[key];
+        }
+      });
+    }
+    if (data.atlas && typeof data.atlas === "object") {
+      Object.keys(data.atlas).forEach((k) => {
+        if (ATLAS_ENTRIES[k]) ATLAS_ENTRIES[k] = data.atlas[k];
+      });
+    }
+    if (data.excerpts && typeof data.excerpts === "object") {
+      Object.keys(data.excerpts).forEach((k) => {
+        if (EXCERPTS[k]) EXCERPTS[k] = data.excerpts[k];
+      });
+    }
+  }
+
+  function collectOverrides() {
+    syncDynamicAtlasEdits();
+    syncDynamicExcerptEdits();
+    const dom = {};
+    staticEditableEls.forEach((el) => {
+      const key = el.getAttribute("data-edit-key");
+      if (key && el.innerHTML !== initialDomSnapshots[key]) {
+        dom[key] = el.innerHTML;
+      }
+    });
+    const atlas = {};
+    Object.keys(ATLAS_ENTRIES).forEach((k) => {
+      if (JSON.stringify(ATLAS_ENTRIES[k]) !== JSON.stringify(DEFAULT_ATLAS[k])) {
+        atlas[k] = ATLAS_ENTRIES[k];
+      }
+    });
+    const excerpts = {};
+    Object.keys(EXCERPTS).forEach((k) => {
+      if (JSON.stringify(EXCERPTS[k]) !== JSON.stringify(DEFAULT_EXCERPTS[k])) {
+        excerpts[k] = EXCERPTS[k];
+      }
+    });
+    return { dom, atlas, excerpts };
+  }
+
+  async function loadInitialContent() {
+    let loaded = null;
+    try {
+      const res = await fetch(`content-overrides.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) loaded = await res.json();
+    } catch (_) {
+      // Fallback to localStorage if opened directly via file://
+    }
+    if (!loaded || (!Object.keys(loaded.dom || {}).length && !Object.keys(loaded.atlas || {}).length && !Object.keys(loaded.excerpts || {}).length)) {
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) loaded = JSON.parse(localRaw);
+      } catch (_) {}
+    }
+    if (loaded) applyOverrides(loaded);
+    renderAtlas(activeAtlasKey);
+    renderExcerpt(activeExcerptKey);
+  }
+
+  const isLocalEnv =
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost" ||
+    window.location.protocol === "file:" ||
+    new URLSearchParams(window.location.search).get("edit") === "1";
+
+  function setEditingMode(enabled) {
+    isEditing = enabled;
+    document.body.classList.toggle("is-editing", enabled);
+    staticEditableEls.forEach((el) => {
+      el.setAttribute("contenteditable", enabled ? "true" : "false");
+      if (enabled) el.setAttribute("spellcheck", "true");
+    });
+    renderAtlas(activeAtlasKey);
+    renderExcerpt(activeExcerptKey);
+
+    const toggleBtn = document.getElementById("editor-toggle-btn");
+    const saveBtn = document.getElementById("editor-save-btn");
+    const resetBtn = document.getElementById("editor-reset-btn");
+    const statusEl = document.getElementById("editor-status");
+    if (toggleBtn) toggleBtn.textContent = enabled ? "Done" : "Edit Text";
+    if (saveBtn) saveBtn.hidden = !enabled;
+    if (resetBtn) resetBtn.hidden = !enabled;
+    if (statusEl) statusEl.textContent = enabled ? "Click any text to edit" : "";
+  }
+
+  // Prevent anchor navigation while clicking inside editable hero cards
+  document.addEventListener("click", (e) => {
+    if (!isEditing) return;
+    const anchor = e.target.closest("a");
+    if (anchor && anchor.querySelector('[data-editable="true"]')) {
+      e.preventDefault();
+    }
+  });
+
+  function mountEditorDock() {
+    if (document.getElementById("editor-dock")) return;
+    const dock = document.createElement("div");
+    dock.id = "editor-dock";
+    dock.className = "editor-dock";
+    dock.innerHTML = `
+      <span class="editor-dock-status" id="editor-status"></span>
+      <button type="button" class="editor-dock-btn editor-dock-btn--save" id="editor-save-btn" hidden>Save Changes</button>
+      <button type="button" class="editor-dock-btn" id="editor-reset-btn" hidden>Reset</button>
+      <button type="button" class="editor-dock-btn editor-dock-btn--primary" id="editor-toggle-btn">Edit Text</button>
+    `;
+    document.body.appendChild(dock);
+
+    const toggleBtn = document.getElementById("editor-toggle-btn");
+    const saveBtn = document.getElementById("editor-save-btn");
+    const resetBtn = document.getElementById("editor-reset-btn");
+    const statusEl = document.getElementById("editor-status");
+
+    toggleBtn.addEventListener("click", () => {
+      if (isEditing) {
+        syncDynamicAtlasEdits();
+        syncDynamicExcerptEdits();
+      }
+      setEditingMode(!isEditing);
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      const payload = collectOverrides();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+
+      statusEl.textContent = "Saving...";
+      try {
+        const res = await fetch("/api/save-content", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          statusEl.textContent = "Saved to website files!";
+          setTimeout(() => {
+            if (isEditing) statusEl.textContent = "Click any text to edit";
+          }, 2500);
+          return;
+        }
+      } catch (_) {}
+
+      // Fallback when opened via file:// without local server: download JSON file
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "content-overrides.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      statusEl.textContent = "Saved locally & downloaded JSON";
+    });
+
+    resetBtn.addEventListener("click", async () => {
+      if (!window.confirm("Reset all your custom text edits back to the original text?")) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      try {
+        await fetch("/api/save-content", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ dom: {}, atlas: {}, excerpts: {} }),
+        });
+      } catch (_) {}
+      window.location.reload();
+    });
+  }
+
+  if (isLocalEnv) {
+    mountEditorDock();
+  }
+
+  // Hidden keyboard shortcut (Ctrl+Shift+E) works anytime
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
+      e.preventDefault();
+      mountEditorDock();
+      setEditingMode(!isEditing);
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     6. Living Watercolor Motion for Where Winter Whispered
+     ------------------------------------------------------------------------ */
+  function initLivingWatercolor() {
+    const canvas = document.getElementById("www-motion-canvas");
+    const baseImg = document.getElementById("main-www-art");
+    if (!canvas || !baseImg) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let isVisible = true;
+    let rafId = null;
+    let lastTime = performance.now();
+    let elapsed = Math.random() * 100; // randomized phase so every load feels unique
+
+    // Soft rolling mist clouds across sky & tent ridge
+    const mistWisps = [];
+    // Soft snow-mist plumes drifting downward off the lower cliff abyss
+    const cliffPlumes = [];
+    // Painterly sideways snow flakes & fine wind streaks
+    const snowFlakes = [];
+    const windStreaks = [];
+
+    function rand(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function seedParticles() {
+      mistWisps.length = 0;
+      cliffPlumes.length = 0;
+      snowFlakes.length = 0;
+      windStreaks.length = 0;
+
+      for (let i = 0; i < 9; i++) {
+        const cool = i % 3 === 0;
+        mistWisps.push({
+          x: rand(-width * 0.3, width * 1.2),
+          y: rand(height * 0.04, height * 0.62),
+          rx: rand(width * 0.24, width * 0.46),
+          ry: rand(height * 0.11, height * 0.22),
+          vx: rand(6, 15),
+          vyBase: rand(-1.4, 1.8),
+          phase: rand(0, Math.PI * 2),
+          freq: rand(0.18, 0.37),
+          alpha: rand(0.08, 0.19),
+          color: cool ? "182, 198, 218" : "244, 248, 253",
+        });
+      }
+
+      for (let i = 0; i < 8; i++) {
+        cliffPlumes.push({
+          x: rand(width * 0.05, width * 0.95),
+          y: rand(height * 0.46, height * 1.05),
+          rx: rand(width * 0.08, width * 0.18),
+          ry: rand(height * 0.14, height * 0.28),
+          vx: rand(3, 9),
+          vy: rand(10, 22),
+          phase: rand(0, Math.PI * 2),
+          maxAlpha: rand(0.08, 0.16),
+        });
+      }
+
+      for (let i = 0; i < 58; i++) {
+        const depth = Math.random(); // 0 = far/hazy, 1 = closer
+        snowFlakes.push({
+          x: rand(0, width),
+          y: rand(0, height),
+          r: 1.0 + depth * 2.4,
+          vx: 16 + depth * 34 + rand(-4, 6),
+          vy: 5 + depth * 12 + rand(-2, 3),
+          alpha: 0.18 + depth * 0.38,
+          wobbleAmp: rand(4, 12),
+          wobbleFreq: rand(0.6, 1.5),
+          phase: rand(0, Math.PI * 2),
+        });
+      }
+
+      for (let i = 0; i < 16; i++) {
+        windStreaks.push({
+          x: rand(-width * 0.2, width * 1.1),
+          y: rand(height * 0.05, height * 0.72),
+          len: rand(18, 46),
+          vx: rand(55, 110),
+          vy: rand(14, 30),
+          alpha: rand(0.14, 0.32),
+          phase: rand(0, Math.PI * 2),
+        });
+      }
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!snowFlakes.length) seedParticles();
+    }
+
+    function drawSoftEllipse(x, y, rx, ry, colorRgb, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1, ry / rx);
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      grad.addColorStop(0, `rgba(${colorRgb}, ${alpha})`);
+      grad.addColorStop(0.55, `rgba(${colorRgb}, ${alpha * 0.42})`);
+      grad.addColorStop(1, `rgba(${colorRgb}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function frame(now) {
+      rafId = requestAnimationFrame(frame);
+      if (!isVisible || !width || !height) {
+        lastTime = now;
+        return;
+      }
+
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      elapsed += dt;
+
+      // Non-repeating organic breathing drift on the watercolor canvas itself
+      const scale = 1.055 + Math.sin(elapsed * 0.11) * 0.015 + Math.cos(elapsed * 0.071) * 0.008;
+      const tx = Math.sin(elapsed * 0.13) * 6.5 + Math.cos(elapsed * 0.083) * 3.2;
+      const ty = Math.cos(elapsed * 0.107) * 4.2 + Math.sin(elapsed * 0.067) * 2.2;
+      baseImg.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+      // Organic mountain wind gusts (never loops visibly)
+      const gust =
+        0.78 +
+        0.34 * Math.sin(elapsed * 0.27) +
+        0.19 * Math.sin(elapsed * 0.61 + 1.4) +
+        0.12 * Math.cos(elapsed * 0.13 + 0.6);
+
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Rolling misty watercolor clouds across sky & tent
+      for (let i = 0; i < mistWisps.length; i++) {
+        const m = mistWisps[i];
+        m.x += m.vx * (0.7 + gust * 0.35) * dt;
+        m.y += (m.vyBase + Math.sin(elapsed * m.freq + m.phase) * 2.2) * dt;
+        if (m.x - m.rx > width + 30) {
+          m.x = -m.rx - rand(10, 80);
+          m.y = rand(height * 0.04, height * 0.62);
+        }
+        const pulse = m.alpha * (0.75 + 0.25 * Math.sin(elapsed * m.freq * 1.3 + m.phase));
+        drawSoftEllipse(m.x, m.y, m.rx, m.ry, m.color, pulse);
+      }
+
+      // 2. Soft snow-mist plumes cascading off the lower blurred cliffs
+      for (let i = 0; i < cliffPlumes.length; i++) {
+        const p = cliffPlumes[i];
+        p.x += p.vx * gust * dt;
+        p.y += p.vy * dt;
+        if (p.y - p.ry > height + 20) {
+          p.y = rand(height * 0.44, height * 0.56);
+          p.x = rand(width * 0.06, width * 0.9);
+        }
+        if (p.x - p.rx > width + 20) p.x = -p.rx;
+        // Fade smoothly in near the ridge (~46%) and fade out toward bottom (~100%)
+        const progress = Math.max(0, Math.min(1, (p.y - height * 0.44) / (height * 0.62)));
+        const envelope = Math.sin(progress * Math.PI);
+        drawSoftEllipse(p.x, p.y, p.rx, p.ry, "245, 249, 255", p.maxAlpha * envelope);
+      }
+
+      // 3. Soft sideways watercolor snow motes
+      for (let i = 0; i < snowFlakes.length; i++) {
+        const s = snowFlakes[i];
+        s.x += s.vx * gust * dt;
+        s.y += (s.vy + Math.sin(elapsed * s.wobbleFreq + s.phase) * s.wobbleAmp) * dt;
+        if (s.x > width + 10) {
+          s.x = -10;
+          s.y = rand(-height * 0.15, height * 0.95);
+        }
+        if (s.y > height + 10) {
+          s.y = -10;
+          s.x = rand(-width * 0.15, width * 0.95);
+        }
+        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.1);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${s.alpha})`);
+        grad.addColorStop(0.6, `rgba(236, 243, 252, ${s.alpha * 0.4})`);
+        grad.addColorStop(1, "rgba(236, 243, 252, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Windswept sideways watercolor snow streaks (strengthen subtly with gusts)
+      ctx.lineCap = "round";
+      for (let i = 0; i < windStreaks.length; i++) {
+        const w = windStreaks[i];
+        w.x += w.vx * gust * dt;
+        w.y += w.vy * gust * dt;
+        if (w.x - w.len > width + 20 || w.y - w.len > height + 20) {
+          w.x = rand(-width * 0.25, width * 0.65);
+          w.y = rand(-20, height * 0.6);
+        }
+        const streakAlpha = w.alpha * Math.max(0.25, Math.min(1.1, gust - 0.1)) * (0.65 + 0.35 * Math.sin(elapsed * 1.4 + w.phase));
+        const dx = w.len * (0.85 + gust * 0.25);
+        const dy = dx * 0.27;
+        const grad = ctx.createLinearGradient(w.x, w.y, w.x + dx, w.y + dy);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0)");
+        grad.addColorStop(0.5, `rgba(250, 253, 255, ${streakAlpha})`);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(w.x, w.y);
+        ctx.lineTo(w.x + dx, w.y + dy);
+        ctx.stroke();
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const visObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+          });
+        },
+        { threshold: 0.05 }
+      );
+      visObs.observe(canvas);
+    }
+
+    if ("ResizeObserver" in window) {
+      const resizeObs = new ResizeObserver(resize);
+      resizeObs.observe(canvas);
+    } else {
+      window.addEventListener("resize", resize);
+    }
+
+    resize();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  initLivingWatercolor();
+  loadInitialContent();
+})();
