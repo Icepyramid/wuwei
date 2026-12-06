@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -47,8 +47,8 @@
               At the heart of my work is <strong><em>Where Winter Whispered</em></strong>—a living novel and
               worldbuilding archive exploring prophecy, economics, and human choice. Inside that universe lives
               its secret <strong>Chapter 2.5</strong>, <strong><em>Fragile World (千行彰)</em></strong>: a strategy
-              board game created for that world that went on to become a registered game company and a cross-platform
-              Godot digital game, even though I don’t come from a coding background.
+              board game created for that world that went on to become a registered game company and an in-development
+              cross-platform Godot digital game, even though I don’t come from a coding background.
             </p>
             <div class="hero-actions">
               <a href="#winter-whispered" class="btn btn-primary" data-topic-link="home" data-scroll-target="winter-whispered">Enter Where Winter Whispered</a>
@@ -104,7 +104,7 @@
                 <h2 class="showcase-title">Fragile World (千行彰)</h2>
                 <p class="showcase-desc">
                   A zero-luck strategy board game created for the world of <em>Where Winter
-                  Whispered</em>—grown into a registered company and a Godot digital game.
+                  Whispered</em>—grown into a registered company and an in-development Godot digital demo.
                 </p>
                 <span class="showcase-arrow">Follow the 3-stage journey &rarr;</span>
               </div>
@@ -381,10 +381,11 @@
           <!-- Playable Builds Download Card -->
           <div class="download-card">
             <div>
-              <h3>Try Fragile World</h3>
+              <h3>Try the Fragile World Demo</h3>
               <p>
-                Download playable builds exported from Godot 4.7 for Windows and macOS (Apple Silicon &amp; Intel)
-                as standalone <code>.zip</code> packages.
+                <em>Fragile World</em> is not a finished release yet—it is an actively developing playable demo,
+                with art and music polish still underway as this site is being made, so you may encounter
+                occasional bugs. Download the current desktop demo below to try it early.
               </p>
             </div>
 
@@ -397,8 +398,8 @@
                 rel="noopener"
               >
                 <div>
-                  <strong>Windows Build</strong>
-                  <span>Godot 4.7 &middot; Windows x64 (.zip &middot; ~185 MB)</span>
+                  <strong>Windows Demo Build</strong>
+                  <span>Work-in-progress demo &middot; Windows x64 (.zip &middot; ~185 MB)</span>
                 </div>
                 <span class="download-badge download-badge--live">Download .zip &darr;</span>
               </a>
@@ -410,15 +411,15 @@
                 rel="noopener"
               >
                 <div>
-                  <strong>macOS Build</strong>
-                  <span>Godot 4.7 &middot; Universal Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
+                  <strong>macOS Demo Build</strong>
+                  <span>Work-in-progress demo &middot; Apple Silicon &amp; Intel (.zip &middot; ~236 MB)</span>
                 </div>
                 <span class="download-badge download-badge--live">Download .zip &darr;</span>
               </a>
             </div>
 
             <p class="download-footnote">
-              Supports local play, trained C# AI opponents, and room-code online multiplayer.
+              Includes local play, self-play trained AI opponents, and room-code online play. Art, music, and bug fixes are actively ongoing.
             </p>
           </div>
         </div>
@@ -589,28 +590,28 @@
             </div>
           </article>
 
-          <!-- STAGE 3: RESTORED INTACT — DIGITAL GAME IN GODOT -->
+          <!-- STAGE 3: IN-DEVELOPMENT DIGITAL DEMO & AI TRAINING -->
           <article id="fw-stage-3" class="stage-card reveal">
             <div class="stage-content">
-              <span class="stage-tag stage-tag--blue">Stage 03 &middot; Digital Game in Godot Engine</span>
-              <h3>Shipping a Networked Strategy Game in Godot—Without a Coding Background</h3>
+              <span class="stage-tag stage-tag--blue">Stage 03 &middot; Developing Digital Demo &amp; AI Training</span>
+              <h3>Building a Networked Strategy Demo—Without a Coding Background</h3>
               <p>
                 Physical board games face a natural bottleneck: hidden-information rules are easy to misplay by
                 hand, and players need someone across the table to practice. Even though I do not write code by
                 hand, I learned how to direct software architecture, test edge cases ruthlessly, and collaborate
-                with AI coding tools to build the full digital version in <strong>Godot 4.7 (.NET / C# + GDScript)</strong>.
+                with AI tools to build the digital version in <strong>Godot Engine</strong>.
               </p>
               <p>
-                What started as a simple 4&times;4 movement test grew into a cross-platform game targeting
-                <strong>Steam (Windows &amp; macOS Universal)</strong> and <strong>Android</strong>—complete with
-                a C# self-play AI training engine, US-hosted online multiplayer, phase-accurate match replay, and
-                interactive tutorials.
+                <strong>Where it stands right now:</strong> <em>Fragile World</em> is not a finished, released game
+                yet—it is an <strong>actively developing playable demo</strong> being built toward Windows, macOS,
+                and mobile. Art and music polish are still underway as this site is being made, and players trying
+                the early demo may still run into occasional bugs while we refine every detail.
               </p>
               <ul class="stage-highlights stage-highlights--blue">
                 <li><strong>Exact digital rulebook enforcement:</strong> Supports both <em>Beginner Hide &amp; Seek</em> (3&times;4) and full <em>Continental Visa</em> (4&times;4 with Lift-Bombing, Traps, Open Sheet records, outside-map travel, and strict resolution ordering).</li>
-                <li><strong>Custom C# trained AI (<code>fastcore</code>):</strong> Runs high-speed headless match simulations to train multi-generation AI opponents, plus an in-game AI Hint and post-match Review Coach.</li>
-                <li><strong>Online multiplayer &amp; competitive integrity:</strong> Room-code matches with 5-minute reconnects, server-refereed ranked matchmaking, sealed hidden information, and anti-bot / anti-boost defenses.</li>
-                <li><strong>Craft &amp; player experience:</strong> Interactive lessons, custom puzzle workshop, English &amp; Chinese localization, classical piano phase music, living physics title screen, and an optional 3D top-angle perspective shader.</li>
+                <li><strong>Self-play trained AI &amp; coach:</strong> Powered by a multi-generation neural AI trained on thousands of headless self-play matches, plus an in-game AI Hint and post-match Review Coach.</li>
+                <li><strong>Online play &amp; hidden-info integrity:</strong> Room-code matches with reconnect support, server-refereed hidden information, and phase-accurate match replay.</li>
+                <li><strong>Work-in-progress craft:</strong> Interactive tutorials, custom puzzle workshop, English &amp; Chinese localization, living physics title screen, and original piano phase music—all undergoing active visual and audio polish.</li>
               </ul>
             </div>
 
@@ -620,19 +621,87 @@
                   src="assets/fw-godot-menu.jpg"
                   alt="Fragile World Godot Living Menu screen with floating tiles and character"
                   data-lightbox-src="assets/fw-godot-menu.jpg"
-                  data-lightbox-caption="The Living Menu in Godot 4.7—an interactive physics playground where board tiles and pawns drift and react before you press Play."
+                  data-lightbox-caption="The Living Menu in the Fragile World demo—an interactive physics playground where board tiles and pawns drift and react before you press Play."
                 />
-                <figcaption>Living Menu built in Godot 4.7 (.NET)</figcaption>
+                <figcaption>Living Menu in the developing demo</figcaption>
               </figure>
               <figure class="media-frame media-frame--wide">
                 <img
                   src="assets/fw-godot-gameplay.png"
                   alt="Fragile World live Godot match interface showing 12 tiles, legal movement highlights, and Hidden Information mode"
                   data-lightbox-src="assets/fw-godot-gameplay.png"
-                  data-lightbox-caption="Live match view in Godot—automatic route calculation, green legal move previews, undo/rotate controls, replay history, and enforced hidden information."
+                  data-lightbox-caption="Live match view in the developing demo—automatic route calculation, green legal move previews, undo/rotate controls, replay history, and enforced hidden information."
                 />
                 <figcaption>Live match UI with hidden-info enforcement</figcaption>
               </figure>
+            </div>
+          </article>
+
+          <!-- THE STORY BEHIND FRAGILE WORLD'S AI -->
+          <article id="fw-ai-story" class="ai-story-card reveal">
+            <div class="ai-story-header">
+              <span class="stage-tag stage-tag--blue">Behind the Scenes &middot; Training the AI</span>
+              <h3>Why Chess AI Wasn’t Enough—And How We Trained a Mind for Hidden Information</h3>
+              <p>
+                One of the hardest—and most unexpectedly revealing—chapters of building the digital demo was
+                trying to create an AI opponent that could genuinely challenge human players without cheating.
+              </p>
+            </div>
+
+            <div class="ai-story-steps">
+              <div class="ai-step">
+                <span class="ai-step-num">01 &middot; The Moment I Beat My Own AI</span>
+                <h4>“Pick France instead—because it’s less obvious of his motive.”</h4>
+                <p>
+                  Our earliest AI worked like classic chess engines: a table of hand-tuned number weights scoring
+                  every move. When I played against it, I kept beating it—not because its math was wrong, but
+                  because it was <em>readable</em>. Unlike chess or Go, where everything is visible on the board,
+                  <em>Fragile World</em> is a hidden-information game closer to poker: a “strong” move becomes a
+                  weak move the moment your opponent can predict your motive. That led to the turning-point
+                  question: how do we stop hand-feeding our own human assumptions and let the AI discover ideas
+                  nobody taught it?
+                </p>
+              </div>
+
+              <div class="ai-step">
+                <span class="ai-step-num">02 &middot; Breaking the Speed Wall</span>
+                <h4>From 40 Seconds per Match Down to Milliseconds</h4>
+                <p>
+                  Real self-play learning requires tens of thousands of matches, but running games inside the
+                  visual engine dragged along graphics, text, and animations—taking roughly <strong>40 seconds per
+                  game</strong>, which made serious learning impossible. So we extracted the entire rulebook into a
+                  pure, stripped-down simulation core with zero graphics and verified it move-for-move against the
+                  real game across thousands of state checks with zero mismatches. Suddenly a match took
+                  <strong>milliseconds</strong>—turning a year of training into an afternoon on a single computer.
+                </p>
+              </div>
+
+              <div class="ai-step">
+                <span class="ai-step-num">03 &middot; Champion Leagues &amp; Generation 5</span>
+                <h4>Every New Generation Had to Earn Its Crown on Unseen Boards</h4>
+                <p>
+                  Early flat self-play runs could quietly drift or overfit to a few familiar maps. So we built a
+                  strict <strong>champion-versus-challenger league</strong>: each new challenger trained against
+                  previous champions and could only be promoted if it defeated the reigning champion on brand-new,
+                  held-out boards from both seats with statistical certainty—otherwise it was thrown away. By
+                  <strong>Generation 5</strong>, a single neural network paired with tree search handled every
+                  decision in the full Continental ruleset—turn choice, tile rotation, movement, and hidden
+                  placement—and even uses the human player’s own thinking time to quietly study possible hidden
+                  board states in the background.
+                </p>
+              </div>
+
+              <div class="ai-step">
+                <span class="ai-step-num">04 &middot; Still Searching for the Ceiling</span>
+                <h4>Spotting the Flaw in Our Own Benchmark</h4>
+                <p>
+                  At one point, our tests made it look like deeper thinking had hit a hard ceiling. Looking closely
+                  at the matches, I spotted the flaw in the experiment: we were testing deeper search against a
+                  fixed weaker opponent that had simply topped out. Once we scaled both sides up together, every
+                  doubling of thinking depth still won roughly <strong>7 out of 10 games</strong>—proving the
+                  strategy space of <em>Fragile World</em> runs far deeper than even our current AI has reached.
+                </p>
+              </div>
             </div>
           </article>
         </div>
@@ -806,6 +875,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
