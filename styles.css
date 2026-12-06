@@ -522,7 +522,8 @@ button {
   grid-template-columns: 1.3fr 0.95fr;
   gap: 2rem;
   align-items: stretch;
-  margin-bottom: 3.5rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0;
 }
 
 .fw-banner-media {
