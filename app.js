@@ -887,17 +887,34 @@
     });
   }
 
-  // AI Story Microscope Glass Lens
+  // AI Story: tiny chapter cards + small glass lens + center reading panel
   function initAiMicroscope() {
     const stage = document.getElementById("ai-scope-stage");
     const base = document.getElementById("ai-scope-base");
     const lens = document.getElementById("ai-scope-lens");
     const zoom = document.getElementById("ai-scope-zoom");
-    if (!stage || !base || !lens || !zoom) return;
+    const reader = document.getElementById("ai-reader");
+    if (!stage || !base || !lens || !zoom || !reader) return;
 
-    const ZOOM = 1.78;
-    const RADIUS = 160; // half of 320px Liquid Glass lens
-    let active = false;
+    const ZOOM = 1.6;
+    const RADIUS = 42; // half of 84px tiny glass lens
+    const cards = Array.from(base.querySelectorAll(".ai-specimen"));
+    let activeIdx = -1;
+
+    function showCard(idx) {
+      if (idx === activeIdx || !cards[idx]) return;
+      activeIdx = idx;
+      cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
+      reader.innerHTML = cards[idx].innerHTML;
+      reader.querySelectorAll("[data-edit-key]").forEach((el) => {
+        el.removeAttribute("data-edit-key");
+        el.removeAttribute("data-editable");
+        el.removeAttribute("contenteditable");
+      });
+      reader.classList.remove("is-swapping");
+      void reader.offsetWidth;
+      reader.classList.add("is-swapping");
+    }
 
     function syncClone() {
       zoom.innerHTML = "";
@@ -923,75 +940,37 @@
       const stageRect = stage.getBoundingClientRect();
       const baseRect = base.getBoundingClientRect();
       if (!baseRect.width) return;
-
-      // Cursor relative to stage (for placing lens) and relative to base grid (for exact optical magnification)
       const sx = clientX - stageRect.left;
       const sy = clientY - stageRect.top;
       const bx = clientX - baseRect.left;
       const by = clientY - baseRect.top;
-
-      stage.style.setProperty("--mx", `${((sx / stageRect.width) * 100).toFixed(1)}%`);
-      stage.style.setProperty("--my", `${((sy / stageRect.height) * 100).toFixed(1)}%`);
-
       lens.style.transform = `translate3d(${(sx - RADIUS).toFixed(1)}px, ${(sy - RADIUS).toFixed(1)}px, 0)`;
       zoom.style.transform = `translate3d(${(RADIUS - bx * ZOOM).toFixed(1)}px, ${(RADIUS - by * ZOOM).toFixed(1)}px, 0) scale(${ZOOM})`;
     }
 
-    function parkRestingLens() {
-      const stageRect = stage.getBoundingClientRect();
-      const baseRect = base.getBoundingClientRect();
-      if (!baseRect.width) return;
-      // Gently rest over Card 1 so visitors immediately notice the glowing glass lens
-      const targetX = baseRect.left + baseRect.width * 0.18;
-      const targetY = baseRect.top + baseRect.height * 0.28;
-      measureClone();
-      positionLens(targetX, targetY);
-      lens.classList.add("is-visible");
-    }
-
-    stage.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "touch" || isEditing) return;
-      active = true;
-      measureClone();
-      positionLens(e.clientX, e.clientY);
-      lens.classList.add("is-visible");
-    });
-
     stage.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".ai-specimen");
+      if (card && base.contains(card)) showCard(cards.indexOf(card));
       if (e.pointerType === "touch" || isEditing) return;
-      if (!active) {
-        active = true;
-        measureClone();
-      }
+      measureClone();
       positionLens(e.clientX, e.clientY);
       lens.classList.add("is-visible");
     });
 
     stage.addEventListener("pointerleave", () => {
-      active = false;
       lens.classList.remove("is-visible");
     });
 
-    window.addEventListener("resize", () => {
-      measureClone();
-      if (!active && lens.classList.contains("is-visible")) {
-        parkRestingLens();
-      }
+    // Tap support for phones / tablets
+    stage.addEventListener("click", (e) => {
+      const card = e.target.closest(".ai-specimen");
+      if (card && base.contains(card)) showCard(cards.indexOf(card));
     });
 
+    window.addEventListener("resize", measureClone);
+
     syncClone();
-    // Park resting lens once Fragile World becomes visible
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !active && window.innerWidth > 820) {
-            requestAnimationFrame(parkRestingLens);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    obs.observe(stage);
+    showCard(0);
   }
 
   initAiMicroscope();

@@ -2240,13 +2240,11 @@ body.is-editing .reader-card [data-editable="true"]:focus {
 
 .ai-scope-stage {
   position: relative;
-  max-width: 880px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 1.45rem;
+  padding: 0.85rem;
   border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at var(--mx, 22%) var(--my, 30%), rgba(130, 186, 255, 0.16), transparent 36%),
-    #f6f4ef;
+  background: #f6f4ef;
   border: 1px solid var(--border);
   cursor: none;
   overflow: visible;
@@ -2254,50 +2252,89 @@ body.is-editing .reader-card [data-editable="true"]:focus {
 
 .ai-scope-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.72rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
 .ai-specimen {
-  padding: 0.75rem 0.85rem;
+  padding: 0.6rem 0.65rem;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(26, 28, 32, 0.08);
+  transition: opacity 200ms ease, border-color 200ms ease, background 200ms ease, transform 200ms ease;
 }
 
 #ai-scope-base .ai-specimen {
-  opacity: 0.62;
-  transition: opacity 220ms ease;
+  opacity: 0.6;
 }
 
-.ai-scope-stage:hover #ai-scope-base .ai-specimen {
-  opacity: 0.45;
+#ai-scope-base .ai-specimen.is-active {
+  opacity: 1;
+  background: #fff;
+  border-color: rgba(58, 95, 138, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Tiny cards: only the number + title show, the body text is hidden */
+#ai-scope-base .ai-specimen p,
+.ai-scope-zoom .ai-specimen p {
+  display: none;
 }
 
 .ai-step-num {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.47rem;
-  letter-spacing: 0.05em;
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent-blue);
   margin-bottom: 0.25rem;
 }
 
 .ai-specimen h4 {
-  margin: 0 0 0.3rem;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--ink);
   line-height: 1.24;
 }
 
-.ai-specimen p {
+/* Center Reading Panel */
+
+.ai-reader {
+  max-width: 760px;
+  margin: 1.35rem auto 0;
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  min-height: 220px;
+}
+
+.ai-reader.is-swapping {
+  animation: topicFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-reader .ai-step-num {
+  font-size: 0.72rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-reader h4 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.ai-reader p {
   margin: 0;
-  font-size: 0.56rem;
+  font-size: 0.96rem;
   color: var(--ink-soft);
-  line-height: 1.5;
+  line-height: 1.72;
 }
 
 /* Apple Liquid Glass Transparent Refractive Magnifier Lens */
@@ -2306,8 +2343,8 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   position: absolute;
   top: 0;
   left: 0;
-  width: 320px;
-  height: 320px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   overflow: hidden;
   pointer-events: none;
@@ -2398,25 +2435,14 @@ body.is-editing .ai-scope-lens {
   }
   .ai-scope-stage {
     cursor: default;
-    padding: 1rem;
+    padding: 0.7rem;
   }
   .ai-scope-grid {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  #ai-scope-base .ai-specimen {
-    opacity: 1;
-    padding: 1rem 1.1rem;
-  }
-  .ai-step-num {
-    font-size: 0.68rem;
-  }
-  .ai-specimen h4 {
-    font-size: 1.08rem;
-  }
-  .ai-specimen p {
-    font-size: 0.88rem;
-    line-height: 1.62;
+  .ai-reader {
+    padding: 1.35rem;
+    min-height: 0;
   }
   .ai-scope-lens {
     display: none;
