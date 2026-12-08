@@ -1,16 +1,1 @@
-{
-  "dom": {
-    "el-59": "\n            I believe creating a board game is a form of storytelling—it’s just that nobody sees it this way.\n            I am not inventing the world of <em>Where Winter Whispered</em>; I am discovering it. Along the way,\n            I grew curious about what the people inside that world play, and I felt they deserved their own chess—so\n            I tried to create a game that might one day exceed chess.\n          ",
-    "el-66": "Fragile World : The Real Chapter 2.5",
-    "el-67": "\n            I believe creating a board game is a form of storytelling—it’s just that nobody sees it this way.\n            I am not inventing the world of <em>Where Winter Whispered,</em>&nbsp;I am discovering it. Along the way,\n            I&nbsp; want to see if they can have their own chess, so\n            I tried to create a game that might one day exceed chess.\n          ",
-    "el-68": "\"Try telling stories of different genres in your world, see if you can tell romantic comedy, political sarcasm, dark detective stories in your world. What do people go and watch? What do they use to entertain? What do they discuss?\"",
-    "el-85": "<span style=\"font-size: 11.84px; letter-spacing: 0.7104px;\">Stage 01 · Part 1 · An idea</span>",
-    "el-87": "\n                During the inaugural <strong>Baret Scholars</strong> global gap year, I joined Chris Whittle’s\n                entrepreneurship class, <strong>“Starting Things.”</strong> While everyone sitting around me came up with grand company plans, I told Chris I want to make a board game that surpasses chess one day. Those who set out to build grand companies never ended\n                up starting them—yet my board game remained, and by the time this website is written, it is the one\n                that became a real company.\n              ",
-    "el-91": "\n                  <span class=\"reel-caption\">3 / 3 · The very first hand-drawn 4×4 game</span>\n                  <span class=\"reel-dots\" aria-label=\"Drawing tiles frames\">\n                    <button type=\"button\" class=\"reel-dot\" data-reel-dot=\"0\" aria-label=\"Step 1\"></button>\n                    <button type=\"button\" class=\"reel-dot\" data-reel-dot=\"1\" aria-label=\"Step 2\"></button>\n                    <button type=\"button\" class=\"reel-dot is-active\" data-reel-dot=\"2\" aria-label=\"Step 3\"></button>\n                  </span>\n                ",
-    "el-136": "Training the AI",
-    "el-137": "Why Chess AI Training Method Wasn’t Enough, And How We Trained a Mind for This Game",
-    "el-138": "\n                Teaching a computer to play a game where each board is random turned out to be wildly harder than expected. Hover over any tiny chapter below to read what challenges we faced and how we solved them."
-  },
-  "atlas": {},
-  "excerpts": {}
-}
+{"dom":{},"atlas":{},"excerpts":{}}

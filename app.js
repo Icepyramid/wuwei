@@ -361,7 +361,7 @@
   /* ------------------------------------------------------------------------
      5. Inline Text Editing + Persistence (content-overrides.json)
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "wuwei_portfolio_overrides_v6";
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v7";
   const EDITABLE_SELECTOR = [
     "main h1",
     "main h2",
@@ -405,7 +405,7 @@
   ].join(", ");
 
   const staticEditableEls = Array.from(document.querySelectorAll(EDITABLE_SELECTOR)).filter(
-    (el) => !el.closest("#atlas-entry") && !el.closest("#reader-body") && !el.closest(".reader-footer") && !el.closest("#ai-reader") && !el.closest("#ai-scope-zoom")
+    (el) => !el.closest("#atlas-entry") && !el.closest("#reader-body") && !el.closest(".reader-footer") && !el.closest("#ai-reader") && !el.closest("#ai-scope-zoom") && !el.closest(".reel-bar")
   );
 
   const initialDomSnapshots = {};
