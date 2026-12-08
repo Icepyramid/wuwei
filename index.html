@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -369,15 +369,54 @@
           </blockquote>
         </div>
 
-        <!-- Clean Dark Digital Board Showcase (No Left Text) -->
+        <!-- Clean Dark Digital Board Showcase Slideshow -->
         <div class="fw-showcase-banner reveal">
-          <div class="fw-banner-media fw-banner-media--contain" data-lightbox-src="assets/fw-godot-board-clean.jpg" data-lightbox-caption="Fragile World digital showcase — modular country tiles, colored route lines, legal move highlights, and vine-locked rotation states.">
-            <img
-              src="assets/fw-godot-board-clean.jpg"
-              alt="Fragile World digital showcase showing modular country tiles and colored routes on a dark backdrop"
-            />
-            <span class="media-caption-float">Click any image on this page to zoom</span>
-          </div>
+          <figure class="media-frame origin-reel fw-showcase-reel" data-reel-interval="3400">
+            <div class="reel-viewport fw-showcase-viewport">
+              <img
+                class="reel-slide is-active"
+                src="assets/fw-godot-board-clean.jpg"
+                alt="Fragile World tilted 3x4 board showing country tiles, colored route lines, legal move highlights, and vine-locked Turkiye tile"
+                data-reel-caption="1 / 4 &middot; Vine-locked tiles &amp; legal route highlights"
+                data-lightbox-src="assets/fw-godot-board-clean.jpg"
+                data-lightbox-caption="Fragile World digital board — modular country tiles, colored route lines, legal move highlights, and vine-locked rotation states."
+              />
+              <img
+                class="reel-slide"
+                src="assets/fw-board-slide-hiding.jpg"
+                alt="Fragile World hiding phase showing secret destination glow on India and reachable tiles"
+                data-reel-caption="2 / 4 &middot; Hiding phase &amp; secret destination"
+                data-lightbox-src="assets/fw-board-slide-hiding.jpg"
+                data-lightbox-caption="Hiding phase — secretly choosing your destination on the modular board while tracking your opponent’s reach."
+              />
+              <img
+                class="reel-slide"
+                src="assets/fw-board-slide-liftbomb.jpg"
+                alt="Fragile World 4x4 Continental board mid Lift-Bomb with crater smoke and lifted tile landing preview"
+                data-reel-caption="3 / 4 &middot; Continental 4&times;4 &amp; Lift-Bombing"
+                data-lightbox-src="assets/fw-board-slide-liftbomb.jpg"
+                data-lightbox-caption="Continental 4×4 mode — lifting a tile off the map to expose a hidden opponent and placing it down in a new empty slot."
+              />
+              <img
+                class="reel-slide"
+                src="assets/fw-board-slide-rotate3d.jpg"
+                alt="Fragile World mid-match 3D tile rotation showing France rotating in perspective with route connection rings"
+                data-reel-caption="4 / 4 &middot; Mid-match 3D tile rotation"
+                data-lightbox-src="assets/fw-board-slide-rotate3d.jpg"
+                data-lightbox-caption="Mid-match tile rotation — physically turning a country tile in 2.5D to open new routes or sever your rival’s escape."
+              />
+              <span class="media-caption-float">Click any image to zoom</span>
+            </div>
+            <figcaption class="reel-bar fw-showcase-bar">
+              <span class="reel-caption">1 / 4 &middot; Vine-locked tiles &amp; legal route highlights</span>
+              <span class="reel-dots" aria-label="Digital board showcase slides">
+                <button type="button" class="reel-dot is-active" data-reel-dot="0" aria-label="Slide 1"></button>
+                <button type="button" class="reel-dot" data-reel-dot="1" aria-label="Slide 2"></button>
+                <button type="button" class="reel-dot" data-reel-dot="2" aria-label="Slide 3"></button>
+                <button type="button" class="reel-dot" data-reel-dot="3" aria-label="Slide 4"></button>
+              </span>
+            </figcaption>
+          </figure>
         </div>
 
         <!-- Why It Is Special & How It Is Devised (4 Pillars from Pitch Deck) -->

@@ -531,6 +531,32 @@ button {
   margin: 0 auto 3rem;
 }
 
+.fw-showcase-reel {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  background: #141720;
+}
+
+.fw-showcase-reel .fw-showcase-viewport {
+  aspect-ratio: 1308 / 900;
+  background: #141720;
+}
+
+.fw-showcase-reel .fw-showcase-bar {
+  background: #181c26;
+  color: #cbd4e3;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.72rem 1.05rem;
+}
+
+.fw-showcase-reel .reel-dot {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.fw-showcase-reel .reel-dot.is-active {
+  background: #f0b46a;
+}
+
 .download-card--wide {
   margin-top: 2.25rem;
 }
