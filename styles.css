@@ -2281,6 +2281,11 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   background: #36415c;
 }
 
+.media-frame--contain-dark img {
+  object-fit: contain;
+  background: #141720;
+}
+
 .media-frame--span2 {
   grid-column: 1 / -1;
 }
