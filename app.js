@@ -296,15 +296,49 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Stage Pills Active Sync & Scroll Reveal
+     4. Stage Pills Active Sync (Auto Scroll-Spy) & Scroll Reveal
      ------------------------------------------------------------------------ */
-  const stagePills = document.querySelectorAll(".stage-pill");
+  const stagePills = Array.from(document.querySelectorAll(".stage-pill"));
+  const stageTargets = stagePills
+    .map((pill) => {
+      const href = pill.getAttribute("href") || "";
+      const id = href.startsWith("#") ? href.slice(1) : "";
+      const el = id ? document.getElementById(id) : null;
+      return el ? { pill, el } : null;
+    })
+    .filter(Boolean);
+
+  function setActiveStagePill(targetPill) {
+    stagePills.forEach((p) => p.classList.toggle("is-active", p === targetPill));
+  }
+
+  function syncStagePillsOnScroll() {
+    if (!stageTargets.length) return;
+    const fwSection = document.getElementById("fragile-world");
+    if (fwSection && !fwSection.classList.contains("is-active")) return;
+    const triggerY = 240;
+    let current = stageTargets[0].pill;
+    for (let i = 0; i < stageTargets.length; i++) {
+      const rect = stageTargets[i].el.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        current = stageTargets[i].pill;
+      }
+    }
+    setActiveStagePill(current);
+  }
+
   stagePills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      stagePills.forEach((p) => p.classList.remove("is-active"));
-      pill.classList.add("is-active");
+    pill.addEventListener("click", (e) => {
+      if (isEditing) {
+        e.preventDefault();
+        return;
+      }
+      setActiveStagePill(pill);
     });
   });
+
+  window.addEventListener("scroll", syncStagePillsOnScroll, { passive: true });
+  window.addEventListener("resize", syncStagePillsOnScroll);
 
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -327,7 +361,7 @@
   /* ------------------------------------------------------------------------
      5. Inline Text Editing + Persistence (content-overrides.json)
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "wuwei_portfolio_overrides_v5";
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v6";
   const EDITABLE_SELECTOR = [
     "main h1",
     "main h2",
