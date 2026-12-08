@@ -1,1 +1,24 @@
-{"dom":{},"atlas":{},"excerpts":{}}
+{
+  "dom": {
+    "el-10": "The novel",
+    "el-14": "Game &amp; Studio",
+    "el-71": "\n              Traditional chess, GO, Xiangqi demand years of memorized openings and complete open symmetry, which\n              often intimidates newcomers. Very few games have tried to innovate on pure abstract board strategy\n              at a global level without finding themselves becoming another luck-based board game.",
+    "el-74": "\n              Instead of relying on dice or card draws for suspense, uncertainty comes purely from human decisions. On your turn you are visible, on your opponent’s turn you vanish into a secretly recorded\n              tile, creating high-tension hide-and-seek reversals where newcomers stay engaged and masters can excel in pure logic.",
+    "el-77": "\n              Nine modular route tiles are arranged inside a 4×4 space and players can rotate and reshape\n              the map mid-match. Because no two boards ever repeat, it delivers the fresh discovery of a roguelike\n              with zero randomness: players can’t lean on fixed scripts and must think live every turn, every match.&nbsp;",
+    "el-86": "\n                During the inaugural <strong>Baret Scholars</strong> global gap year, I joined Chris Whittle’s\n                entrepreneurship class, <strong>“Starting Things.”</strong> As everyone sitting around me came up\n                with grand company plans, I told Chris I want to make a board game that surpasses chess one day. Those\n                who set out to build grand companies never ended up starting them, yet my board game remained, and by\n                the time this website is written, it is the one that became a real company.\n              ",
+    "el-87": "It started with a ruler, a scissors, and a\n                blank sheet of paper ruled into tiny squares, or what I would say: all you could have asked from a font desk of a hotel. Inspired from classics like\n                <em>Scotland Yard</em> and the pure logic of 1v1 chess, I stripped away dice, card draws, and\n                numerical stats until only simple geometric shapes, three colors, timing, and human psychology remained.\n              ",
+    "el-88": "Sixteen hand-drawn paper squares on a bare desk became the very first playable match of\n                <em>Fragile World</em>.\n              ",
+    "el-89": "Chris Whittle’s “Starting Things” entrepreneurship class during traveling"
+  },
+  "atlas": {
+    "tent": {
+      "kicker": "CORE PREMISE & EPISTEMIC RULE",
+      "title": "The White Tent on the Bearing",
+      "paragraphs": [
+        "High above the cloudbound peaks of Cloudsway stands a solitary white tent with no priests, idols, or throne—only a wooden box, a hanging cord, and a warning card: “Ponder before pulling.” A visitor holds a question silently in mind, pulls the cord, and receives an answer that burns to ash after being read.",
+        "Society repeats three rules as fact: one draw per decade, one question per card, and whatever is written comes to pass. Yet the deepest twist is epistemic: the Tent answers inside the boundaries of the asker’s own understanding—leaving room for misinterpretation, puppets, institutional staging, and human hands behind apparent divinity."
+      ]
+    }
+  },
+  "excerpts": {}
+}

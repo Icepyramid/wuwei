@@ -361,7 +361,7 @@
   /* ------------------------------------------------------------------------
      5. Inline Text Editing + Persistence (content-overrides.json)
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "wuwei_portfolio_overrides_v7";
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v8";
   const EDITABLE_SELECTOR = [
     "main h1",
     "main h2",
