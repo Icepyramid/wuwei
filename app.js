@@ -1095,6 +1095,11 @@
         });
       });
 
+      const prevBtn = reel.querySelector("[data-reel-prev]");
+      const nextBtn = reel.querySelector("[data-reel-next]");
+      if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); show(idx - 1); });
+      if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); show(idx + 1); });
+
       reel.addEventListener("mouseenter", () => { paused = true; });
       reel.addEventListener("mouseleave", () => { paused = false; });
 
