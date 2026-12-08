@@ -2080,6 +2080,68 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   margin-top: 1.35rem;
 }
 
+/* Stage 01 Part 1: Auto-Playing Crossfade Origin Slideshows */
+
+.origin-reel .reel-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff;
+}
+
+.origin-reel .reel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease, transform 420ms ease;
+}
+
+.origin-reel .reel-slide--contain {
+  object-fit: contain;
+  background: #fff;
+  padding: 0.45rem;
+}
+
+.origin-reel .reel-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.origin-reel .reel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.reel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.reel-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: width 220ms ease, background 220ms ease;
+}
+
+.reel-dot.is-active {
+  width: 16px;
+  background: var(--accent-terra);
+}
+
 .rulebook-link:hover {
   border-color: var(--accent-sage);
 }

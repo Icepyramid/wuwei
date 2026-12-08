@@ -1,11 +1,1 @@
-{
-  "dom": {
-    "el-59": "\n            I believe creating a board game is a form of storytelling—it’s just that nobody sees it this way.\n            I am not inventing the world of <em>Where Winter Whispered</em>; I am discovering it. Along the way,\n            I grew curious about what the people inside that world play, and I felt they deserved their own chess—so\n            I tried to create a game that might one day exceed chess.\n          ",
-    "el-85": "Tile art concept sketches",
-    "el-136": "Training the AI",
-    "el-137": "Why Chess AI Training Method Wasn’t Enough, And How We Trained a Mind for This Game",
-    "el-138": "\n                Teaching a computer to play a game where each board is random turned out to be wildly harder than expected. Hover over any tiny chapter below to read what challenges we faced and how we solved them."
-  },
-  "atlas": {},
-  "excerpts": {}
-}
+{"dom":{},"atlas":{},"excerpts":{}}

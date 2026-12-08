@@ -327,7 +327,7 @@
   /* ------------------------------------------------------------------------
      5. Inline Text Editing + Persistence (content-overrides.json)
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "wuwei_portfolio_overrides_v4";
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v5";
   const EDITABLE_SELECTOR = [
     "main h1",
     "main h2",
@@ -1027,6 +1027,56 @@
     showCard(0, true);
   }
 
+  // Auto-playing crossfade slideshows in Stage 01 Part 1
+  function initOriginReels() {
+    const reels = Array.from(document.querySelectorAll(".origin-reel"));
+    if (!reels.length) return;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    reels.forEach((reel) => {
+      const slides = Array.from(reel.querySelectorAll(".reel-slide"));
+      const dots = Array.from(reel.querySelectorAll(".reel-dot"));
+      const captionEl = reel.querySelector(".reel-caption");
+      if (slides.length < 2) return;
+
+      let idx = 0;
+      let paused = false;
+      const intervalMs = parseInt(reel.getAttribute("data-reel-interval") || "2600", 10);
+      const delayMs = parseInt(reel.getAttribute("data-reel-delay") || "0", 10);
+
+      function show(nextIdx) {
+        idx = (nextIdx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+        if (captionEl) {
+          const cap = slides[idx].getAttribute("data-reel-caption");
+          if (cap) captionEl.innerHTML = cap;
+        }
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          show(i);
+        });
+      });
+
+      reel.addEventListener("mouseenter", () => { paused = true; });
+      reel.addEventListener("mouseleave", () => { paused = false; });
+
+      if (!reducedMotion) {
+        setTimeout(() => {
+          setInterval(() => {
+            if (!paused && !isEditing && document.visibilityState === "visible") {
+              show(idx + 1);
+            }
+          }, intervalMs);
+        }, delayMs);
+      }
+    });
+  }
+
+  initOriginReels();
   initAiMicroscope();
 
   initLivingWatercolor();
