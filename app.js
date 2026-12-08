@@ -327,11 +327,12 @@
   /* ------------------------------------------------------------------------
      5. Inline Text Editing + Persistence (content-overrides.json)
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "wuwei_portfolio_overrides_v3";
+  const STORAGE_KEY = "wuwei_portfolio_overrides_v4";
   const EDITABLE_SELECTOR = [
     "main h1",
     "main h2",
     "main h3",
+    "main h4",
     "main p",
     "main blockquote",
     "main figcaption",
@@ -339,7 +340,9 @@
     ".fact-label",
     ".www-stat strong",
     ".www-stat span",
+    ".experiment-label",
     ".stage-tag",
+    ".stage-pill",
     ".stage-highlights li",
     ".chapter-item strong",
     ".chapter-item > div > span",
@@ -348,15 +351,27 @@
     ".showcase-kicker",
     ".showcase-arrow",
     ".showcase-note span",
+    ".branch-dir",
+    ".topic-back",
     ".download-slot strong",
     ".download-slot span",
     ".download-badge",
     ".badge-pill",
+    ".easter-egg-copy strong",
+    ".easter-egg-copy span",
+    ".easter-egg-badge",
+    ".easter-egg-list li",
+    ".easter-egg-download strong",
+    ".easter-egg-download span",
+    ".easter-egg-dl-btn",
+    ".reader-bar-title",
+    ".media-caption-float",
+    ".btn",
     ".footer-note",
   ].join(", ");
 
   const staticEditableEls = Array.from(document.querySelectorAll(EDITABLE_SELECTOR)).filter(
-    (el) => !el.closest("#atlas-entry") && !el.closest("#reader-body") && !el.closest(".reader-footer")
+    (el) => !el.closest("#atlas-entry") && !el.closest("#reader-body") && !el.closest(".reader-footer") && !el.closest("#ai-reader") && !el.closest("#ai-scope-zoom")
   );
 
   const initialDomSnapshots = {};
@@ -431,6 +446,7 @@
     if (loaded) applyOverrides(loaded);
     renderAtlas(activeAtlasKey);
     renderExcerpt(activeExcerptKey);
+    if (typeof refreshAiReader === "function") refreshAiReader(true);
   }
 
   const isLocalEnv =
@@ -448,6 +464,7 @@
     });
     renderAtlas(activeAtlasKey);
     renderExcerpt(activeExcerptKey);
+    if (typeof refreshAiReader === "function") refreshAiReader(false);
 
     const toggleBtn = document.getElementById("editor-toggle-btn");
     const saveBtn = document.getElementById("editor-save-btn");
@@ -879,7 +896,8 @@
   const eggPanel = document.getElementById("easter-egg-panel");
   const eggToggle = document.getElementById("easter-egg-toggle");
   if (eggTrigger && eggPanel) {
-    eggTrigger.addEventListener("click", () => {
+    eggTrigger.addEventListener("click", (e) => {
+      if (isEditing && e.target.closest('[data-editable="true"]')) return;
       const opening = eggPanel.hidden;
       eggPanel.hidden = !opening;
       eggTrigger.setAttribute("aria-expanded", String(opening));
@@ -887,7 +905,8 @@
     });
   }
 
-  // AI Story: tiny chapter cards + small glass lens + center reading panel
+  // AI Story: tiny chapter cards + small glass lens + center reading panel (with full inline Edit Text support)
+  let refreshAiReader = null;
   function initAiMicroscope() {
     const stage = document.getElementById("ai-scope-stage");
     const base = document.getElementById("ai-scope-base");
@@ -899,22 +918,53 @@
     const ZOOM = 1.6;
     const RADIUS = 42; // half of 84px tiny glass lens
     const cards = Array.from(base.querySelectorAll(".ai-specimen"));
-    let activeIdx = -1;
+    let activeIdx = 0;
 
-    function showCard(idx) {
-      if (idx === activeIdx || !cards[idx]) return;
+    function syncReaderBackToCard() {
+      const card = cards[activeIdx];
+      if (!card) return;
+      const rH4 = reader.querySelector("h4");
+      const rP = reader.querySelector("p");
+      const cH4 = card.querySelector("h4");
+      const cP = card.querySelector("p");
+      if (rH4 && cH4) cH4.innerHTML = rH4.innerHTML;
+      if (rP && cP) cP.innerHTML = rP.innerHTML;
+      syncClone();
+    }
+
+    function applyReaderEditableState() {
+      reader.querySelectorAll("h4, p").forEach((el) => {
+        el.setAttribute("data-editable", "true");
+        el.setAttribute("contenteditable", isEditing ? "true" : "false");
+        if (isEditing) el.setAttribute("spellcheck", "true");
+      });
+    }
+
+    function showCard(idx, force = false) {
+      if (!force && idx === activeIdx) return;
+      if (!cards[idx]) return;
       activeIdx = idx;
       cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
       reader.innerHTML = cards[idx].innerHTML;
       reader.querySelectorAll("[data-edit-key]").forEach((el) => {
         el.removeAttribute("data-edit-key");
-        el.removeAttribute("data-editable");
-        el.removeAttribute("contenteditable");
       });
-      reader.classList.remove("is-swapping");
-      void reader.offsetWidth;
-      reader.classList.add("is-swapping");
+      applyReaderEditableState();
+      if (!force) {
+        reader.classList.remove("is-swapping");
+        void reader.offsetWidth;
+        reader.classList.add("is-swapping");
+      }
     }
+
+    refreshAiReader = (alsoSyncClone) => {
+      showCard(activeIdx, true);
+      if (alsoSyncClone) syncClone();
+    };
+
+    reader.addEventListener("input", () => {
+      if (isEditing) syncReaderBackToCard();
+    });
 
     function syncClone() {
       zoom.innerHTML = "";
@@ -949,9 +999,10 @@
     }
 
     stage.addEventListener("pointermove", (e) => {
+      if (isEditing) return;
       const card = e.target.closest(".ai-specimen");
       if (card && base.contains(card)) showCard(cards.indexOf(card));
-      if (e.pointerType === "touch" || isEditing) return;
+      if (e.pointerType === "touch") return;
       measureClone();
       positionLens(e.clientX, e.clientY);
       lens.classList.add("is-visible");
@@ -961,16 +1012,19 @@
       lens.classList.remove("is-visible");
     });
 
-    // Tap support for phones / tablets
+    // Click / tap switches chapters (also works in Edit Text mode!)
     stage.addEventListener("click", (e) => {
       const card = e.target.closest(".ai-specimen");
-      if (card && base.contains(card)) showCard(cards.indexOf(card));
+      if (card && base.contains(card)) {
+        if (isEditing) syncReaderBackToCard();
+        showCard(cards.indexOf(card), true);
+      }
     });
 
     window.addEventListener("resize", measureClone);
 
     syncClone();
-    showCard(0);
+    showCard(0, true);
   }
 
   initAiMicroscope();

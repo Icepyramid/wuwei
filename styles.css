@@ -2076,6 +2076,10 @@ body.is-editing .reader-card [data-editable="true"]:focus {
   margin-top: 1.35rem;
 }
 
+.rulebook-preview-pair {
+  margin-top: 1.35rem;
+}
+
 .rulebook-link:hover {
   border-color: var(--accent-sage);
 }
