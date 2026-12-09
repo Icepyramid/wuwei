@@ -1357,30 +1357,51 @@
         });
       }
 
-      if (miniBar) {
-        miniBar.addEventListener("click", (e) => {
-          const rect = miniBar.getBoundingClientRect();
-          if (!rect.width) return;
-          const norm = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          audio.currentTime = norm * getEndSec();
-          renderProgress();
-          if (audio.paused) {
-            audio.play().catch(() => {});
-          }
-        });
+      function seekFromMini(clientX) {
+        const rect = miniBar.getBoundingClientRect();
+        if (!rect.width) return;
+        const norm = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        audio.currentTime = norm * getEndSec();
+        renderProgress();
       }
 
-      stage.addEventListener("click", (e) => {
+      function seekFromStage(clientX) {
         const rect = stage.getBoundingClientRect();
         if (!rect.width) return;
-        const relPct = ((e.clientX - rect.left) / rect.width) * 100;
+        const relPct = ((clientX - rect.left) / rect.width) * 100;
         const barsFromStart = Math.max(0, (relPct - BAR1_PCT) / PCT_PER_BAR);
         audio.currentTime = Math.max(0, Math.min(getEndSec(), barsFromStart * SEC_PER_BAR));
         renderProgress();
-        if (audio.paused) {
-          audio.play().catch(() => {});
-        }
-      });
+      }
+
+      function attachScrub(el, seekFn) {
+        if (!el) return;
+        let dragging = false;
+        el.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          dragging = true;
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+          seekFn(e.clientX);
+        });
+        el.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          seekFn(e.clientX);
+        });
+        const endDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+          seekFn(e.clientX);
+          if (audio.paused) {
+            audio.play().catch(() => {});
+          }
+        };
+        el.addEventListener("pointerup", endDrag);
+        el.addEventListener("pointercancel", () => { dragging = false; });
+      }
+
+      attachScrub(miniBar, seekFromMini);
+      attachScrub(stage, seekFromStage);
 
       stage.addEventListener("keydown", (e) => {
         if (e.key === " " || e.key === "Enter") {
