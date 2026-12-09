@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=45" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1195,10 +1195,10 @@
           </p>
         </div>
 
-        <!-- Row 1: 2021 GarageBand Soundtrack (Left words, Right player) -->
-        <article class="before-split reveal">
-          <div class="before-copy">
-            <span class="badge-pill">2021 · GarageBand</span>
+        <!-- Card 1: 2021 GarageBand Soundtrack (Matches After Works .stage-card) -->
+        <article class="stage-card before-stage-card reveal">
+          <div class="stage-copy">
+            <span class="stage-tag">2021 · Soundtrack Experiment</span>
             <h3>Early Soundtrack for Storytelling</h3>
             <p>
               My early 2021 attempt at composing soundtracks for storytelling on iPad in GarageBand—layering grand
@@ -1207,7 +1207,7 @@
             </p>
           </div>
 
-          <div class="before-media">
+          <div class="stage-media">
             <div class="daw-player" data-daw-player>
               <div class="daw-transport">
                 <button type="button" class="daw-play-btn" data-daw-toggle aria-label="Play 2021 soundtrack">
@@ -1264,10 +1264,10 @@
           </div>
         </article>
 
-        <!-- Row 2: The Choice (Left story & switcher, Right NYT Timeline / School Play reader) -->
-        <article class="before-split before-split--choice reveal" data-nyt-timeline>
-          <div class="before-copy before-copy--sticky">
-            <span class="badge-pill">May 5, 2022 · Early Storytelling</span>
+        <!-- Card 2: The Choice (Matches After Works .stage-card + Side Living Hourglass) -->
+        <article class="stage-card before-stage-card before-stage-card--choice reveal" data-nyt-timeline>
+          <div class="stage-copy before-copy--sticky">
+            <span class="stage-tag">May 5, 2022 · Early Storytelling</span>
             <h3>The Choice</h3>
             <p>
               One of my earliest works of storytelling—and where I accidentally built the world for
@@ -1280,7 +1280,7 @@
               adaptation to find out what could have really happened.
             </p>
 
-            <div class="choice-switcher" role="tablist" aria-label="Switch between Timeline and Original School Play">
+            <div class="choice-switcher" role="tablist" aria-label="Switch between Timeline, Timeline PDF, and Original School Play">
               <button
                 type="button"
                 class="choice-switch-btn is-active"
@@ -1288,7 +1288,16 @@
                 role="tab"
                 aria-selected="true"
               >
-                My Adaptation · Time Line
+                Time Line
+              </button>
+              <button
+                type="button"
+                class="choice-switch-btn"
+                data-choice-switch="timeline-pdf"
+                role="tab"
+                aria-selected="false"
+              >
+                Original PDF (20p)
               </button>
               <button
                 type="button"
@@ -1297,91 +1306,37 @@
                 role="tab"
                 aria-selected="false"
               >
-                Original School Play (6 Pages)
+                School Play (6p)
               </button>
             </div>
 
             <div class="choice-pdf-links">
-              <a
-                href="assets/the-choice-timeline-nyt.pdf?v=2"
-                target="_blank"
-                rel="noopener"
-                class="nyt-btn-secondary"
-              >
-                Time Line PDF &nearr;
-              </a>
-              <a
-                href="assets/the-choice-original-play.pdf"
-                target="_blank"
-                rel="noopener"
-                class="nyt-btn-secondary"
-              >
-                Original Play PDF &nearr;
-              </a>
+              <button type="button" class="choice-link-pill" data-open-doc="timeline-pdf">
+                Fullscreen PDF &nearr;
+              </button>
+              <button type="button" class="choice-link-pill" data-open-doc="play">
+                Fullscreen Play &nearr;
+              </button>
+            </div>
+
+            <div class="hg-side-wrap" aria-hidden="true">
+              <div class="hg-widget hg-widget--large" data-hg-widget>
+                <canvas class="hg-canvas" data-hg-canvas width="272" height="352"></canvas>
+              </div>
             </div>
           </div>
 
-          <div class="before-media">
-            <!-- Panel 1: New York Times Broadsheet Timeline Reader -->
+          <div class="stage-media">
+            <!-- Panel 1: New York Times Typography Timeline Reader (Warm Site Card Style) -->
             <div class="nyt-card" data-choice-panel="timeline">
               <div class="nyt-kicker-row">
                 <span class="nyt-kicker">The Choice · Time Line</span>
                 <div class="nyt-card-controls">
-                  <button type="button" class="nyt-mode-btn" data-nyt-mode>Show Full Timeline</button>
+                  <button type="button" class="nyt-mode-btn" data-nyt-mode>Full Timeline</button>
                   <button type="button" class="nyt-mode-btn" data-nyt-fold aria-expanded="true">Fold</button>
                 </div>
               </div>
-
-              <div class="nyt-hourglass-bar">
-                <div class="hg-widget" data-hg-widget aria-hidden="true">
-                  <svg class="hg-svg" viewBox="0 0 64 88" width="48" height="66" fill="none">
-                    <defs>
-                      <clipPath id="hg-top-bulb">
-                        <path d="M16 14 L48 14 C48 29 37 39 32 43 C27 39 16 29 16 14 Z" />
-                      </clipPath>
-                      <clipPath id="hg-bot-bulb">
-                        <path d="M32 45 C37 49 48 59 48 74 L16 74 C16 59 27 49 32 45 Z" />
-                      </clipPath>
-                      <linearGradient id="hg-sand-grad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#e3bd7a" />
-                        <stop offset="55%" stop-color="#c99648" />
-                        <stop offset="100%" stop-color="#a8762d" />
-                      </linearGradient>
-                    </defs>
-                    <!-- Brass frame caps & side pillars -->
-                    <rect x="10" y="7" width="44" height="5" rx="2" fill="#23201c" />
-                    <rect x="12" y="12" width="40" height="2" fill="#8b6b38" />
-                    <rect x="10" y="76" width="44" height="5" rx="2" fill="#23201c" />
-                    <rect x="12" y="74" width="40" height="2" fill="#8b6b38" />
-                    <line x1="14" y1="14" x2="14" y2="74" stroke="#b9a88a" stroke-width="1.3" />
-                    <line x1="50" y1="14" x2="50" y2="74" stroke="#b9a88a" stroke-width="1.3" />
-
-                    <!-- Glass outline -->
-                    <path d="M16 14 L48 14 C48 29 37 39 32 43 C37 49 48 59 48 74 L16 74 C16 59 27 49 32 45 C27 39 16 29 16 14 Z" fill="#f7f4ec" stroke="#4a453d" stroke-width="1.4" />
-
-                    <!-- Top sand (drains from y=14 down to y=43) -->
-                    <g clip-path="url(#hg-top-bulb)">
-                      <rect class="hg-top-sand" data-hg-top-sand x="14" y="14" width="36" height="30" fill="url(#hg-sand-grad)" />
-                    </g>
-
-                    <!-- Falling sand stream through waist -->
-                    <line class="hg-stream" x1="32" y1="43" x2="32" y2="74" stroke="#d5a352" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 3.5" />
-
-                    <!-- Bottom sand mound (grows from y=74 up to y=45) -->
-                    <g clip-path="url(#hg-bot-bulb)">
-                      <path class="hg-bot-sand" data-hg-bot-sand d="M14 74 L32 68 L50 74 L50 76 L14 76 Z" fill="url(#hg-sand-grad)" />
-                    </g>
-
-                    <!-- Glass highlights -->
-                    <path d="M20 18 C20 26 25 33 29 37" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.72" />
-                    <path d="M20 70 C20 62 25 55 29 51" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
-                  </svg>
-                </div>
-                <div class="hg-status">
-                  <span class="hg-era-label" data-hg-label>20 years before the events</span>
-                  <span class="hg-sub-label" data-hg-sub>Set the day of Thomas’s trial to be the end.</span>
-                </div>
-              </div>
+              <p class="nyt-dateline">Set the day of Thomas’s trial to be the end.</p>
 
               <div class="nyt-reader-inner" data-nyt-reader>
                 <div class="nyt-era-nav" data-nyt-tabs role="tablist" aria-label="Timeline eras"></div>
@@ -1389,26 +1344,44 @@
                   <div class="nyt-article-body" data-nyt-body></div>
                 </div>
                 <div class="nyt-pager" data-nyt-pager>
-                  <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous Era</button>
+                  <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous</button>
                   <span class="nyt-pager-count" data-nyt-count>1 / 14</span>
-                  <button type="button" class="nyt-pager-btn" data-nyt-next>Next Era &rarr;</button>
+                  <button type="button" class="nyt-pager-btn" data-nyt-next>Next &rarr;</button>
                 </div>
               </div>
             </div>
 
-            <!-- Panel 2: In-Site Original School Play Reader (6 pages) -->
+            <!-- Panel 2: In-Site 20-Page Timeline PDF Reader -->
+            <div class="play-card" data-choice-panel="timeline-pdf" hidden>
+              <div class="nyt-kicker-row">
+                <span class="nyt-kicker">Time Line · Original PDF (20 Pages)</span>
+                <span class="nyt-edition">Click page to zoom &amp; read fullscreen</span>
+              </div>
+              <div class="play-stage" data-doc-trigger="timeline-pdf">
+                <img
+                  src="assets/choice-timeline-pdf/page-01.jpg"
+                  alt="The Choice Time Line PDF, Page 1"
+                  data-tpdf-img
+                />
+              </div>
+              <div class="nyt-pager">
+                <button type="button" class="nyt-pager-btn" data-tpdf-prev disabled>&larr; Prev Page</button>
+                <span class="nyt-pager-count" data-tpdf-count>Page 1 / 20</span>
+                <button type="button" class="nyt-pager-btn" data-tpdf-next>Next Page &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Panel 3: In-Site Original School Play Reader (6 pages) -->
             <div class="play-card" data-choice-panel="play" hidden>
               <div class="nyt-kicker-row">
                 <span class="nyt-kicker">Original School Play · The Choice</span>
                 <span class="nyt-edition">By Spencer Kayden · Click page to zoom</span>
               </div>
-              <div class="play-stage">
+              <div class="play-stage" data-doc-trigger="play">
                 <img
                   src="assets/choice-play/page-1.jpg"
                   alt="The Choice original school play, Page 1"
                   data-play-img
-                  data-lightbox-src="assets/choice-play/page-1.jpg"
-                  data-lightbox-caption="The Choice (Original School Play) — Page 1 of 6"
                 />
               </div>
               <div class="nyt-pager">
@@ -1483,14 +1456,34 @@
     </div>
   </footer>
 
-  <!-- Fullscreen Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
-    <img id="lightbox-img" src="" alt="" />
+  <!-- Fullscreen Lightbox & Document Reader -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image and document preview">
+    <div class="lightbox-toolbar" id="lightbox-toolbar" hidden>
+      <div class="lb-group">
+        <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous page">&larr; Prev</button>
+        <span class="lb-page-indicator" id="lb-page-indicator">Page 1 / 6</span>
+        <button type="button" class="lb-btn" id="lb-next" aria-label="Next page">Next &rarr;</button>
+      </div>
+      <div class="lb-group lb-zoom-group" aria-label="Zoom size">
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="lb-btn lb-size-btn" data-lb-size="fit">Fit</button>
+        <button type="button" class="lb-btn lb-size-btn" data-lb-size="100">100%</button>
+        <button type="button" class="lb-btn lb-size-btn is-active" data-lb-size="125">125%</button>
+        <button type="button" class="lb-btn lb-size-btn" data-lb-size="150">150%</button>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="lb-group">
+        <a href="#" download class="lb-btn lb-dl-link" id="lb-download">Download PDF</a>
+      </div>
+    </div>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <div class="lightbox-viewport" id="lightbox-viewport">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
   <script src="choice-timeline.js?v=1"></script>
-  <script src="app.js?v=45"></script>
+  <script src="app.js?v=48"></script>
 </body>
 </html>

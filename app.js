@@ -254,15 +254,83 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. Lightbox Image Zoom
+     3. Lightbox Image Zoom & Multi-Page Document Reader
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById("lightbox");
+  const lightboxViewport = document.getElementById("lightbox-viewport");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxToolbar = document.getElementById("lightbox-toolbar");
+  const lbPrevBtn = document.getElementById("lb-prev");
+  const lbNextBtn = document.getElementById("lb-next");
+  const lbPageIndicator = document.getElementById("lb-page-indicator");
+  const lbZoomOut = document.getElementById("lb-zoom-out");
+  const lbZoomIn = document.getElementById("lb-zoom-in");
+  const lbDownload = document.getElementById("lb-download");
+  const lbSizeBtns = Array.from(document.querySelectorAll("[data-lb-size]"));
+
+  const DOC_SPECS = {
+    play: {
+      title: "The Choice (Original School Play)",
+      total: 6,
+      pdfUrl: "assets/the-choice-original-play.pdf",
+      pageSrc: (n) => `assets/choice-play/page-${n}.jpg`,
+    },
+    "timeline-pdf": {
+      title: "The Choice — Time Line (Original PDF)",
+      total: 20,
+      pdfUrl: "assets/the-choice-timeline-nyt.pdf?v=2",
+      pageSrc: (n) => `assets/choice-timeline-pdf/page-${String(n).padStart(2, "0")}.jpg`,
+    },
+  };
+
+  const LB_SIZES = ["fit", "100", "125", "150", "175"];
+  let lbActiveDoc = null;
+  let lbDocPage = 1;
+  let lbSizeIdx = 2; // Default to 125% (zoomed & easy to read)
+  let lbOnPageChange = null;
+
+  function applyLightboxSize() {
+    if (!lightbox) return;
+    LB_SIZES.forEach((s) => lightbox.classList.remove(`is-size-${s}`));
+    const cur = LB_SIZES[lbSizeIdx] || "125";
+    lightbox.classList.add(`is-size-${cur}`);
+    lbSizeBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-lb-size") === cur);
+    });
+    if (lbZoomOut) lbZoomOut.disabled = lbSizeIdx <= 0;
+    if (lbZoomIn) lbZoomIn.disabled = lbSizeIdx >= LB_SIZES.length - 1;
+  }
+
+  function renderDocLightboxPage() {
+    if (!lbActiveDoc || !DOC_SPECS[lbActiveDoc]) return;
+    const spec = DOC_SPECS[lbActiveDoc];
+    lbDocPage = Math.max(1, Math.min(spec.total, lbDocPage));
+    const src = spec.pageSrc(lbDocPage);
+    if (lightboxImg) {
+      lightboxImg.src = src;
+      lightboxImg.alt = `${spec.title} — Page ${lbDocPage} of ${spec.total}`;
+    }
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${spec.title} — Page ${lbDocPage} of ${spec.total}`;
+    }
+    if (lbPageIndicator) {
+      lbPageIndicator.textContent = `Page ${lbDocPage} / ${spec.total}`;
+    }
+    if (lbPrevBtn) lbPrevBtn.disabled = lbDocPage <= 1;
+    if (lbNextBtn) lbNextBtn.disabled = lbDocPage >= spec.total;
+    if (lbDownload) lbDownload.href = spec.pdfUrl;
+    if (lightboxViewport) lightboxViewport.scrollTop = 0;
+    if (typeof lbOnPageChange === "function") lbOnPageChange(lbActiveDoc, lbDocPage);
+  }
 
   function openLightbox(src, caption) {
     if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    lbActiveDoc = null;
+    lightbox.classList.remove("is-doc-mode");
+    LB_SIZES.forEach((s) => lightbox.classList.remove(`is-size-${s}`));
+    if (lightboxToolbar) lightboxToolbar.setAttribute("hidden", "");
     lightboxImg.src = src;
     lightboxImg.alt = caption || "Expanded project visual";
     lightboxCaption.textContent = caption || "";
@@ -270,14 +338,79 @@
     document.body.style.overflow = "hidden";
   }
 
+  function openDocLightbox(docKey, startPage = 1) {
+    if (!lightbox || !DOC_SPECS[docKey]) return;
+    lbActiveDoc = docKey;
+    lbDocPage = startPage;
+    lightbox.classList.add("is-doc-mode");
+    if (lightboxToolbar) lightboxToolbar.removeAttribute("hidden");
+    applyLightboxSize();
+    renderDocLightboxPage();
+    lightbox.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
   function closeLightbox() {
     if (!lightbox) return;
-    lightbox.classList.remove("is-open");
+    lightbox.classList.remove("is-open", "is-doc-mode");
+    if (lightboxToolbar) lightboxToolbar.setAttribute("hidden", "");
+    lbActiveDoc = null;
     document.body.style.overflow = "";
   }
 
+  if (lbPrevBtn) {
+    lbPrevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (lbActiveDoc && lbDocPage > 1) {
+        lbDocPage -= 1;
+        renderDocLightboxPage();
+      }
+    });
+  }
+
+  if (lbNextBtn) {
+    lbNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (lbActiveDoc && lbDocPage < DOC_SPECS[lbActiveDoc].total) {
+        lbDocPage += 1;
+        renderDocLightboxPage();
+      }
+    });
+  }
+
+  if (lbZoomOut) {
+    lbZoomOut.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (lbSizeIdx > 0) {
+        lbSizeIdx -= 1;
+        applyLightboxSize();
+      }
+    });
+  }
+
+  if (lbZoomIn) {
+    lbZoomIn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (lbSizeIdx < LB_SIZES.length - 1) {
+        lbSizeIdx += 1;
+        applyLightboxSize();
+      }
+    });
+  }
+
+  lbSizeBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const idx = LB_SIZES.indexOf(btn.getAttribute("data-lb-size"));
+      if (idx >= 0) {
+        lbSizeIdx = idx;
+        applyLightboxSize();
+      }
+    });
+  });
+
   document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
-    el.addEventListener("click", (e) => {
+    el.addEventListener("click", () => {
       if (isEditing) return;
       const src = el.getAttribute("data-lightbox-src");
       const caption = el.getAttribute("data-lightbox-caption") || "";
@@ -288,11 +421,22 @@
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightbox) {
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox || e.target === lightboxViewport) closeLightbox();
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
+    if (!lightbox || !lightbox.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
+      closeLightbox();
+    } else if (lbActiveDoc && e.key === "ArrowLeft" && lbDocPage > 1) {
+      e.preventDefault();
+      lbDocPage -= 1;
+      renderDocLightboxPage();
+    } else if (lbActiveDoc && e.key === "ArrowRight" && lbDocPage < DOC_SPECS[lbActiveDoc].total) {
+      e.preventDefault();
+      lbDocPage += 1;
+      renderDocLightboxPage();
+    }
   });
 
   /* ------------------------------------------------------------------------
@@ -1315,8 +1459,6 @@
       if (playImg) {
         playImg.src = src;
         playImg.alt = `The Choice original school play, Page ${playPage}`;
-        playImg.setAttribute("data-lightbox-src", src);
-        playImg.setAttribute("data-lightbox-caption", `The Choice (Original School Play) — Page ${playPage} of ${TOTAL_PLAY_PAGES}`);
       }
       if (playPrev) playPrev.disabled = playPage <= 1;
       if (playNext) playNext.disabled = playPage >= TOTAL_PLAY_PAGES;
@@ -1331,125 +1473,349 @@
       d.addEventListener("click", () => renderPlayPage(parseInt(d.getAttribute("data-play-page"), 10) || 1));
     });
 
+    // In-site 20-page Timeline PDF reader
+    const tpdfImg = root.querySelector("[data-tpdf-img]");
+    const tpdfPrev = root.querySelector("[data-tpdf-prev]");
+    const tpdfNext = root.querySelector("[data-tpdf-next]");
+    const tpdfCount = root.querySelector("[data-tpdf-count]");
+    const TOTAL_TPDF_PAGES = 20;
+    let tpdfPage = 1;
+
+    function renderTpdfPage(nextPage) {
+      tpdfPage = Math.max(1, Math.min(TOTAL_TPDF_PAGES, nextPage));
+      const src = `assets/choice-timeline-pdf/page-${String(tpdfPage).padStart(2, "0")}.jpg`;
+      if (tpdfImg) {
+        tpdfImg.src = src;
+        tpdfImg.alt = `The Choice Time Line PDF, Page ${tpdfPage}`;
+      }
+      if (tpdfPrev) tpdfPrev.disabled = tpdfPage <= 1;
+      if (tpdfNext) tpdfNext.disabled = tpdfPage >= TOTAL_TPDF_PAGES;
+      if (tpdfCount) tpdfCount.textContent = `Page ${tpdfPage} / ${TOTAL_TPDF_PAGES}`;
+    }
+
+    if (tpdfPrev) tpdfPrev.addEventListener("click", () => renderTpdfPage(tpdfPage - 1));
+    if (tpdfNext) tpdfNext.addEventListener("click", () => renderTpdfPage(tpdfPage + 1));
+
+    // Clicking either PDF stage or fullscreen buttons opens the upgraded zoomed multi-page reader
+    root.querySelectorAll("[data-doc-trigger]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (isEditing) return;
+        const key = el.getAttribute("data-doc-trigger");
+        const startPage = key === "play" ? playPage : tpdfPage;
+        openDocLightbox(key, startPage);
+      });
+    });
+
+    root.querySelectorAll("[data-open-doc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-open-doc");
+        const startPage = key === "play" ? playPage : tpdfPage;
+        openDocLightbox(key, startPage);
+      });
+    });
+
+    // Keep inline page previews synced when flipping pages inside the fullscreen lightbox
+    lbOnPageChange = (docKey, pageNum) => {
+      if (docKey === "play") renderPlayPage(pageNum);
+      else if (docKey === "timeline-pdf") renderTpdfPage(pageNum);
+    };
+
     let activeIdx = 0;
-    let prevIdx = 0;
     let showAll = false;
 
-    // Animated Hourglass (沙漏) synchronized with timeline progress
-    const hgWidget = root.querySelector("[data-hg-widget]");
-    const hgTopSand = root.querySelector("[data-hg-top-sand]");
-    const hgBotSand = root.querySelector("[data-hg-bot-sand]");
+    // Living Misty-Watercolor Canvas Hourglass (沙漏) with single-flip physics
+    const hgCanvas = root.querySelector("[data-hg-canvas]");
     const hgLabel = root.querySelector("[data-hg-label]");
     const hgSub = root.querySelector("[data-hg-sub]");
-    let hgTimers = [];
 
-    function clearHgTimers() {
-      hgTimers.forEach((t) => clearTimeout(t));
-      hgTimers = [];
+    const hgState = {
+      drained: 0,           // 0 = full on top, 1 = empty on top (all at bottom)
+      targetDrained: 0,
+      flipping: false,
+      flipStart: 0,
+      flipDuration: 560,
+      angle: 0,             // rotates 0 -> PI ONCE on backward flip, then resets seamlessly to 0
+      pouringUntil: 0,
+      mist: Array.from({ length: 12 }, (_, i) => ({
+        x: (i * 19) % 136,
+        y: 12 + ((i * 29) % 150),
+        r: 18 + (i % 4) * 9,
+        vx: 0.08 + (i % 3) * 0.05,
+        a: 0.16 + (i % 3) * 0.06,
+      })),
+      flakes: Array.from({ length: 18 }, (_, i) => ({
+        x: (i * 11) % 136,
+        y: (i * 17) % 176,
+        r: 0.7 + (i % 3) * 0.55,
+        vx: 0.12 + (i % 4) * 0.06,
+        vy: 0.14 + (i % 3) * 0.05,
+        a: 0.25 + (i % 4) * 0.12,
+      })),
+      grains: [],
+    };
+
+    function spawnPourGrains(count) {
+      for (let i = 0; i < count; i++) {
+        hgState.grains.push({
+          x: 68 + (Math.random() - 0.5) * 4,
+          y: 88 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: 1.3 + Math.random() * 1.4,
+          r: 0.85 + Math.random() * 1.1,
+          a: 0.55 + Math.random() * 0.4,
+        });
+      }
     }
 
-    function setSandLevel(progress) {
-      const p = Math.max(0, Math.min(1, progress));
-      // Top bulb spans y=14 (full) down to y=43 (empty, height 29)
-      if (hgTopSand) {
-        const topY = 14 + p * 29.5;
-        const topH = Math.max(0, 43.5 - topY);
-        hgTopSand.setAttribute("y", topY.toFixed(2));
-        hgTopSand.setAttribute("height", topH.toFixed(2));
-      }
-      // Bottom bulb spans y=74 (empty) up to y=46 (full conical mound)
-      if (hgBotSand) {
-        if (p <= 0.001) {
-          hgBotSand.setAttribute("d", "M14 75 L32 75 L50 75 L50 76 L14 76 Z");
-        } else {
-          const edgeY = 74 - p * 22;
-          const peakY = Math.max(45.5, edgeY - (3 + Math.sin(p * Math.PI) * 5.5));
-          hgBotSand.setAttribute(
-            "d",
-            `M14 ${edgeY.toFixed(2)} L32 ${peakY.toFixed(2)} L50 ${edgeY.toFixed(2)} L50 76 L14 76 Z`
-          );
-        }
-      }
-    }
-
-    function updateHourglass(nextProgress, direction, labelText, subText) {
-      if (hgLabel && labelText) hgLabel.textContent = labelText;
-      if (hgSub && subText) hgSub.textContent = subText;
-      if (!hgWidget) return;
-
-      clearHgTimers();
-
-      if (direction < 0) {
-        // Going backward in time: flip hourglass 180deg, pour sand back to earlier amount, flip upright!
-        hgWidget.classList.remove("is-instant", "is-returning", "is-pouring");
-        void hgWidget.offsetWidth;
-        hgWidget.classList.add("is-flipped");
-
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.add("is-pouring");
-            setSandLevel(nextProgress);
-          }, 260)
-        );
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.remove("is-pouring");
-            hgWidget.classList.remove("is-flipped");
-            hgWidget.classList.add("is-returning");
-          }, 820)
-        );
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.remove("is-returning");
-            hgWidget.classList.add("is-instant");
-            void hgWidget.offsetWidth;
-            hgWidget.classList.remove("is-instant");
-          }, 1260)
-        );
-      } else if (direction > 0) {
-        // Going forward in time: pour golden sand down from top to bottom
-        hgWidget.classList.remove("is-flipped", "is-returning", "is-instant");
-        hgWidget.classList.add("is-pouring");
-        setSandLevel(nextProgress);
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.remove("is-pouring");
-          }, 720)
-        );
+    function drawBulbPath(ctx, isTop) {
+      ctx.beginPath();
+      if (isTop) {
+        ctx.moveTo(34, 24);
+        ctx.lineTo(102, 24);
+        ctx.bezierCurveTo(102, 58, 78, 78, 68, 86);
+        ctx.bezierCurveTo(58, 78, 34, 58, 34, 24);
       } else {
-        setSandLevel(nextProgress);
+        ctx.moveTo(68, 90);
+        ctx.bezierCurveTo(78, 98, 102, 118, 102, 152);
+        ctx.lineTo(34, 152);
+        ctx.bezierCurveTo(34, 118, 58, 98, 68, 90);
       }
+      ctx.closePath();
     }
 
-    // Smoothly animate sand level when transitioning
-    let currentSandP = 0;
-    let sandRaf = null;
+    function startHourglassLoop() {
+      if (!hgCanvas) return;
+      const ctx = hgCanvas.getContext("2d");
+      if (!ctx) return;
 
-    function animateSandTo(targetP) {
-      if (sandRaf) cancelAnimationFrame(sandRaf);
-      const startP = currentSandP;
-      const delta = targetP - startP;
-      if (Math.abs(delta) < 0.0005) {
-        currentSandP = targetP;
-        setSandLevel(targetP);
-        return;
-      }
-      const startTime = performance.now();
-      const duration = 620;
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        currentSandP = startP + delta * eased;
-        setSandLevel(currentSandP);
-        if (t < 1) {
-          sandRaf = requestAnimationFrame(step);
+      function frame(now) {
+        const W = 136;
+        const H = 176;
+        ctx.save();
+        ctx.setTransform(hgCanvas.width / W, 0, 0, hgCanvas.height / H, 0, 0);
+
+        // 1. Update single-flip animation (rotates 0 -> PI ONCE, never twice!)
+        if (hgState.flipping) {
+          const t = Math.min(1, (now - hgState.flipStart) / hgState.flipDuration);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          hgState.angle = eased * Math.PI;
+          if (t >= 1) {
+            hgState.flipping = false;
+            hgState.angle = 0;
+            // After ONE 180deg flip, the old bottom sand is now on top:
+            // old bottom = hgState.drained -> new top = hgState.drained -> new drained = 1 - hgState.drained
+            const flippedDrained = 1 - hgState.drained;
+            // Now let sand drop naturally from the flipped top down to where it should remain on top!
+            // If flippedDrained is already greater than targetDrained (not enough on top), set right above target so it still drops softly to target
+            hgState.drained = Math.min(flippedDrained, Math.max(0, hgState.targetDrained - 0.08));
+            hgState.pouringUntil = now + 950;
+          }
         } else {
-          currentSandP = targetP;
-          sandRaf = null;
+          const diff = hgState.targetDrained - hgState.drained;
+          if (Math.abs(diff) > 0.001) {
+            hgState.drained += diff * 0.085;
+            if (Math.abs(hgState.targetDrained - hgState.drained) <= 0.0015) {
+              hgState.drained = hgState.targetDrained;
+            }
+          }
         }
+
+        const isPouring = !hgState.flipping && (now < hgState.pouringUntil || Math.abs(hgState.targetDrained - hgState.drained) > 0.005);
+        if (isPouring && hgState.drained < 0.998) {
+          spawnPourGrains(2);
+        }
+
+        // 2. Paint misty winter watercolor sky backdrop (matching Where Winter Whispered)
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, "#eff4f9");
+        bgGrad.addColorStop(0.5, "#dce7f2");
+        bgGrad.addColorStop(1, "#c4d4e4");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft drifting watercolor mist clouds
+        hgState.mist.forEach((m) => {
+          m.x += m.vx;
+          if (m.x - m.r > W) m.x = -m.r;
+          const mg = ctx.createRadialGradient(m.x, m.y, 1, m.x, m.y, m.r);
+          mg.addColorStop(0, `rgba(255, 255, 255, ${m.a})`);
+          mg.addColorStop(0.65, `rgba(176, 198, 220, ${m.a * 0.55})`);
+          mg.addColorStop(1, "rgba(176, 198, 220, 0)");
+          ctx.fillStyle = mg;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 3. Draw watercolor hourglass (rotated by single-flip angle)
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(hgState.angle);
+        ctx.translate(-W / 2, -H / 2);
+
+        // Frosted glass interior wash
+        const glassGrad = ctx.createLinearGradient(34, 24, 102, 152);
+        glassGrad.addColorStop(0, "rgba(255, 255, 255, 0.62)");
+        glassGrad.addColorStop(0.5, "rgba(220, 232, 244, 0.36)");
+        glassGrad.addColorStop(1, "rgba(182, 202, 222, 0.45)");
+        ctx.fillStyle = glassGrad;
+        drawBulbPath(ctx, true);
+        ctx.fill();
+        drawBulbPath(ctx, false);
+        ctx.fill();
+
+        const p = Math.max(0, Math.min(1, hgState.drained));
+        const topRemain = 1 - p;
+
+        // Top bulb watercolor frost-sand (drains from y=24 down to y=86)
+        if (topRemain > 0.004) {
+          ctx.save();
+          drawBulbPath(ctx, true);
+          ctx.clip();
+          const topSurfaceY = 24 + p * 62;
+          const topGrad = ctx.createLinearGradient(34, topSurfaceY, 102, 86);
+          topGrad.addColorStop(0, "#9ab1c8");
+          topGrad.addColorStop(0.45, "#748da8");
+          topGrad.addColorStop(1, "#556d88");
+          ctx.fillStyle = topGrad;
+          ctx.beginPath();
+          ctx.moveTo(30, topSurfaceY);
+          // Gentle funnel dimple in the center when pouring
+          const dip = isPouring ? 4.5 : 1.5;
+          ctx.quadraticCurveTo(68, topSurfaceY + dip, 106, topSurfaceY);
+          ctx.lineTo(106, 90);
+          ctx.lineTo(30, 90);
+          ctx.closePath();
+          ctx.fill();
+
+          // Soft frosty top rim highlight
+          ctx.strokeStyle = "rgba(244, 249, 255, 0.65)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(34, topSurfaceY + 0.5);
+          ctx.quadraticCurveTo(68, topSurfaceY + dip + 0.5, 102, topSurfaceY + 0.5);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Bottom bulb watercolor frost-sand mound (grows from y=152 up to y=94)
+        const botMoundPeakY = 152 - p * 54;
+        if (p > 0.004) {
+          ctx.save();
+          drawBulbPath(ctx, false);
+          ctx.clip();
+          const edgeY = 152 - p * 44;
+          const peakY = Math.max(92, edgeY - (5 + Math.sin(p * Math.PI) * 11));
+          const botGrad = ctx.createLinearGradient(34, peakY, 102, 152);
+          botGrad.addColorStop(0, "#a8bed4");
+          botGrad.addColorStop(0.5, "#7892ad");
+          botGrad.addColorStop(1, "#506780");
+          ctx.fillStyle = botGrad;
+          ctx.beginPath();
+          ctx.moveTo(30, edgeY);
+          ctx.quadraticCurveTo(68, peakY - 4, 106, edgeY);
+          ctx.lineTo(106, 156);
+          ctx.lineTo(30, 156);
+          ctx.closePath();
+          ctx.fill();
+
+          // Luminous snow-crest sheen on the mound
+          ctx.strokeStyle = "rgba(245, 250, 255, 0.55)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(36, edgeY);
+          ctx.quadraticCurveTo(68, peakY - 3, 100, edgeY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Falling misty sand stream & particles through the narrow neck
+        if (isPouring && topRemain > 0.002) {
+          const streamGrad = ctx.createLinearGradient(68, 86, 68, botMoundPeakY);
+          streamGrad.addColorStop(0, "rgba(116, 141, 168, 0.9)");
+          streamGrad.addColorStop(0.6, "rgba(154, 177, 200, 0.7)");
+          streamGrad.addColorStop(1, "rgba(235, 244, 252, 0.35)");
+          ctx.strokeStyle = streamGrad;
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.moveTo(68, 86);
+          ctx.lineTo(68, Math.max(94, botMoundPeakY));
+          ctx.stroke();
+        }
+
+        for (let i = hgState.grains.length - 1; i >= 0; i--) {
+          const g = hgState.grains[i];
+          g.x += g.vx;
+          g.y += g.vy;
+          g.vy += 0.06;
+          if (g.y >= Math.max(95, botMoundPeakY)) {
+            hgState.grains.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(112, 138, 166, ${g.a})`;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Soft ink-slate glass outline & misty highlights
+        ctx.strokeStyle = "rgba(68, 86, 108, 0.65)";
+        ctx.lineWidth = 2.1;
+        drawBulbPath(ctx, true);
+        ctx.stroke();
+        drawBulbPath(ctx, false);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(42, 32);
+        ctx.quadraticCurveTo(44, 52, 60, 74);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(42, 144);
+        ctx.quadraticCurveTo(44, 124, 60, 102);
+        ctx.stroke();
+
+        // Symmetrical dark slate-silver watercolor frame caps & thin rods
+        ctx.fillStyle = "#344456";
+        ctx.beginPath();
+        ctx.roundRect(22, 14, 92, 9, 4);
+        ctx.roundRect(22, 153, 92, 9, 4);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(104, 124, 146, 0.55)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(29, 23);
+        ctx.lineTo(29, 153);
+        ctx.moveTo(107, 23);
+        ctx.lineTo(107, 153);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 4. Tiny drifting winter mist motes (same atmospheric motion as the tent painting)
+        hgState.flakes.forEach((f) => {
+          f.x += f.vx;
+          f.y += f.vy;
+          if (f.x > W + 2) f.x = -2;
+          if (f.y > H + 2) f.y = -2;
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+        requestAnimationFrame(frame);
       }
-      sandRaf = requestAnimationFrame(step);
+
+      requestAnimationFrame(frame);
     }
+
+    startHourglassLoop();
 
     function syncHourglassForEra(direction) {
       const p = eras.length > 1 ? activeIdx / (eras.length - 1) : 1;
@@ -1463,45 +1829,23 @@
 
       if (hgLabel) hgLabel.textContent = heading;
       if (hgSub) hgSub.textContent = sub;
-      if (!hgWidget) return;
 
-      clearHgTimers();
+      hgState.targetDrained = p;
+      const now = performance.now();
+
       if (direction < 0) {
-        hgWidget.classList.remove("is-instant", "is-returning", "is-pouring");
-        void hgWidget.offsetWidth;
-        hgWidget.classList.add("is-flipped");
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.add("is-pouring");
-            animateSandTo(p);
-          }, 260)
-        );
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.remove("is-pouring", "is-flipped");
-            hgWidget.classList.add("is-returning");
-          }, 920)
-        );
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.remove("is-returning");
-            hgWidget.classList.add("is-instant");
-            void hgWidget.offsetWidth;
-            hgWidget.classList.remove("is-instant");
-          }, 1360)
-        );
+        // Going backward: flip ONCE (0 -> 180deg), then drop sand down to the exact earlier remaining amount!
+        hgState.flipping = true;
+        hgState.flipStart = now;
+        hgState.grains = [];
       } else if (direction > 0) {
-        hgWidget.classList.remove("is-flipped", "is-returning", "is-instant");
-        hgWidget.classList.add("is-pouring");
-        animateSandTo(p);
-        hgTimers.push(
-          setTimeout(() => {
-            hgWidget.classList.remove("is-pouring");
-          }, 680)
-        );
+        hgState.flipping = false;
+        hgState.angle = 0;
+        hgState.pouringUntil = now + 850;
       } else {
-        currentSandP = p;
-        setSandLevel(p);
+        hgState.flipping = false;
+        hgState.angle = 0;
+        hgState.drained = p;
       }
     }
 
@@ -1512,8 +1856,8 @@
         const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
         if (maxScroll <= 0) return;
         const p = Math.max(0, Math.min(1, scrollBox.scrollTop / maxScroll));
-        currentSandP = p;
-        setSandLevel(p);
+        hgState.targetDrained = p;
+        hgState.drained = p;
         const pctLeft = Math.round((1 - p) * 100);
         if (hgLabel) hgLabel.textContent = pctLeft === 0 ? "The Epiphany" : "Full Timeline";
         if (hgSub) {
@@ -1522,10 +1866,8 @@
               ? "The last grain has fallen · The Epiphany"
               : `${pctLeft}% of the sand remains before the end`;
         }
-        if (hgWidget && Math.abs(p - lastScrollP) > 0.002) {
-          hgWidget.classList.add("is-pouring");
-          clearHgTimers();
-          hgTimers.push(setTimeout(() => hgWidget.classList.remove("is-pouring"), 220));
+        if (Math.abs(p - lastScrollP) > 0.002) {
+          hgState.pouringUntil = performance.now() + 260;
         }
         lastScrollP = p;
       });
@@ -1580,14 +1922,13 @@
       if (modeBtn) modeBtn.textContent = showAll ? "Era-by-Era" : "Full Timeline";
 
       if (showAll) {
-        currentSandP = 0;
-        setSandLevel(0);
-        if (hgLabel) hgLabel.textContent = "Full Timeline";
-        if (hgSub) hgSub.textContent = "Scroll down as the sand runs out toward the trial";
+        hgState.flipping = false;
+        hgState.angle = 0;
+        hgState.drained = 0;
+        hgState.targetDrained = 0;
       } else {
         syncHourglassForEra(direction);
       }
-      prevIdx = activeIdx;
     }
 
     if (tabsWrap) {

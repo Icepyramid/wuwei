@@ -1517,6 +1517,14 @@ button {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.lightbox-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 82vh;
+}
+
 .lightbox img {
   max-width: min(1100px, 92vw);
   max-height: 78vh;
@@ -1524,6 +1532,123 @@ button {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   object-fit: contain;
   background: #10141c;
+}
+
+.lightbox-toolbar {
+  position: fixed;
+  top: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(20, 24, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-toolbar[hidden] {
+  display: none;
+}
+
+.lb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lb-btn {
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #edf2f8;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.lb-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fff;
+}
+
+.lb-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lb-size-btn.is-active {
+  background: #ffffff;
+  color: #12161f;
+  border-color: #ffffff;
+}
+
+.lb-page-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #d7e2f0;
+  padding: 0 0.35rem;
+  white-space: nowrap;
+}
+
+/* Document Reader Mode inside Lightbox (zoomed + scrollable) */
+.lightbox.is-doc-mode {
+  justify-content: flex-start;
+  padding: 4.9rem 1.25rem 1.5rem;
+}
+
+.lightbox.is-doc-mode .lightbox-viewport {
+  width: 100%;
+  max-height: calc(100vh - 8.2rem);
+  overflow: auto;
+  display: block;
+  text-align: center;
+  padding: 0.25rem 0.5rem 1rem;
+}
+
+.lightbox.is-doc-mode img {
+  max-width: none;
+  max-height: none;
+  height: auto;
+  width: min(920px, 92vw);
+  border-radius: 6px;
+  background: #ffffff;
+  margin: 0 auto;
+  transition: width 160ms ease;
+}
+
+.lightbox.is-doc-mode.is-size-fit img {
+  width: auto;
+  max-width: min(880px, 90vw);
+  max-height: calc(100vh - 9.2rem);
+}
+
+.lightbox.is-doc-mode.is-size-100 img {
+  width: min(780px, 92vw);
+}
+
+.lightbox.is-doc-mode.is-size-125 img {
+  width: min(980px, 94vw);
+}
+
+.lightbox.is-doc-mode.is-size-150 img {
+  width: min(1180px, 96vw);
+}
+
+.lightbox.is-doc-mode.is-size-175 img {
+  width: min(1380px, 98vw);
 }
 
 .lightbox-caption {
@@ -3242,168 +3367,191 @@ body.is-editing .ai-scope-lens {
   margin-bottom: 0;
 }
 
+.before-stage-card {
+  margin-bottom: 2.25rem;
+  align-items: start;
+}
+
+.before-stage-card--choice {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+}
+
 .before-copy--sticky {
   position: sticky;
   top: 5.5rem;
 }
 
-.before-media {
-  min-width: 0;
-}
-
 .choice-switcher {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: 1.35rem 0 1rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.35rem 0 0.75rem;
 }
 
 .choice-switch-btn {
-  width: 100%;
-  text-align: left;
-  padding: 0.68rem 1rem;
-  border-radius: 6px;
-  border: 1px solid #d5cfc3;
-  background: var(--paper-card);
-  color: var(--ink);
+  padding: 0.48rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 28, 32, 0.16);
+  background: rgba(255, 255, 255, 0.75);
+  color: #464950;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: all 150ms ease;
 }
 
 .choice-switch-btn:hover {
-  border-color: #121212;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .choice-switch-btn.is-active {
-  background: #121212;
-  border-color: #121212;
-  color: #fcfbf8;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 
 .choice-pdf-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
+.choice-link-pill {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.choice-link-pill:hover {
+  border-color: var(--accent-terra);
+  color: var(--accent-terra);
+  background: rgba(200, 100, 66, 0.05);
+}
+
+/* Side Living Misty-Watercolor Hourglass (Larger, No Explanatory Words) */
+.hg-side-wrap {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.25rem;
+}
+
+.hg-widget--large {
+  width: 136px;
+  height: 176px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #f5f9fc 0%, #dce6f0 65%, #c5d4e4 100%);
+  border: 1px solid rgba(112, 134, 158, 0.24);
+  box-shadow: 0 12px 30px rgba(48, 66, 88, 0.13);
+}
+
+.hg-widget--large .hg-canvas {
+  display: block;
+  width: 136px;
+  height: 176px;
+}
+
+/* Soft Warm Reader Surface Matching Rest of Website (Keeping NYT Serif Font Inside) */
 .nyt-card,
 .play-card {
-  background: #fcfbf8;
-  color: #121212;
-  border: 1px solid #ddd8ce;
-  border-top: 4px double #121212;
-  border-radius: 4px;
-  padding: 1.35rem 1.55rem;
-  box-shadow: 0 12px 32px rgba(24, 22, 18, 0.06);
+  background: #f9f6f0;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.nyt-card .nyt-kicker-row {
+  border-bottom-color: var(--border);
+  margin-bottom: 0.75rem;
+}
+
+.nyt-card .nyt-kicker {
+  color: var(--accent-terra);
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 
 .nyt-card-controls {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+}
+
+.nyt-card .nyt-mode-btn {
+  border-radius: 999px;
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-muted);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.nyt-card .nyt-mode-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .nyt-card .nyt-dateline {
-  margin: 0 0 0.95rem;
+  margin: 0 0 0.9rem;
+  color: var(--ink-muted);
 }
 
-/* Animated Hourglass (沙漏) inside The Choice Reader */
-.nyt-hourglass-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.95rem;
-  padding: 0.55rem 0.85rem;
-  margin-bottom: 1rem;
-  background: #f5f1e7;
-  border: 1px solid #dfd9cc;
-  border-radius: 4px;
+.nyt-card .nyt-era-nav {
+  border-bottom-color: var(--border);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.95rem;
 }
 
-.hg-widget {
-  flex-shrink: 0;
-  width: 48px;
-  height: 66px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 300px;
+.nyt-card .nyt-era-tab {
+  border-radius: 999px;
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-muted);
 }
 
-.hg-svg {
-  display: block;
-  transform-origin: 50% 50%;
-  transition: transform 420ms cubic-bezier(0.34, 1.25, 0.64, 1);
-  filter: drop-shadow(0 2px 4px rgba(24, 20, 14, 0.14));
+.nyt-card .nyt-era-tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 
-.hg-widget.is-flipped .hg-svg {
-  transform: rotate(180deg);
+.nyt-card .nyt-pager {
+  border-top-color: var(--border);
+  margin-top: 1.25rem;
+  padding-top: 0.95rem;
 }
 
-.hg-widget.is-returning .hg-svg {
-  transform: rotate(360deg);
+.nyt-card .nyt-pager-btn,
+.play-card .nyt-pager-btn {
+  border-radius: 999px;
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
 }
 
-.hg-widget.is-instant .hg-svg {
-  transition: none;
-  transform: rotate(0deg);
-}
-
-.hg-top-sand,
-.hg-bot-sand {
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-}
-
-.hg-stream {
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.hg-widget.is-pouring .hg-stream {
-  opacity: 1;
-  animation: hgPour 260ms linear infinite;
-}
-
-@keyframes hgPour {
-  from {
-    stroke-dashoffset: 6;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.hg-status {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.hg-era-label {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #161412;
-  line-height: 1.25;
-}
-
-.hg-sub-label {
-  font-family: "Libre Baskerville", Georgia, serif;
-  font-style: italic;
-  font-size: 0.78rem;
-  color: #5c564c;
-  line-height: 1.4;
+.nyt-card .nyt-pager-btn:hover:not(:disabled),
+.play-card .nyt-pager-btn:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 
 .nyt-scroll-box {
   max-height: 520px;
   overflow-y: auto;
-  padding-right: 0.45rem;
+  padding-right: 0.5rem;
 }
 
 .nyt-scroll-box::-webkit-scrollbar {
