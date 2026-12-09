@@ -1978,10 +1978,13 @@
 
       if (showAll) {
         hgState.phase = "idle";
+        hgState.inverted = false;
         hgState.angle = 0;
         hgState.bulbA = 1;
         hgState.bulbB = 0;
         hgState.targetDrained = 0;
+        hgState.blood = 0;
+        hgState.snowGrains = [];
       } else {
         syncHourglassForEra(direction);
       }
