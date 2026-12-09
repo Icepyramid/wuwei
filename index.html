@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=47" />
+  <link rel="stylesheet" href="styles.css?v=48" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1270,45 +1270,6 @@
               adaptation to find out what could have really happened.
             </p>
 
-            <div class="choice-switcher" role="tablist" aria-label="Switch between Timeline, Timeline PDF, and Original School Play">
-              <button
-                type="button"
-                class="choice-switch-btn is-active"
-                data-choice-switch="timeline"
-                role="tab"
-                aria-selected="true"
-              >
-                Time Line
-              </button>
-              <button
-                type="button"
-                class="choice-switch-btn"
-                data-choice-switch="timeline-pdf"
-                role="tab"
-                aria-selected="false"
-              >
-                Original PDF (20p)
-              </button>
-              <button
-                type="button"
-                class="choice-switch-btn"
-                data-choice-switch="play"
-                role="tab"
-                aria-selected="false"
-              >
-                School Play (6p)
-              </button>
-            </div>
-
-            <div class="choice-pdf-links">
-              <button type="button" class="choice-link-pill" data-open-doc="timeline-pdf">
-                Fullscreen PDF &nearr;
-              </button>
-              <button type="button" class="choice-link-pill" data-open-doc="play">
-                Fullscreen Play &nearr;
-              </button>
-            </div>
-
             <div class="hg-side-wrap" aria-hidden="true">
               <div class="hg-widget hg-widget--large" data-hg-widget>
                 <canvas class="hg-canvas" data-hg-canvas width="540" height="720"></canvas>
@@ -1317,51 +1278,59 @@
           </div>
 
           <div class="stage-media">
-            <!-- Panel 1: New York Times Typography Timeline Reader (Warm Site Card Style) -->
-            <div class="nyt-card" data-choice-panel="timeline">
-              <div class="nyt-kicker-row">
-                <span class="nyt-kicker">The Choice · Time Line</span>
-                <div class="nyt-card-controls">
-                  <button type="button" class="nyt-mode-btn" data-nyt-mode>Full Timeline</button>
-                </div>
+            <div class="choice-media-bar">
+              <div class="choice-switcher" role="tablist" aria-label="Switch between Original School Play, Timeline, and Timeline PDF">
+                <button
+                  type="button"
+                  class="choice-switch-btn is-active"
+                  data-choice-switch="play"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Original School Play (6p)
+                </button>
+                <button
+                  type="button"
+                  class="choice-switch-btn"
+                  data-choice-switch="timeline"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  My Adaptation · Time Line
+                </button>
+                <button
+                  type="button"
+                  class="choice-switch-btn"
+                  data-choice-switch="timeline-pdf"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Time Line PDF (20p)
+                </button>
               </div>
-              <p class="nyt-dateline">Set the day of Thomas’s trial to be the end.</p>
 
-              <div class="nyt-reader-inner" data-nyt-reader>
-                <div class="nyt-era-nav" data-nyt-tabs role="tablist" aria-label="Timeline eras"></div>
-                <div class="nyt-scroll-box">
-                  <div class="nyt-article-body" data-nyt-body></div>
-                </div>
-                <div class="nyt-pager" data-nyt-pager>
-                  <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous</button>
-                  <span class="nyt-pager-count" data-nyt-count>1 / 14</span>
-                  <button type="button" class="nyt-pager-btn" data-nyt-next>Next &rarr;</button>
-                </div>
+              <div class="choice-pdf-links">
+                <a
+                  href="assets/the-choice-original-play.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  class="choice-link-pill"
+                >
+                  Original Play PDF &nearr;
+                </a>
+                <a
+                  href="assets/the-choice-timeline-nyt.pdf?v=2"
+                  target="_blank"
+                  rel="noopener"
+                  class="choice-link-pill"
+                >
+                  Time Line PDF &nearr;
+                </a>
               </div>
             </div>
 
-            <!-- Panel 2: In-Site 20-Page Timeline PDF Reader -->
-            <div class="play-card" data-choice-panel="timeline-pdf" hidden>
-              <div class="nyt-kicker-row">
-                <span class="nyt-kicker">Time Line · Original PDF (20 Pages)</span>
-                <span class="nyt-edition">Click page to zoom &amp; read fullscreen</span>
-              </div>
-              <div class="play-stage" data-doc-trigger="timeline-pdf">
-                <img
-                  src="assets/choice-timeline-pdf/page-01.jpg"
-                  alt="The Choice Time Line PDF, Page 1"
-                  data-tpdf-img
-                />
-              </div>
-              <div class="nyt-pager">
-                <button type="button" class="nyt-pager-btn" data-tpdf-prev disabled>&larr; Prev Page</button>
-                <span class="nyt-pager-count" data-tpdf-count>Page 1 / 20</span>
-                <button type="button" class="nyt-pager-btn" data-tpdf-next>Next Page &rarr;</button>
-              </div>
-            </div>
-
-            <!-- Panel 3: In-Site Original School Play Reader (6 pages) -->
-            <div class="play-card" data-choice-panel="play" hidden>
+            <!-- Panel 1: In-Site Original School Play Reader (6 pages — shown first) -->
+            <div class="play-card" data-choice-panel="play">
               <div class="nyt-kicker-row">
                 <span class="nyt-kicker">Original School Play · The Choice</span>
                 <span class="nyt-edition">By Spencer Kayden · Click page to zoom</span>
@@ -1384,6 +1353,49 @@
                   <button type="button" class="play-dot" data-play-page="6">6</button>
                 </div>
                 <button type="button" class="nyt-pager-btn" data-play-next>Next Page &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Panel 2: New York Times Typography Timeline Reader -->
+            <div class="nyt-card" data-choice-panel="timeline" hidden>
+              <div class="nyt-kicker-row">
+                <span class="nyt-kicker">The Choice · Time Line</span>
+                <div class="nyt-card-controls">
+                  <button type="button" class="nyt-mode-btn" data-nyt-mode>Full Timeline</button>
+                </div>
+              </div>
+              <p class="nyt-dateline">Set the day of Thomas’s trial to be the end.</p>
+
+              <div class="nyt-reader-inner" data-nyt-reader>
+                <div class="nyt-era-nav" data-nyt-tabs role="tablist" aria-label="Timeline eras"></div>
+                <div class="nyt-scroll-box">
+                  <div class="nyt-article-body" data-nyt-body></div>
+                </div>
+                <div class="nyt-pager" data-nyt-pager>
+                  <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous</button>
+                  <span class="nyt-pager-count" data-nyt-count>1 / 14</span>
+                  <button type="button" class="nyt-pager-btn" data-nyt-next>Next &rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: In-Site 20-Page Timeline PDF Reader -->
+            <div class="play-card" data-choice-panel="timeline-pdf" hidden>
+              <div class="nyt-kicker-row">
+                <span class="nyt-kicker">Time Line · Original PDF (20 Pages)</span>
+                <span class="nyt-edition">Click page to zoom &amp; read fullscreen</span>
+              </div>
+              <div class="play-stage" data-doc-trigger="timeline-pdf">
+                <img
+                  src="assets/choice-timeline-pdf/page-01.jpg"
+                  alt="The Choice Time Line PDF, Page 1"
+                  data-tpdf-img
+                />
+              </div>
+              <div class="nyt-pager">
+                <button type="button" class="nyt-pager-btn" data-tpdf-prev disabled>&larr; Prev Page</button>
+                <span class="nyt-pager-count" data-tpdf-count>Page 1 / 20</span>
+                <button type="button" class="nyt-pager-btn" data-tpdf-next>Next Page &rarr;</button>
               </div>
             </div>
           </div>

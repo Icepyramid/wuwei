@@ -3381,11 +3381,18 @@ body.is-editing .ai-scope-lens {
   top: 5.5rem;
 }
 
+.choice-media-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
 .choice-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin: 1.35rem 0 0.75rem;
+  margin: 0;
 }
 
 .choice-switch-btn {
@@ -3416,11 +3423,13 @@ body.is-editing .ai-scope-lens {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin: 0;
 }
 
 .choice-link-pill {
-  padding: 0.36rem 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.78rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: transparent;
@@ -3428,6 +3437,7 @@ body.is-editing .ai-scope-lens {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
 }
