@@ -1523,62 +1523,65 @@
     let activeIdx = 0;
     let showAll = false;
 
-    // Living Misty-Watercolor Canvas Hourglass (沙漏) with single-flip physics
+    // Living Misty-Watercolor Painting Hourglass (沙漏) with single-flip & blurry pigment-mist flow
     const hgCanvas = root.querySelector("[data-hg-canvas]");
-    const hgLabel = root.querySelector("[data-hg-label]");
-    const hgSub = root.querySelector("[data-hg-sub]");
+    const hgImg = new Image();
+    hgImg.src = "assets/choice-hourglass-watercolor.jpg";
 
     const hgState = {
       drained: 0,           // 0 = full on top, 1 = empty on top (all at bottom)
       targetDrained: 0,
       flipping: false,
       flipStart: 0,
-      flipDuration: 560,
-      angle: 0,             // rotates 0 -> PI ONCE on backward flip, then resets seamlessly to 0
+      flipDuration: 620,
+      angle: 0,             // rotates 0 -> PI ONCE on backward flip, then resets seamlessly
       pouringUntil: 0,
-      mist: Array.from({ length: 12 }, (_, i) => ({
-        x: (i * 19) % 136,
-        y: 12 + ((i * 29) % 150),
-        r: 18 + (i % 4) * 9,
-        vx: 0.08 + (i % 3) * 0.05,
-        a: 0.16 + (i % 3) * 0.06,
+      mist: Array.from({ length: 14 }, (_, i) => ({
+        x: (i * 27) % 320,
+        y: 18 + ((i * 39) % 390),
+        r: 36 + (i % 4) * 20,
+        vx: 0.14 + (i % 3) * 0.08,
+        a: 0.18 + (i % 3) * 0.06,
       })),
-      flakes: Array.from({ length: 18 }, (_, i) => ({
-        x: (i * 11) % 136,
-        y: (i * 17) % 176,
-        r: 0.7 + (i % 3) * 0.55,
-        vx: 0.12 + (i % 4) * 0.06,
-        vy: 0.14 + (i % 3) * 0.05,
-        a: 0.25 + (i % 4) * 0.12,
+      flakes: Array.from({ length: 24 }, (_, i) => ({
+        x: (i * 19) % 320,
+        y: (i * 29) % 426,
+        r: 1.1 + (i % 3) * 0.9,
+        vx: 0.16 + (i % 4) * 0.08,
+        vy: 0.2 + (i % 3) * 0.08,
+        a: 0.24 + (i % 4) * 0.12,
       })),
-      grains: [],
+      wisps: [],
     };
 
-    function spawnPourGrains(count) {
+    function spawnWatercolorWisps(count) {
       for (let i = 0; i < count; i++) {
-        hgState.grains.push({
-          x: 68 + (Math.random() - 0.5) * 4,
-          y: 88 + Math.random() * 6,
-          vx: (Math.random() - 0.5) * 0.28,
-          vy: 1.3 + Math.random() * 1.4,
-          r: 0.85 + Math.random() * 1.1,
-          a: 0.55 + Math.random() * 0.4,
+        hgState.wisps.push({
+          x: 158 + (Math.random() - 0.5) * 8,
+          y: 206 + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: 1.5 + Math.random() * 1.4,
+          r: 2.6 + Math.random() * 3.2,
+          a: 0.28 + Math.random() * 0.26,
         });
       }
     }
 
-    function drawBulbPath(ctx, isTop) {
+    // Soft organic bulb clip matching the exact painted glass contours in choice-hourglass-watercolor.jpg (320x426)
+    function tracePaintedBulb(ctx, isTop) {
       ctx.beginPath();
       if (isTop) {
-        ctx.moveTo(34, 24);
-        ctx.lineTo(102, 24);
-        ctx.bezierCurveTo(102, 58, 78, 78, 68, 86);
-        ctx.bezierCurveTo(58, 78, 34, 58, 34, 24);
+        ctx.moveTo(158, 208);
+        ctx.bezierCurveTo(148, 190, 106, 166, 108, 132);
+        ctx.bezierCurveTo(110, 106, 134, 96, 158, 96);
+        ctx.bezierCurveTo(184, 96, 208, 106, 210, 132);
+        ctx.bezierCurveTo(212, 166, 170, 190, 158, 208);
       } else {
-        ctx.moveTo(68, 90);
-        ctx.bezierCurveTo(78, 98, 102, 118, 102, 152);
-        ctx.lineTo(34, 152);
-        ctx.bezierCurveTo(34, 118, 58, 98, 68, 90);
+        ctx.moveTo(158, 214);
+        ctx.bezierCurveTo(170, 232, 212, 258, 210, 294);
+        ctx.bezierCurveTo(208, 320, 184, 330, 158, 330);
+        ctx.bezierCurveTo(134, 330, 110, 320, 108, 294);
+        ctx.bezierCurveTo(106, 258, 148, 232, 158, 214);
       }
       ctx.closePath();
     }
@@ -1589,12 +1592,11 @@
       if (!ctx) return;
 
       function frame(now) {
-        const W = 136;
-        const H = 176;
-        ctx.save();
-        ctx.setTransform(hgCanvas.width / W, 0, 0, hgCanvas.height / H, 0, 0);
+        const W = hgCanvas.width;  // 320
+        const H = hgCanvas.height; // 426
+        const sec = now * 0.001;
 
-        // 1. Update single-flip animation (rotates 0 -> PI ONCE, never twice!)
+        // 1. Update single-flip animation (rotates 0 -> PI ONCE, never twice)
         if (hgState.flipping) {
           const t = Math.min(1, (now - hgState.flipStart) / hgState.flipDuration);
           const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -1602,213 +1604,167 @@
           if (t >= 1) {
             hgState.flipping = false;
             hgState.angle = 0;
-            // After ONE 180deg flip, the old bottom sand is now on top:
-            // old bottom = hgState.drained -> new top = hgState.drained -> new drained = 1 - hgState.drained
             const flippedDrained = 1 - hgState.drained;
-            // Now let sand drop naturally from the flipped top down to where it should remain on top!
-            // If flippedDrained is already greater than targetDrained (not enough on top), set right above target so it still drops softly to target
-            hgState.drained = Math.min(flippedDrained, Math.max(0, hgState.targetDrained - 0.08));
-            hgState.pouringUntil = now + 950;
+            hgState.drained = Math.min(flippedDrained, Math.max(0, hgState.targetDrained - 0.09));
+            hgState.pouringUntil = now + 1050;
           }
         } else {
           const diff = hgState.targetDrained - hgState.drained;
           if (Math.abs(diff) > 0.001) {
-            hgState.drained += diff * 0.085;
+            hgState.drained += diff * 0.075;
             if (Math.abs(hgState.targetDrained - hgState.drained) <= 0.0015) {
               hgState.drained = hgState.targetDrained;
             }
           }
         }
 
-        const isPouring = !hgState.flipping && (now < hgState.pouringUntil || Math.abs(hgState.targetDrained - hgState.drained) > 0.005);
+        const isPouring =
+          !hgState.flipping &&
+          (now < hgState.pouringUntil || Math.abs(hgState.targetDrained - hgState.drained) > 0.004);
         if (isPouring && hgState.drained < 0.998) {
-          spawnPourGrains(2);
+          spawnWatercolorWisps(2);
         }
 
-        // 2. Paint misty winter watercolor sky backdrop (matching Where Winter Whispered)
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, "#eff4f9");
-        bgGrad.addColorStop(0.5, "#dce7f2");
-        bgGrad.addColorStop(1, "#c4d4e4");
-        ctx.fillStyle = bgGrad;
+        // 2. Soft pale winter paper backdrop
+        ctx.fillStyle = "#edf2f7";
         ctx.fillRect(0, 0, W, H);
 
-        // Soft drifting watercolor mist clouds
+        // 3. Draw the painted watercolor hourglass (rotated smoothly on single flip, with gentle living breath)
+        const breath = 1 + Math.sin(sec * 0.75) * 0.008;
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(hgState.angle);
+        ctx.scale(breath, breath);
+        ctx.translate(-W / 2, -H / 2);
+
+        if (hgImg.complete && hgImg.naturalWidth > 0) {
+          ctx.drawImage(hgImg, 0, 0, W, H);
+        }
+
+        // 4. Blurry wet-on-wet watercolor mist-sand INSIDE the painted glass bulbs (multiply blend so glass & paper show through!)
+        const p = Math.max(0, Math.min(1, hgState.drained));
+        const topRemain = 1 - p;
+        const driftX = Math.sin(sec * 1.1) * 3.5;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        ctx.filter = "blur(5.5px)";
+
+        // Top bulb wet-on-wet pigment cloud (drains from y=104 down to y=208)
+        if (topRemain > 0.004) {
+          ctx.save();
+          tracePaintedBulb(ctx, true);
+          ctx.clip();
+          const topY = 104 + p * 104;
+          const topGrad = ctx.createLinearGradient(110, topY, 210, 208);
+          topGrad.addColorStop(0, "rgba(156, 178, 200, 0.52)");
+          topGrad.addColorStop(0.55, "rgba(104, 130, 158, 0.74)");
+          topGrad.addColorStop(1, "rgba(74, 98, 126, 0.84)");
+          ctx.fillStyle = topGrad;
+          ctx.beginPath();
+          ctx.moveTo(96, topY);
+          const dip = isPouring ? 12 : 4;
+          ctx.quadraticCurveTo(158 + driftX, topY + dip, 222, topY);
+          ctx.lineTo(222, 218);
+          ctx.lineTo(96, 218);
+          ctx.closePath();
+          ctx.fill();
+
+          // Extra soft wet bloom inside top bulb
+          const bloom = ctx.createRadialGradient(154 + driftX, topY + 28, 4, 158, topY + 34, 46);
+          bloom.addColorStop(0, "rgba(196, 214, 232, 0.45)");
+          bloom.addColorStop(1, "rgba(108, 134, 162, 0)");
+          ctx.fillStyle = bloom;
+          ctx.fillRect(100, topY, 120, 120);
+          ctx.restore();
+        }
+
+        // Bottom bulb wet-on-wet accumulating mist-sand drift (grows from y=330 up to y=224)
+        const botPeakY = 330 - p * 102;
+        if (p > 0.004) {
+          ctx.save();
+          tracePaintedBulb(ctx, false);
+          ctx.clip();
+          const edgeY = 330 - p * 84;
+          const peakY = Math.max(218, edgeY - (10 + Math.sin(p * Math.PI) * 20));
+          const botGrad = ctx.createLinearGradient(110, peakY, 210, 332);
+          botGrad.addColorStop(0, "rgba(158, 180, 202, 0.58)");
+          botGrad.addColorStop(0.5, "rgba(102, 128, 156, 0.76)");
+          botGrad.addColorStop(1, "rgba(68, 92, 120, 0.86)");
+          ctx.fillStyle = botGrad;
+          ctx.beginPath();
+          ctx.moveTo(96, edgeY);
+          ctx.quadraticCurveTo(158 - driftX * 0.6, peakY - 8, 222, edgeY);
+          ctx.lineTo(222, 342);
+          ctx.lineTo(96, 342);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Blurry painterly falling mist-stream & watercolor droplets through the waist
+        if (isPouring && topRemain > 0.002) {
+          ctx.filter = "blur(3px)";
+          const streamGrad = ctx.createLinearGradient(158, 204, 158, Math.max(226, botPeakY));
+          streamGrad.addColorStop(0, "rgba(84, 110, 138, 0.75)");
+          streamGrad.addColorStop(0.65, "rgba(128, 152, 178, 0.55)");
+          streamGrad.addColorStop(1, "rgba(176, 196, 216, 0.15)");
+          ctx.strokeStyle = streamGrad;
+          ctx.lineWidth = 4.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(158, 204);
+          ctx.quadraticCurveTo(158 + Math.sin(sec * 7) * 2.2, (204 + botPeakY) * 0.5, 158, Math.max(226, botPeakY));
+          ctx.stroke();
+        }
+
+        ctx.filter = "blur(2.5px)";
+        for (let i = hgState.wisps.length - 1; i >= 0; i--) {
+          const g = hgState.wisps[i];
+          g.x += g.vx + Math.sin(sec * 5 + i) * 0.18;
+          g.y += g.vy;
+          g.vy += 0.05;
+          if (g.y >= Math.max(224, botPeakY)) {
+            hgState.wisps.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(92, 118, 148, ${g.a})`;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore(); // end multiply/blur sand layer
+        ctx.restore(); // end hourglass transform
+
+        // 5. Drifting blurry snow-mist clouds & soft winter motes (same living motion as the tent painting)
         hgState.mist.forEach((m) => {
           m.x += m.vx;
           if (m.x - m.r > W) m.x = -m.r;
-          const mg = ctx.createRadialGradient(m.x, m.y, 1, m.x, m.y, m.r);
+          const mg = ctx.createRadialGradient(m.x, m.y, 2, m.x, m.y, m.r);
           mg.addColorStop(0, `rgba(255, 255, 255, ${m.a})`);
-          mg.addColorStop(0.65, `rgba(176, 198, 220, ${m.a * 0.55})`);
-          mg.addColorStop(1, "rgba(176, 198, 220, 0)");
+          mg.addColorStop(0.6, `rgba(220, 232, 244, ${m.a * 0.45})`);
+          mg.addColorStop(1, "rgba(220, 232, 244, 0)");
           ctx.fillStyle = mg;
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // 3. Draw watercolor hourglass (rotated by single-flip angle)
-        ctx.save();
-        ctx.translate(W / 2, H / 2);
-        ctx.rotate(hgState.angle);
-        ctx.translate(-W / 2, -H / 2);
-
-        // Frosted glass interior wash
-        const glassGrad = ctx.createLinearGradient(34, 24, 102, 152);
-        glassGrad.addColorStop(0, "rgba(255, 255, 255, 0.62)");
-        glassGrad.addColorStop(0.5, "rgba(220, 232, 244, 0.36)");
-        glassGrad.addColorStop(1, "rgba(182, 202, 222, 0.45)");
-        ctx.fillStyle = glassGrad;
-        drawBulbPath(ctx, true);
-        ctx.fill();
-        drawBulbPath(ctx, false);
-        ctx.fill();
-
-        const p = Math.max(0, Math.min(1, hgState.drained));
-        const topRemain = 1 - p;
-
-        // Top bulb watercolor frost-sand (drains from y=24 down to y=86)
-        if (topRemain > 0.004) {
-          ctx.save();
-          drawBulbPath(ctx, true);
-          ctx.clip();
-          const topSurfaceY = 24 + p * 62;
-          const topGrad = ctx.createLinearGradient(34, topSurfaceY, 102, 86);
-          topGrad.addColorStop(0, "#9ab1c8");
-          topGrad.addColorStop(0.45, "#748da8");
-          topGrad.addColorStop(1, "#556d88");
-          ctx.fillStyle = topGrad;
-          ctx.beginPath();
-          ctx.moveTo(30, topSurfaceY);
-          // Gentle funnel dimple in the center when pouring
-          const dip = isPouring ? 4.5 : 1.5;
-          ctx.quadraticCurveTo(68, topSurfaceY + dip, 106, topSurfaceY);
-          ctx.lineTo(106, 90);
-          ctx.lineTo(30, 90);
-          ctx.closePath();
-          ctx.fill();
-
-          // Soft frosty top rim highlight
-          ctx.strokeStyle = "rgba(244, 249, 255, 0.65)";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(34, topSurfaceY + 0.5);
-          ctx.quadraticCurveTo(68, topSurfaceY + dip + 0.5, 102, topSurfaceY + 0.5);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Bottom bulb watercolor frost-sand mound (grows from y=152 up to y=94)
-        const botMoundPeakY = 152 - p * 54;
-        if (p > 0.004) {
-          ctx.save();
-          drawBulbPath(ctx, false);
-          ctx.clip();
-          const edgeY = 152 - p * 44;
-          const peakY = Math.max(92, edgeY - (5 + Math.sin(p * Math.PI) * 11));
-          const botGrad = ctx.createLinearGradient(34, peakY, 102, 152);
-          botGrad.addColorStop(0, "#a8bed4");
-          botGrad.addColorStop(0.5, "#7892ad");
-          botGrad.addColorStop(1, "#506780");
-          ctx.fillStyle = botGrad;
-          ctx.beginPath();
-          ctx.moveTo(30, edgeY);
-          ctx.quadraticCurveTo(68, peakY - 4, 106, edgeY);
-          ctx.lineTo(106, 156);
-          ctx.lineTo(30, 156);
-          ctx.closePath();
-          ctx.fill();
-
-          // Luminous snow-crest sheen on the mound
-          ctx.strokeStyle = "rgba(245, 250, 255, 0.55)";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(36, edgeY);
-          ctx.quadraticCurveTo(68, peakY - 3, 100, edgeY);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Falling misty sand stream & particles through the narrow neck
-        if (isPouring && topRemain > 0.002) {
-          const streamGrad = ctx.createLinearGradient(68, 86, 68, botMoundPeakY);
-          streamGrad.addColorStop(0, "rgba(116, 141, 168, 0.9)");
-          streamGrad.addColorStop(0.6, "rgba(154, 177, 200, 0.7)");
-          streamGrad.addColorStop(1, "rgba(235, 244, 252, 0.35)");
-          ctx.strokeStyle = streamGrad;
-          ctx.lineWidth = 2.1;
-          ctx.beginPath();
-          ctx.moveTo(68, 86);
-          ctx.lineTo(68, Math.max(94, botMoundPeakY));
-          ctx.stroke();
-        }
-
-        for (let i = hgState.grains.length - 1; i >= 0; i--) {
-          const g = hgState.grains[i];
-          g.x += g.vx;
-          g.y += g.vy;
-          g.vy += 0.06;
-          if (g.y >= Math.max(95, botMoundPeakY)) {
-            hgState.grains.splice(i, 1);
-            continue;
-          }
-          ctx.fillStyle = `rgba(112, 138, 166, ${g.a})`;
-          ctx.beginPath();
-          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Soft ink-slate glass outline & misty highlights
-        ctx.strokeStyle = "rgba(68, 86, 108, 0.65)";
-        ctx.lineWidth = 2.1;
-        drawBulbPath(ctx, true);
-        ctx.stroke();
-        drawBulbPath(ctx, false);
-        ctx.stroke();
-
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(42, 32);
-        ctx.quadraticCurveTo(44, 52, 60, 74);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(42, 144);
-        ctx.quadraticCurveTo(44, 124, 60, 102);
-        ctx.stroke();
-
-        // Symmetrical dark slate-silver watercolor frame caps & thin rods
-        ctx.fillStyle = "#344456";
-        ctx.beginPath();
-        ctx.roundRect(22, 14, 92, 9, 4);
-        ctx.roundRect(22, 153, 92, 9, 4);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(104, 124, 146, 0.55)";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(29, 23);
-        ctx.lineTo(29, 153);
-        ctx.moveTo(107, 23);
-        ctx.lineTo(107, 153);
-        ctx.stroke();
-
-        ctx.restore();
-
-        // 4. Tiny drifting winter mist motes (same atmospheric motion as the tent painting)
         hgState.flakes.forEach((f) => {
           f.x += f.vx;
           f.y += f.vy;
-          if (f.x > W + 2) f.x = -2;
-          if (f.y > H + 2) f.y = -2;
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+          if (f.x > W + 4) f.x = -4;
+          if (f.y > H + 4) f.y = -4;
+          const fg = ctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 2.2);
+          fg.addColorStop(0, `rgba(255, 255, 255, ${f.a})`);
+          fg.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = fg;
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.arc(f.x, f.y, f.r * 2.2, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        ctx.restore();
         requestAnimationFrame(frame);
       }
 
@@ -1819,29 +1775,18 @@
 
     function syncHourglassForEra(direction) {
       const p = eras.length > 1 ? activeIdx / (eras.length - 1) : 1;
-      const era = eras[activeIdx];
-      const heading = era.sections[0] ? era.sections[0].heading : era.tab;
-      const pctLeft = Math.round((1 - p) * 100);
-      const sub =
-        pctLeft === 0
-          ? "The last grain has fallen · The Epiphany"
-          : `${pctLeft}% of the sand remains before the end`;
-
-      if (hgLabel) hgLabel.textContent = heading;
-      if (hgSub) hgSub.textContent = sub;
-
       hgState.targetDrained = p;
       const now = performance.now();
 
       if (direction < 0) {
-        // Going backward: flip ONCE (0 -> 180deg), then drop sand down to the exact earlier remaining amount!
+        // Flip ONCE (0 -> 180deg), then let the blurry watercolor sand drop naturally to the earlier level!
         hgState.flipping = true;
         hgState.flipStart = now;
-        hgState.grains = [];
+        hgState.wisps = [];
       } else if (direction > 0) {
         hgState.flipping = false;
         hgState.angle = 0;
-        hgState.pouringUntil = now + 850;
+        hgState.pouringUntil = now + 950;
       } else {
         hgState.flipping = false;
         hgState.angle = 0;
@@ -1858,16 +1803,8 @@
         const p = Math.max(0, Math.min(1, scrollBox.scrollTop / maxScroll));
         hgState.targetDrained = p;
         hgState.drained = p;
-        const pctLeft = Math.round((1 - p) * 100);
-        if (hgLabel) hgLabel.textContent = pctLeft === 0 ? "The Epiphany" : "Full Timeline";
-        if (hgSub) {
-          hgSub.textContent =
-            pctLeft === 0
-              ? "The last grain has fallen · The Epiphany"
-              : `${pctLeft}% of the sand remains before the end`;
-        }
         if (Math.abs(p - lastScrollP) > 0.002) {
-          hgState.pouringUntil = performance.now() + 260;
+          hgState.pouringUntil = performance.now() + 300;
         }
         lastScrollP = p;
       });

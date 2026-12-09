@@ -3442,23 +3442,23 @@ body.is-editing .ai-scope-lens {
 .hg-side-wrap {
   display: flex;
   justify-content: flex-start;
-  margin-top: 0.25rem;
+  margin-top: 0.4rem;
 }
 
 .hg-widget--large {
-  width: 136px;
-  height: 176px;
-  border-radius: 16px;
+  width: 168px;
+  height: 224px;
+  border-radius: 18px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #f5f9fc 0%, #dce6f0 65%, #c5d4e4 100%);
-  border: 1px solid rgba(112, 134, 158, 0.24);
-  box-shadow: 0 12px 30px rgba(48, 66, 88, 0.13);
+  background: #edf2f7;
+  border: 1px solid rgba(112, 134, 158, 0.22);
+  box-shadow: 0 14px 34px rgba(48, 66, 88, 0.12);
 }
 
 .hg-widget--large .hg-canvas {
   display: block;
-  width: 136px;
-  height: 176px;
+  width: 168px;
+  height: 224px;
 }
 
 /* Soft Warm Reader Surface Matching Rest of Website (Keeping NYT Serif Font Inside) */
