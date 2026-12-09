@@ -1524,62 +1524,57 @@
     let showAll = false;
 
     // Living Pure-Glass Watercolor Hourglass (沙漏):
-    // - Clearer pure-glass winter watercolor painting (no metal frame)
-    // - Slow, delicate snow-like falling grains inside the glass
-    // - True two-flip physics when going backward: Flip 1 (0->180deg) -> snow falls back -> Flip 2 (180->360deg)
+    // - Unified continuous renderer: bulbA (starts top) + bulbB (starts bottom), ZERO cuts/snaps!
+    // - Slow, quiet snow is ALWAYS drifting down whenever the upper bulb still holds snow
+    // - Smooth natural two-flip backward motion: Flip 1 (0->PI) -> snow drifts back -> Flip 2 (PI->2PI)
     const hgCanvas = root.querySelector("[data-hg-canvas]");
     const hgImg = new Image();
     hgImg.src = "assets/choice-hourglass-watercolor.jpg?v=2";
 
     const hgState = {
-      drained: 0,           // upright: 0 = full on top, 1 = empty on top (all at bottom)
-      targetDrained: 0,
-      invTop: 0,            // while inverted (180deg), amount currently in the upper bulb
-      invTargetTop: 0,      // while inverted, target amount remaining in upper bulb before flipping back
-      phase: "idle",        // "idle" | "pouring-fwd" | "flip1" | "pause-inv" | "pouring-back" | "pause-ret" | "flip2"
+      bulbA: 1.0,           // starts on top (1 = full, 0 = empty at The Epiphany)
+      bulbB: 0.0,           // starts on bottom (0 = empty, 1 = full at The Epiphany)
+      targetDrained: 0.0,   // target bulbB when upright (bulbA = 1 - targetDrained)
+      phase: "idle",        // "idle" | "flip1" | "pouring-back" | "flip2"
       phaseStart: 0,
-      flipDuration: 1150,   // relaxed, graceful 180-degree turn
-      pauseDuration: 340,   // calm breath between flip and snow fall
-      angle: 0,
-      pouringUntil: 0,
+      flipDuration: 1250,   // calm, unhurried 180-degree turn
+      angle: 0,             // continuous 0 -> PI -> 2PI
       mist: Array.from({ length: 10 }, (_, i) => ({
         x: (i * 41) % 360,
         y: 20 + ((i * 47) % 440),
         r: 44 + (i % 4) * 22,
-        vx: 0.1 + (i % 3) * 0.06,
-        a: 0.11 + (i % 3) * 0.04,
+        vx: 0.09 + (i % 3) * 0.05,
+        a: 0.1 + (i % 3) * 0.04,
       })),
-      bgFlakes: Array.from({ length: 22 }, (_, i) => ({
+      bgFlakes: Array.from({ length: 20 }, (_, i) => ({
         x: (i * 23) % 360,
         y: (i * 31) % 480,
-        r: 1.0 + (i % 3) * 0.75,
-        vx: 0.12 + (i % 4) * 0.06,
-        vy: 0.18 + (i % 3) * 0.07,
-        a: 0.28 + (i % 4) * 0.12,
+        r: 1.0 + (i % 3) * 0.7,
+        vx: 0.1 + (i % 4) * 0.05,
+        vy: 0.14 + (i % 3) * 0.06,
+        a: 0.25 + (i % 4) * 0.12,
       })),
       snowGrains: [],
     };
 
-    function spawnSnowGrains(count) {
-      for (let i = 0; i < count; i++) {
-        hgState.snowGrains.push({
-          x: 180 + (Math.random() - 0.5) * 8,
-          y: 242 + Math.random() * 8,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: 0.42 + Math.random() * 0.42, // slow, gentle snowfall
-          r: 1.3 + Math.random() * 1.7,
-          swayAmp: 0.25 + Math.random() * 0.45,
-          swayFreq: 2.0 + Math.random() * 2.2,
-          swayPhase: Math.random() * Math.PI * 2,
-          a: 0.65 + Math.random() * 0.3,
-        });
-      }
+    function spawnSnowGrain() {
+      hgState.snowGrains.push({
+        x: 180 + (Math.random() - 0.5) * 9,
+        y: 242 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: 0.26 + Math.random() * 0.28, // very slow, peaceful falling snow
+        r: 1.2 + Math.random() * 1.6,
+        swayAmp: 0.22 + Math.random() * 0.36,
+        swayFreq: 1.6 + Math.random() * 1.8,
+        swayPhase: Math.random() * Math.PI * 2,
+        a: 0.62 + Math.random() * 0.32,
+      });
     }
 
     // Symmetrical pure-glass bulb interior clip on logical 360x480 coordinates
-    function traceGlassBulb(ctx, isTop) {
+    function traceGlassBulb(ctx, isBulbA) {
       ctx.beginPath();
-      if (isTop) {
+      if (isBulbA) {
         ctx.moveTo(180, 232);
         ctx.bezierCurveTo(166, 212, 112, 180, 112, 134);
         ctx.bezierCurveTo(112, 92, 142, 70, 180, 70);
@@ -1595,105 +1590,86 @@
       ctx.closePath();
     }
 
-    function drawBulbSnow(ctx, topFill, botFill, isSnowing, sec) {
-      // Draw clearer, soft-edged snow-sand inside top & bottom bulbs in current coordinate space
-      const drift = Math.sin(sec * 0.9) * 2.5;
+    // Unified bulb snow renderer: smoothly morphs between neck-resting (when upper) and dome-resting (when lower)
+    // morph: 0 = resting toward waist (upper bulb), 1 = resting toward outer dome (lower bulb)
+    function drawContinuousBulbSnow(ctx, isBulbA, fill, morph, sec) {
+      if (fill <= 0.003) return;
+      ctx.save();
+      traceGlassBulb(ctx, isBulbA);
+      ctx.clip();
 
-      // Top bulb snow (topFill: 1 = full down to 0 = empty)
-      if (topFill > 0.004) {
-        ctx.save();
-        traceGlassBulb(ctx, true);
-        ctx.clip();
-        const topSurfaceY = 232 - topFill * 144; // y=88 when full, y=232 when empty
-        const dip = isSnowing ? 9 : 2.5;
+      const drift = Math.sin(sec * 0.8) * 2.0;
+      const span = 148; // interior height from dome to waist
 
-        // Subtle cool winter-blue snow shadow beneath luminous frost-white crest
-        const topGrad = ctx.createLinearGradient(112, topSurfaceY, 248, 234);
-        topGrad.addColorStop(0, "rgba(232, 241, 249, 0.88)");
-        topGrad.addColorStop(0.45, "rgba(176, 198, 218, 0.86)");
-        topGrad.addColorStop(1, "rgba(124, 150, 176, 0.88)");
-        ctx.filter = "blur(1.6px)";
-        ctx.fillStyle = topGrad;
-        ctx.beginPath();
-        ctx.moveTo(100, topSurfaceY);
-        ctx.quadraticCurveTo(180 + drift, topSurfaceY + dip, 260, topSurfaceY);
-        ctx.lineTo(260, 240);
-        ctx.lineTo(100, 240);
-        ctx.closePath();
-        ctx.fill();
-
-        // Crisp snowy highlight along the top surface
-        ctx.filter = "blur(1px)";
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.moveTo(108, topSurfaceY + 1);
-        ctx.quadraticCurveTo(180 + drift, topSurfaceY + dip + 1, 252, topSurfaceY + 1);
-        ctx.stroke();
-
-        // Subtle crystalline snow speckles inside the upper snow pile
-        ctx.filter = "none";
-        for (let k = 0; k < 14; k++) {
-          const sx = 128 + ((k * 29) % 104);
-          const sy = topSurfaceY + 10 + ((k * 19) % Math.max(12, 224 - topSurfaceY));
-          if (sy < 228) {
-            ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
-            ctx.beginPath();
-            ctx.arc(sx, sy, 1.1 + (k % 2) * 0.7, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.restore();
+      // For Bulb A: dome = y 70, waist = y 232 (height 162)
+      // For Bulb B: waist = y 248, dome = y 410 (height 162)
+      let yStart, yEnd, curveY;
+      const h = fill * span;
+      if (isBulbA) {
+        // morph=0 -> anchored at waist (232) up to (232 - h); morph=1 -> anchored at dome (70) down to (70 + h)
+        const waistTop = 232 - h;
+        const domeBot = 70 + h;
+        yStart = waistTop * (1 - morph) + 70 * morph;
+        yEnd = 232 * (1 - morph) + domeBot * morph;
+        const crestCurve = (1 - morph) * 6 - morph * (8 + Math.sin(fill * Math.PI) * 14);
+        curveY = morph < 0.5 ? yStart + crestCurve : yEnd + crestCurve;
+      } else {
+        // morph=0 -> anchored at waist (248) down to (248 + h); morph=1 -> anchored at dome (410) up to (410 - h)
+        const waistBot = 248 + h;
+        const domeTop = 410 - h;
+        yStart = 248 * (1 - morph) + domeTop * morph;
+        yEnd = waistBot * (1 - morph) + 410 * morph;
+        const crestCurve = morph * -(8 + Math.sin(fill * Math.PI) * 14) + (1 - morph) * -6;
+        curveY = morph >= 0.5 ? yStart + crestCurve : yEnd + crestCurve;
       }
 
-      // Bottom bulb snow drift (botFill: 0 = empty up to 1 = full)
-      const botPeakY = 410 - botFill * 144;
-      if (botFill > 0.004) {
-        ctx.save();
-        traceGlassBulb(ctx, false);
-        ctx.clip();
-        const edgeY = 410 - botFill * 116;
-        const peakY = Math.max(256, edgeY - (10 + Math.sin(botFill * Math.PI) * 26));
+      const grad = ctx.createLinearGradient(112, yStart, 248, yEnd);
+      grad.addColorStop(0, "rgba(236, 244, 252, 0.9)");
+      grad.addColorStop(0.5, "rgba(180, 202, 222, 0.87)");
+      grad.addColorStop(1, "rgba(128, 154, 180, 0.89)");
 
-        const botGrad = ctx.createLinearGradient(112, peakY, 248, 412);
-        botGrad.addColorStop(0, "rgba(242, 248, 254, 0.92)");
-        botGrad.addColorStop(0.45, "rgba(182, 204, 224, 0.88)");
-        botGrad.addColorStop(1, "rgba(124, 150, 176, 0.9)");
-        ctx.filter = "blur(1.6px)";
-        ctx.fillStyle = botGrad;
-        ctx.beginPath();
-        ctx.moveTo(100, edgeY);
-        ctx.quadraticCurveTo(180 - drift * 0.5, peakY - 8, 260, edgeY);
-        ctx.lineTo(260, 420);
-        ctx.lineTo(100, 420);
-        ctx.closePath();
-        ctx.fill();
-
-        // Luminous freshly-fallen snow crest
-        ctx.filter = "blur(1px)";
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.moveTo(108, edgeY);
-        ctx.quadraticCurveTo(180 - drift * 0.5, peakY - 7, 252, edgeY);
-        ctx.stroke();
-
-        // Subtle crystalline snow speckles inside the bottom drift
-        ctx.filter = "none";
-        for (let k = 0; k < 16; k++) {
-          const sx = 124 + ((k * 31) % 112);
-          const sy = peakY + 12 + ((k * 23) % Math.max(14, 404 - peakY));
-          if (sy < 406) {
-            ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
-            ctx.beginPath();
-            ctx.arc(sx, sy, 1.1 + (k % 2) * 0.7, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.restore();
+      ctx.filter = "blur(1.5px)";
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      if ((isBulbA && morph < 0.5) || (!isBulbA && morph >= 0.5)) {
+        // Surface is at yStart, base is at yEnd
+        ctx.moveTo(100, yStart);
+        ctx.quadraticCurveTo(180 + drift, curveY, 260, yStart);
+        ctx.lineTo(260, yEnd + 10);
+        ctx.lineTo(100, yEnd + 10);
+      } else {
+        // Base is at yStart, surface is at yEnd
+        ctx.moveTo(100, yStart - 10);
+        ctx.lineTo(260, yStart - 10);
+        ctx.lineTo(260, yEnd);
+        ctx.quadraticCurveTo(180 - drift, curveY, 100, yEnd);
       }
+      ctx.closePath();
+      ctx.fill();
 
-      return botPeakY;
+      // Soft luminous snow highlight along the free surface
+      ctx.filter = "blur(0.9px)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      const surfY = (isBulbA && morph < 0.5) || (!isBulbA && morph >= 0.5) ? yStart : yEnd;
+      ctx.moveTo(108, surfY);
+      ctx.quadraticCurveTo(180 + drift * 0.6, curveY, 252, surfY);
+      ctx.stroke();
+
+      // Subtle crystalline snow sparkles inside the snow body
+      ctx.filter = "none";
+      const minY = Math.min(yStart, yEnd) + 8;
+      const bodyH = Math.max(10, Math.abs(yEnd - yStart) - 14);
+      for (let k = 0; k < 12; k++) {
+        const sx = 128 + ((k * 29) % 104);
+        const sy = minY + ((k * 19) % bodyH);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.58)";
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1.0 + (k % 2) * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     function startHourglassLoop() {
@@ -1706,49 +1682,29 @@
         const H = 480;
         const sec = now * 0.001;
 
-        // 1. State machine: Forward slow snow fall OR Backward two-flip sequence
+        // 1. Continuous, natural state machine (zero awkward pauses, zero visual cuts!)
         if (hgState.phase === "flip1") {
           const t = Math.min(1, (now - hgState.phaseStart) / hgState.flipDuration);
           const eased = 0.5 - 0.5 * Math.cos(t * Math.PI);
           hgState.angle = eased * Math.PI;
           if (t >= 1) {
             hgState.angle = Math.PI;
-            // Now physically inverted: old bottom (drained) is ON TOP; old top (1 - drained) is ON BOTTOM!
-            hgState.invTop = hgState.drained;
-            hgState.invTargetTop = hgState.targetDrained;
-            hgState.phase = "pause-inv";
-            hgState.phaseStart = now;
-          }
-        } else if (hgState.phase === "pause-inv") {
-          hgState.angle = Math.PI;
-          if (now - hgState.phaseStart >= hgState.pauseDuration) {
             hgState.phase = "pouring-back";
-            hgState.pouringUntil = now + 2000;
           }
         } else if (hgState.phase === "pouring-back") {
           hgState.angle = Math.PI;
-          // While inverted, snow slowly falls DOWN from invTop -> invTargetTop!
-          const diff = hgState.invTop - hgState.invTargetTop;
+          // Inverted: Bulb B is on top, Bulb A is on bottom. Snow slowly falls from Bulb B -> Bulb A!
+          const diff = hgState.bulbB - hgState.targetDrained;
           if (diff > 0.002) {
-            hgState.invTop -= Math.max(0.0014, diff * 0.018);
-            if (hgState.invTop <= hgState.invTargetTop + 0.002) {
-              hgState.invTop = hgState.invTargetTop;
-              hgState.drained = hgState.invTargetTop;
-              hgState.phase = "pause-ret";
-              hgState.phaseStart = now;
-            }
+            const step = Math.max(0.0009, diff * 0.014);
+            hgState.bulbB = Math.max(hgState.targetDrained, hgState.bulbB - step);
+            hgState.bulbA = 1 - hgState.bulbB;
           } else {
-            hgState.invTop = hgState.invTargetTop;
-            hgState.drained = hgState.invTargetTop;
-            hgState.phase = "pause-ret";
-            hgState.phaseStart = now;
-          }
-        } else if (hgState.phase === "pause-ret") {
-          hgState.angle = Math.PI;
-          if (now - hgState.phaseStart >= hgState.pauseDuration) {
+            hgState.bulbB = hgState.targetDrained;
+            hgState.bulbA = 1 - hgState.bulbB;
+            // Seamlessly begin Flip 2 back upright as soon as the snow finishes falling back!
             hgState.phase = "flip2";
             hgState.phaseStart = now;
-            hgState.snowGrains = [];
           }
         } else if (hgState.phase === "flip2") {
           const t = Math.min(1, (now - hgState.phaseStart) / hgState.flipDuration);
@@ -1757,37 +1713,39 @@
           if (t >= 1) {
             hgState.angle = 0;
             hgState.phase = "idle";
-            // If user clicked again during the two-flip sequence, calmly handle the new target now
-            if (hgState.targetDrained > hgState.drained + 0.003) {
-              hgState.phase = "pouring-fwd";
-              hgState.pouringUntil = now + 1800;
-            } else if (hgState.targetDrained < hgState.drained - 0.003) {
+            // If user navigated backward again during the flip, calmly start the next flip now
+            if (hgState.targetDrained < hgState.bulbB - 0.003) {
               hgState.phase = "flip1";
               hgState.phaseStart = now;
             }
           }
-        } else if (hgState.phase === "pouring-fwd") {
+        } else {
+          // Upright (idle / forward): smoothly glide bulbB up to targetDrained at a calm snowy pace
           hgState.angle = 0;
-          const diff = hgState.targetDrained - hgState.drained;
+          const diff = hgState.targetDrained - hgState.bulbB;
           if (diff > 0.0015) {
-            // Very slow, calm snowfall pace
-            hgState.drained += Math.max(0.0012, diff * 0.016);
-            if (hgState.drained >= hgState.targetDrained - 0.0015) {
-              hgState.drained = hgState.targetDrained;
-              hgState.phase = "idle";
-            }
-          } else if (now >= hgState.pouringUntil) {
-            hgState.phase = "idle";
+            const step = Math.max(0.0008, diff * 0.012);
+            hgState.bulbB = Math.min(hgState.targetDrained, hgState.bulbB + step);
+            hgState.bulbA = 1 - hgState.bulbB;
+          } else if (diff < -0.003) {
+            hgState.phase = "flip1";
+            hgState.phaseStart = now;
           }
         }
 
-        const isSnowing = hgState.phase === "pouring-fwd" || hgState.phase === "pouring-back";
-        const activeTop =
-          hgState.phase === "pouring-back" || hgState.phase === "pause-inv" || hgState.phase === "pause-ret"
-            ? hgState.invTop
-            : 1 - hgState.drained;
-        if (isSnowing && activeTop > 0.004 && Math.random() < 0.42) {
-          spawnSnowGrains(1);
+        // Snow is ALWAYS gently drifting down whenever the current upper bulb has snow and glass is upright/inverted!
+        const isTurning = hgState.phase === "flip1" || hgState.phase === "flip2";
+        const upperSnow = hgState.phase === "pouring-back" ? hgState.bulbB : hgState.bulbA;
+        const lowerSnow = hgState.phase === "pouring-back" ? hgState.bulbA : hgState.bulbB;
+        const activelyChanging =
+          hgState.phase === "pouring-back" || Math.abs(hgState.targetDrained - hgState.bulbB) > 0.003;
+
+        if (!isTurning && upperSnow > 0.005) {
+          // Always drop slow ambient snow, slightly richer when actively moving between eras
+          const spawnChance = activelyChanging ? 0.28 : 0.14;
+          if (Math.random() < spawnChance) {
+            spawnSnowGrain();
+          }
         }
 
         // 2. Render logical 360x480 scaled crisply to high-DPI canvas
@@ -1797,75 +1755,82 @@
         ctx.fillStyle = "#edf2f7";
         ctx.fillRect(0, 0, W, H);
 
-        // 3. Draw pure-glass watercolor painting + snow
-        const isInvertedHold =
-          hgState.phase === "pause-inv" || hgState.phase === "pouring-back" || hgState.phase === "pause-ret";
+        // 3. Unified hourglass + continuous gravity-morphed snow (ZERO cuts at 0, PI, or 2PI!)
+        const morphA = (1 - Math.cos(hgState.angle)) * 0.5; // 0 when upright (upper), 1 when inverted (lower)
+        const morphB = (1 + Math.cos(hgState.angle)) * 0.5; // 1 when upright (lower), 0 when inverted (upper)
 
-        if (isInvertedHold) {
-          // Draw the symmetrical glass rotated 180deg, and snow in upright gravity space (top = invTop, bot = 1 - invTop)
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(hgState.angle);
+        ctx.translate(-W / 2, -H / 2);
+
+        if (hgImg.complete && hgImg.naturalWidth > 0) {
+          ctx.drawImage(hgImg, 0, 0, W, H);
+        }
+
+        drawContinuousBulbSnow(ctx, true, hgState.bulbA, morphA, sec);
+        drawContinuousBulbSnow(ctx, false, hgState.bulbB, morphB, sec);
+        ctx.restore();
+
+        // 3b. Gradual creeping crimson watercolor wash (blood seeping in as the reader nears the end)
+        const blood = Math.max(0, Math.min(1, hgState.bulbB));
+        if (blood > 0.015) {
           ctx.save();
-          ctx.translate(W / 2, H / 2);
-          ctx.rotate(Math.PI);
-          ctx.translate(-W / 2, -H / 2);
-          if (hgImg.complete && hgImg.naturalWidth > 0) ctx.drawImage(hgImg, 0, 0, W, H);
-          ctx.restore();
+          ctx.globalCompositeOperation = "multiply";
+          const bPulse = 1 + Math.sin(sec * 0.7) * 0.04;
 
-          const botPeakY = drawBulbSnow(ctx, hgState.invTop, 1 - hgState.invTop, isSnowing, sec);
+          // Overall wet-on-wet crimson tint deepening gradually toward The Epiphany
+          const washGrad = ctx.createLinearGradient(0, H, 0, 0);
+          washGrad.addColorStop(0, `rgba(148, 22, 30, ${(blood * 0.62).toFixed(3)})`);
+          washGrad.addColorStop(0.55, `rgba(176, 46, 52, ${(blood * 0.36).toFixed(3)})`);
+          washGrad.addColorStop(1, `rgba(196, 82, 86, ${(blood * 0.22).toFixed(3)})`);
+          ctx.fillStyle = washGrad;
+          ctx.fillRect(0, 0, W, H);
 
-          // Falling snow crystals drifting gently downward through the waist
-          for (let i = hgState.snowGrains.length - 1; i >= 0; i--) {
-            const g = hgState.snowGrains[i];
-            g.y += g.vy;
-            g.x += g.vx + Math.sin(sec * g.swayFreq + g.swayPhase) * g.swayAmp;
-            if (g.y >= Math.max(262, botPeakY)) {
-              hgState.snowGrains.splice(i, 1);
-              continue;
-            }
-            const grad = ctx.createRadialGradient(g.x, g.y, 0.2, g.x, g.y, g.r * 1.6);
-            grad.addColorStop(0, `rgba(255, 255, 255, ${g.a})`);
-            grad.addColorStop(0.55, `rgba(182, 206, 228, ${g.a * 0.7})`);
-            grad.addColorStop(1, "rgba(182, 206, 228, 0)");
-            ctx.fillStyle = grad;
+          // Organic creeping crimson watercolor blooms from bottom & corners
+          const blooms = [
+            { x: 48, y: H - 30, r: (90 + blood * 165) * bPulse, a: blood * 0.42 },
+            { x: W - 44, y: H - 55, r: (85 + blood * 155) * bPulse, a: blood * 0.38 },
+            { x: W * 0.5, y: H + 10, r: (100 + blood * 175) * bPulse, a: blood * 0.44 },
+            { x: 24, y: H * 0.34, r: (55 + blood * 115) * bPulse, a: blood * 0.26 },
+            { x: W - 26, y: H * 0.26, r: (50 + blood * 110) * bPulse, a: blood * 0.24 },
+          ];
+          blooms.forEach((b) => {
+            const bg = ctx.createRadialGradient(b.x, b.y, 4, b.x, b.y, b.r);
+            bg.addColorStop(0, `rgba(128, 14, 22, ${b.a.toFixed(3)})`);
+            bg.addColorStop(0.55, `rgba(164, 34, 42, ${(b.a * 0.52).toFixed(3)})`);
+            bg.addColorStop(1, "rgba(164, 34, 42, 0)");
+            ctx.fillStyle = bg;
             ctx.beginPath();
-            ctx.arc(g.x, g.y, g.r * 1.6, 0, Math.PI * 2);
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
             ctx.fill();
-          }
-        } else {
-          // Upright or mid-flip: rotate glass AND snow together cleanly!
-          ctx.save();
-          ctx.translate(W / 2, H / 2);
-          ctx.rotate(hgState.angle);
-          ctx.translate(-W / 2, -H / 2);
-
-          if (hgImg.complete && hgImg.naturalWidth > 0) ctx.drawImage(hgImg, 0, 0, W, H);
-
-          const topFill = 1 - hgState.drained;
-          const botFill = hgState.drained;
-          const botPeakY = drawBulbSnow(ctx, topFill, botFill, isSnowing, sec);
-
-          if (hgState.phase === "pouring-fwd" || hgState.snowGrains.length > 0) {
-            for (let i = hgState.snowGrains.length - 1; i >= 0; i--) {
-              const g = hgState.snowGrains[i];
-              g.y += g.vy;
-              g.x += g.vx + Math.sin(sec * g.swayFreq + g.swayPhase) * g.swayAmp;
-              if (g.y >= Math.max(262, botPeakY)) {
-                hgState.snowGrains.splice(i, 1);
-                continue;
-              }
-              const grad = ctx.createRadialGradient(g.x, g.y, 0.2, g.x, g.y, g.r * 1.6);
-              grad.addColorStop(0, `rgba(255, 255, 255, ${g.a})`);
-              grad.addColorStop(0.55, `rgba(182, 206, 228, ${g.a * 0.7})`);
-              grad.addColorStop(1, "rgba(182, 206, 228, 0)");
-              ctx.fillStyle = grad;
-              ctx.beginPath();
-              ctx.arc(g.x, g.y, g.r * 1.6, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
+          });
           ctx.restore();
         }
 
-        // 4. Subtle drifting winter mist & ambient snowflakes (gentle motion matching the tent painting)
+        // 4. Slow, delicate falling snowflakes inside the lower glass bulb (always in world gravity space!)
+        const landingY = Math.max(264, 408 - lowerSnow * 136);
+        for (let i = hgState.snowGrains.length - 1; i >= 0; i--) {
+          const g = hgState.snowGrains[i];
+          g.y += g.vy;
+          g.x += g.vx + Math.sin(sec * g.swayFreq + g.swayPhase) * g.swayAmp;
+          // Fade out gracefully if glass starts turning
+          if (isTurning) g.a *= 0.92;
+          if (g.y >= landingY || g.a < 0.04) {
+            hgState.snowGrains.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createRadialGradient(g.x, g.y, 0.2, g.x, g.y, g.r * 1.65);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${g.a})`);
+          grad.addColorStop(0.55, `rgba(186, 210, 232, ${g.a * 0.72})`);
+          grad.addColorStop(1, "rgba(186, 210, 232, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, g.r * 1.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 5. Subtle drifting winter mist & ambient snowflakes flying UPWARD in the background
         hgState.mist.forEach((m) => {
           m.x += m.vx;
           if (m.x - m.r > W) m.x = -m.r;
@@ -1879,14 +1844,22 @@
           ctx.fill();
         });
 
-        hgState.bgFlakes.forEach((f) => {
-          f.x += f.vx;
-          f.y += f.vy;
-          if (f.x > W + 4) f.x = -4;
-          if (f.y > H + 4) f.y = -4;
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+        hgState.bgFlakes.forEach((f, idx) => {
+          f.y -= f.vy; // flies gently UPWARD
+          f.x += f.vx * 0.45 + Math.sin(sec * 1.1 + idx) * 0.16;
+          if (f.y < -6) {
+            f.y = H + 6;
+            f.x = (f.x + 53) % W;
+          }
+          if (f.x > W + 6) f.x = -6;
+          if (f.x < -6) f.x = W + 6;
+          const fg = ctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 2.1);
+          fg.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.9, f.a + 0.2)})`);
+          fg.addColorStop(0.55, `rgba(245, 240, 244, ${(f.a * 0.55).toFixed(3)})`);
+          fg.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = fg;
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
           ctx.fill();
         });
 
@@ -1904,49 +1877,31 @@
       hgState.targetDrained = p;
       const now = performance.now();
 
-      const busyFlipping =
-        hgState.phase === "flip1" ||
-        hgState.phase === "pause-inv" ||
-        hgState.phase === "pouring-back" ||
-        hgState.phase === "pause-ret" ||
-        hgState.phase === "flip2";
-
       if (direction < 0) {
-        if (hgState.phase === "pouring-back" || hgState.phase === "pause-inv") {
-          // Already inverted: smoothly update how much snow needs to fall back!
-          hgState.invTargetTop = p;
-        } else if (!busyFlipping) {
+        if (hgState.phase === "idle") {
           hgState.phase = "flip1";
           hgState.phaseStart = now;
-          hgState.snowGrains = [];
         }
-      } else if (direction > 0) {
-        if (!busyFlipping) {
-          hgState.phase = "pouring-fwd";
-          hgState.angle = 0;
-          hgState.pouringUntil = now + 2200;
-        }
-      } else {
+      } else if (direction === 0) {
         hgState.phase = "idle";
         hgState.angle = 0;
-        hgState.drained = p;
+        hgState.bulbB = p;
+        hgState.bulbA = 1 - p;
       }
+      // If direction > 0 and phase === "idle", the loop smoothly pours bulbA -> bulbB!
     }
 
     if (scrollBox) {
-      let lastScrollP = 0;
       scrollBox.addEventListener("scroll", () => {
         if (!showAll) return;
         const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
         if (maxScroll <= 0) return;
         const p = Math.max(0, Math.min(1, scrollBox.scrollTop / maxScroll));
+        hgState.phase = "idle";
+        hgState.angle = 0;
         hgState.targetDrained = p;
-        hgState.drained = p;
-        if (Math.abs(p - lastScrollP) > 0.002) {
-          hgState.phase = "pouring-fwd";
-          hgState.pouringUntil = performance.now() + 450;
-        }
-        lastScrollP = p;
+        hgState.bulbB = p;
+        hgState.bulbA = 1 - p;
       });
     }
 
@@ -2001,7 +1956,8 @@
       if (showAll) {
         hgState.phase = "idle";
         hgState.angle = 0;
-        hgState.drained = 0;
+        hgState.bulbA = 1;
+        hgState.bulbB = 0;
         hgState.targetDrained = 0;
       } else {
         syncHourglassForEra(direction);
