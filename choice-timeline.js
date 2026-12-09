@@ -10,7 +10,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "20 Years Before",
     sections: [
       {
-        heading: "20 years before the events",
+        heading: "20 Years Before the Events",
         items: [
           "A King and a Queen were married, they had a daughter, who was later known as Princess Margaret.",
           "The King fell in love with Rosamund, a more beautiful, more delightful maiden. He built a garden in shape of a maze outside his castle, to hide and protect her.",
@@ -35,7 +35,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "19 Years",
     sections: [
       {
-        heading: "19 years before the events",
+        heading: "19 Years Before the Events",
         items: [
           "It was one year remembrance of the death of the King’s love, he was drowning himself in the thoughts of the tragedy again as he was walking through the Royale Garden, which had removed its shape of a maze, remaining as a simple garden with flowers and bushes. In the center where the maiden once died, there were some pink and white roses now.",
           "A few thoughts he went, naming them Rosa Mundi as a reminder to his heart."
@@ -48,7 +48,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "12 Years",
     sections: [
       {
-        heading: "12 years before the events",
+        heading: "12 Years Before the Events",
         items: [
           "The Princess was 8 years old now.",
           "One night the Princess couldn’t sleep, the King held her in his arms and took her to a balcony, where he showed her the pink and white roses below in the moon light. He told her a story of an ancient king who once loved a maiden very much, but the latter was killed by the Queen. To his surprise, the girl yawned and slept.",
@@ -63,7 +63,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "8 Years",
     sections: [
       {
-        heading: "8 years before the events",
+        heading: "8 Years Before the Events",
         items: [
           "At the Princess’ 12th birthday, she asked the King about her mother. He gave her the brooch as a present.",
           "With more and more trials the King had, he understood more and more about the Queen’s final words as time moved on. It felt some sort of a justice has silently been decided among gods. He didn’t understand why, but it did feel like the right thing to do. Justice mattered. Not simply because it united people all over his kingdom to gather at this Arena for a holy purpose, at various moments in time, as if all souls are one. But, perhaps he began to forget about the passion of love he once had for that maiden. All those times, looking at his daughter sitting beside him at the arena, he silently remembered how everything began, when he had loved the Queen with all his heart, simply and purely. He didn’t regret for whatever he once chose, whatever he believed. Even though the Queen brought his kindness from his heart to the ashes in roses apart. Deep in his heart, there was still apart of him which had loved the Queen, for all those years, in all those miserable memories. That regret he had which the Queen left in him, made him saw why his trial was meaningful. All crimes must have consequences. Justice mattered, because one craved for something to believe in. Above their own desires, apart from the tears and weakness of men. Love may fade, but life will always continue. One eventually will need a purpose in this world. He had loved the Queen, so he would make sure, as she said, that the consequences would be accomplished in the witness of gods.",
@@ -77,7 +77,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "4 Years",
     sections: [
       {
-        heading: "4 years before the events",
+        heading: "4 Years Before the Events",
         items: [
           "A young brave orphan boy named Thomas came to the castle, due to his father’s death on a trial. He became a servant.",
           "Two young ladies came to the castle, their names were Anna and Helen. The King sent them to take care of the Princess. His original words were: Make sure Margaret lives happily, protect her for whatever it takes, whatever it takes… And they promised."
@@ -90,13 +90,13 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "1.5–1 Year",
     sections: [
       {
-        heading: "1.5 years before the events",
+        heading: "1.5 Years Before the Events",
         items: [
           "A peasant married one of the maids in the castle, her name was Isabella. They never had any children."
         ]
       },
       {
-        heading: "1 year before the events",
+        heading: "1 Year Before the Events",
         items: [
           "The boy was now the main servant of the King, he was allowed to pour wines by the King’s side, and in charge of most of the servicing duties in the castle."
         ]
@@ -108,7 +108,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "6 Months",
     sections: [
       {
-        heading: "Six months before the events",
+        heading: "Six Months Before the Events",
         items: [
           "This young servant had fallen in love with the Princess, for she fancied his audacious disposition and the strong will to achieve anything he wanted. However, he knew the King wouldn’t allow this love to happen, so he must find his own ways to gain more trust from the King."
         ]
@@ -120,14 +120,14 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "2–1 Weeks",
     sections: [
       {
-        heading: "Two weeks before the events",
+        heading: "Two Weeks Before the Events",
         items: [
           "Bad harvest.",
           "The Peasant hardly had any food at home. Sometimes he shared portions of the meals Isabella had and brought back from the castle. Sometimes he had nothing, and she felt bad about it."
         ]
       },
       {
-        heading: "The week before the events",
+        heading: "The Week Before the Events",
         items: [
           "Isabella knew there had been fruits and vegetables planted in the back Garden of the castle.",
           "With her information and watchout, the peasant arrived at the Northern-Wall of the castle one night, which was observed to be the most suitable one for climbing. He threw up the ropes and climbed into the walls after she tied them up to the battlements.",
@@ -149,7 +149,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "4 Days Before",
     sections: [
       {
-        heading: "4 days before Thomas’ Trial",
+        heading: "4 Days Before Thomas’s Trial",
         items: [
           "The Princess lost her brooch on her way down the stairs in her castle tower, she had been summoned to witness a trial by her father’s side. A maid picked up the brooch, who couldn’t help but showed worries on her beautiful face as the Princess observed. She was as pretty as the Princess were. Perhaps even more lovely, but the Princess had her own pride in heart to deny that fact. When the Princess thanked her and asked what was wrong, the maid told the Princess that she hadn’t seen her husband for 3 days now. That was how the Princess first met Isabella.",
           "The Princess arrived at the King’s Arena, thoughtful, decided to ask her father who was on trial today. The King told her it was a peasant who had stolen carrots from the Back Garden, and he was caught nearby the castle.",
@@ -188,7 +188,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "3 Days Before",
     sections: [
       {
-        heading: "3 days before Thomas’ Trial",
+        heading: "3 Days Before Thomas’s Trial",
         items: [
           "The King had this tradition that he would go out with the Guard and MC, to take care of everything related to the trials after they had occurred each time. Such as taking care of the hair of a decedent, or passing the legacies and the heritage once belong to the decedent according to their wills. He did it mainly because in his memories, the Queen died because of his own actions. His regrets made him who he was, so he felt responsible for the innocent family members related to the decedent, who had to live on with their losses.",
           "At the Peasant’s place MC learned that Isabella, a maid at the castle, was the decedent’s wife. He told this to the King. They went back as the sun passed midday.",
@@ -216,7 +216,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "2 Days Before",
     sections: [
       {
-        heading: "2 days before Thomas’ Trial",
+        heading: "2 Days Before Thomas’s Trial",
         items: [
           "The tiger for the trial had been chosen in the morning. Unfortunately, as the King wanted to observe it more closely, the brutal beast suddenly shot its fang into his left thigh from the cage. The King fell to the ground, commenting: He shall be it. The Guard took the beast straight into the dungeon.",
           "The King had the Princess coming over to help him clean his wound, she removed the rotten part from his leg.",
@@ -246,7 +246,7 @@ window.CHOICE_TIMELINE_ERAS = [
     tab: "1 Day Before",
     sections: [
       {
-        heading: "1 day before Thomas’ trial",
+        heading: "1 Day Before Thomas’s Trial",
         items: [
           "The King set out after luncheon again to the countryside. The MC had found the bundle of carrots which had been left in a small stream not far from where the Peasant was caught.",
           "Ever since Thomas’s arrest, the King had Anna and Helen constantly reporting to him about how his daughter has been. They reported little, mostly about her grief. The King told them to find out more.",
