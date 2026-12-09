@@ -1332,7 +1332,204 @@
     });
 
     let activeIdx = 0;
+    let prevIdx = 0;
     let showAll = false;
+
+    // Animated Hourglass (沙漏) synchronized with timeline progress
+    const hgWidget = root.querySelector("[data-hg-widget]");
+    const hgTopSand = root.querySelector("[data-hg-top-sand]");
+    const hgBotSand = root.querySelector("[data-hg-bot-sand]");
+    const hgLabel = root.querySelector("[data-hg-label]");
+    const hgSub = root.querySelector("[data-hg-sub]");
+    let hgTimers = [];
+
+    function clearHgTimers() {
+      hgTimers.forEach((t) => clearTimeout(t));
+      hgTimers = [];
+    }
+
+    function setSandLevel(progress) {
+      const p = Math.max(0, Math.min(1, progress));
+      // Top bulb spans y=14 (full) down to y=43 (empty, height 29)
+      if (hgTopSand) {
+        const topY = 14 + p * 29.5;
+        const topH = Math.max(0, 43.5 - topY);
+        hgTopSand.setAttribute("y", topY.toFixed(2));
+        hgTopSand.setAttribute("height", topH.toFixed(2));
+      }
+      // Bottom bulb spans y=74 (empty) up to y=46 (full conical mound)
+      if (hgBotSand) {
+        if (p <= 0.001) {
+          hgBotSand.setAttribute("d", "M14 75 L32 75 L50 75 L50 76 L14 76 Z");
+        } else {
+          const edgeY = 74 - p * 22;
+          const peakY = Math.max(45.5, edgeY - (3 + Math.sin(p * Math.PI) * 5.5));
+          hgBotSand.setAttribute(
+            "d",
+            `M14 ${edgeY.toFixed(2)} L32 ${peakY.toFixed(2)} L50 ${edgeY.toFixed(2)} L50 76 L14 76 Z`
+          );
+        }
+      }
+    }
+
+    function updateHourglass(nextProgress, direction, labelText, subText) {
+      if (hgLabel && labelText) hgLabel.textContent = labelText;
+      if (hgSub && subText) hgSub.textContent = subText;
+      if (!hgWidget) return;
+
+      clearHgTimers();
+
+      if (direction < 0) {
+        // Going backward in time: flip hourglass 180deg, pour sand back to earlier amount, flip upright!
+        hgWidget.classList.remove("is-instant", "is-returning", "is-pouring");
+        void hgWidget.offsetWidth;
+        hgWidget.classList.add("is-flipped");
+
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.add("is-pouring");
+            setSandLevel(nextProgress);
+          }, 260)
+        );
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.remove("is-pouring");
+            hgWidget.classList.remove("is-flipped");
+            hgWidget.classList.add("is-returning");
+          }, 820)
+        );
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.remove("is-returning");
+            hgWidget.classList.add("is-instant");
+            void hgWidget.offsetWidth;
+            hgWidget.classList.remove("is-instant");
+          }, 1260)
+        );
+      } else if (direction > 0) {
+        // Going forward in time: pour golden sand down from top to bottom
+        hgWidget.classList.remove("is-flipped", "is-returning", "is-instant");
+        hgWidget.classList.add("is-pouring");
+        setSandLevel(nextProgress);
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.remove("is-pouring");
+          }, 720)
+        );
+      } else {
+        setSandLevel(nextProgress);
+      }
+    }
+
+    // Smoothly animate sand level when transitioning
+    let currentSandP = 0;
+    let sandRaf = null;
+
+    function animateSandTo(targetP) {
+      if (sandRaf) cancelAnimationFrame(sandRaf);
+      const startP = currentSandP;
+      const delta = targetP - startP;
+      if (Math.abs(delta) < 0.0005) {
+        currentSandP = targetP;
+        setSandLevel(targetP);
+        return;
+      }
+      const startTime = performance.now();
+      const duration = 620;
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        currentSandP = startP + delta * eased;
+        setSandLevel(currentSandP);
+        if (t < 1) {
+          sandRaf = requestAnimationFrame(step);
+        } else {
+          currentSandP = targetP;
+          sandRaf = null;
+        }
+      }
+      sandRaf = requestAnimationFrame(step);
+    }
+
+    function syncHourglassForEra(direction) {
+      const p = eras.length > 1 ? activeIdx / (eras.length - 1) : 1;
+      const era = eras[activeIdx];
+      const heading = era.sections[0] ? era.sections[0].heading : era.tab;
+      const pctLeft = Math.round((1 - p) * 100);
+      const sub =
+        pctLeft === 0
+          ? "The last grain has fallen · The Epiphany"
+          : `${pctLeft}% of the sand remains before the end`;
+
+      if (hgLabel) hgLabel.textContent = heading;
+      if (hgSub) hgSub.textContent = sub;
+      if (!hgWidget) return;
+
+      clearHgTimers();
+      if (direction < 0) {
+        hgWidget.classList.remove("is-instant", "is-returning", "is-pouring");
+        void hgWidget.offsetWidth;
+        hgWidget.classList.add("is-flipped");
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.add("is-pouring");
+            animateSandTo(p);
+          }, 260)
+        );
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.remove("is-pouring", "is-flipped");
+            hgWidget.classList.add("is-returning");
+          }, 920)
+        );
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.remove("is-returning");
+            hgWidget.classList.add("is-instant");
+            void hgWidget.offsetWidth;
+            hgWidget.classList.remove("is-instant");
+          }, 1360)
+        );
+      } else if (direction > 0) {
+        hgWidget.classList.remove("is-flipped", "is-returning", "is-instant");
+        hgWidget.classList.add("is-pouring");
+        animateSandTo(p);
+        hgTimers.push(
+          setTimeout(() => {
+            hgWidget.classList.remove("is-pouring");
+          }, 680)
+        );
+      } else {
+        currentSandP = p;
+        setSandLevel(p);
+      }
+    }
+
+    if (scrollBox) {
+      let lastScrollP = 0;
+      scrollBox.addEventListener("scroll", () => {
+        if (!showAll) return;
+        const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
+        if (maxScroll <= 0) return;
+        const p = Math.max(0, Math.min(1, scrollBox.scrollTop / maxScroll));
+        currentSandP = p;
+        setSandLevel(p);
+        const pctLeft = Math.round((1 - p) * 100);
+        if (hgLabel) hgLabel.textContent = pctLeft === 0 ? "The Epiphany" : "Full Timeline";
+        if (hgSub) {
+          hgSub.textContent =
+            pctLeft === 0
+              ? "The last grain has fallen · The Epiphany"
+              : `${pctLeft}% of the sand remains before the end`;
+        }
+        if (hgWidget && Math.abs(p - lastScrollP) > 0.002) {
+          hgWidget.classList.add("is-pouring");
+          clearHgTimers();
+          hgTimers.push(setTimeout(() => hgWidget.classList.remove("is-pouring"), 220));
+        }
+        lastScrollP = p;
+      });
+    }
 
     function renderSectionHtml(sec) {
       const itemsHtml = sec.items.map((text) => `<li>${text}</li>`).join("");
@@ -1356,7 +1553,7 @@
       `;
     }
 
-    function render() {
+    function render(direction = 0) {
       if (tabsWrap) {
         tabsWrap.style.display = showAll ? "none" : "flex";
         tabsWrap.querySelectorAll(".nyt-era-tab").forEach((btn, i) => {
@@ -1381,6 +1578,16 @@
       if (nextBtn) nextBtn.disabled = activeIdx >= eras.length - 1;
       if (countEl) countEl.textContent = `${activeIdx + 1} / ${eras.length}`;
       if (modeBtn) modeBtn.textContent = showAll ? "Era-by-Era" : "Full Timeline";
+
+      if (showAll) {
+        currentSandP = 0;
+        setSandLevel(0);
+        if (hgLabel) hgLabel.textContent = "Full Timeline";
+        if (hgSub) hgSub.textContent = "Scroll down as the sand runs out toward the trial";
+      } else {
+        syncHourglassForEra(direction);
+      }
+      prevIdx = activeIdx;
     }
 
     if (tabsWrap) {
@@ -1394,8 +1601,11 @@
       tabsWrap.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-era-idx]");
         if (!btn) return;
-        activeIdx = parseInt(btn.getAttribute("data-era-idx"), 10) || 0;
-        render();
+        const next = parseInt(btn.getAttribute("data-era-idx"), 10) || 0;
+        if (next === activeIdx) return;
+        const dir = next > activeIdx ? 1 : -1;
+        activeIdx = next;
+        render(dir);
       });
     }
 
@@ -1424,7 +1634,7 @@
             foldBtn.textContent = "Fold";
           }
         }
-        render();
+        render(0);
       });
     }
 
@@ -1432,7 +1642,7 @@
       prevBtn.addEventListener("click", () => {
         if (activeIdx > 0) {
           activeIdx -= 1;
-          render();
+          render(-1);
         }
       });
     }
@@ -1441,12 +1651,12 @@
       nextBtn.addEventListener("click", () => {
         if (activeIdx < eras.length - 1) {
           activeIdx += 1;
-          render();
+          render(1);
         }
       });
     }
 
-    render();
+    render(0);
   }
 
   initOriginReels();
