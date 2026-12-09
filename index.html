@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1241,20 +1241,22 @@
               </div>
 
               <div class="daw-collapsible" data-daw-collapsible>
-                <div class="daw-stage" data-daw-stage role="slider" tabindex="0" aria-label="Soundtrack timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click anywhere on the tracks to jump">
-                  <img
-                    src="assets/before-www-garageband-tracks.png?v=3"
-                    alt="GarageBand multi-track view of the 2021 storytelling soundtrack showing the 10 active instrument tracks"
-                    draggable="false"
-                  />
-                  <div class="daw-played-veil" data-daw-veil aria-hidden="true"></div>
-                  <div class="daw-playhead" data-daw-playhead aria-hidden="true">
-                    <span class="daw-playhead-cap"></span>
+                <div class="daw-scroll-window">
+                  <div class="daw-stage" data-daw-stage role="slider" tabindex="0" aria-label="Soundtrack timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click anywhere on the tracks to jump">
+                    <img
+                      src="assets/before-www-garageband-tracks.png?v=3"
+                      alt="GarageBand multi-track view of the 2021 storytelling soundtrack showing the 10 active instrument tracks"
+                      draggable="false"
+                    />
+                    <div class="daw-played-veil" data-daw-veil aria-hidden="true"></div>
+                    <div class="daw-playhead" data-daw-playhead aria-hidden="true">
+                      <span class="daw-playhead-cap"></span>
+                    </div>
                   </div>
                 </div>
 
                 <div class="daw-footer-hint">
-                  Click anywhere along the green bars to jump to that moment in the piece.
+                  Scroll to see all instruments · Click anywhere along the bars to jump.
                 </div>
               </div>
               <audio data-daw-audio preload="metadata" src="assets/before-www-soundtrack-2021.m4a"></audio>

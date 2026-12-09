@@ -2780,6 +2780,32 @@ body.is-editing .ai-scope-lens {
   display: none;
 }
 
+.daw-scroll-window {
+  max-height: 255px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #141618;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) #141618;
+}
+
+.daw-scroll-window::-webkit-scrollbar {
+  width: 7px;
+}
+
+.daw-scroll-window::-webkit-scrollbar-track {
+  background: #141618;
+}
+
+.daw-scroll-window::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.daw-scroll-window::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
 .daw-stage {
   position: relative;
   width: 100%;
