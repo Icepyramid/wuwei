@@ -1581,17 +1581,20 @@
       }
     }
 
-    function spawnSnowGrain() {
+    function spawnSnowGrain(isActiveChange) {
+      // Same winter slate-blue color as the liquid/snow inside the bulbs;
+      // larger & fuller when actively changing eras, smaller & gentler during continuous dropping
+      const baseR = isActiveChange ? 2.1 + Math.random() * 2.1 : 1.15 + Math.random() * 1.45;
       hgState.snowGrains.push({
-        x: 180 + (Math.random() - 0.5) * 5,
-        y: 248 + Math.random() * 4,
-        vx: (Math.random() - 0.5) * 0.52,
-        vy: 0.13 + Math.random() * 0.17,
-        r: 0.75 + Math.random() * 1.15,
-        swayAmp: 0.28 + Math.random() * 0.42,
+        x: 180 + (Math.random() - 0.5) * 6,
+        y: 247 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * (isActiveChange ? 0.58 : 0.48),
+        vy: isActiveChange ? 0.24 + Math.random() * 0.24 : 0.14 + Math.random() * 0.17,
+        r: baseR,
+        swayAmp: 0.24 + Math.random() * 0.36,
         swayFreq: 0.8 + Math.random() * 1.1,
         swayPhase: Math.random() * Math.PI * 2,
-        a: 0.45 + Math.random() * 0.48,
+        a: isActiveChange ? 0.72 + Math.random() * 0.24 : 0.58 + Math.random() * 0.28,
       });
     }
 
@@ -1764,9 +1767,9 @@
           hgState.phase === "pouring-inv-two" || Math.abs(hgState.targetDrained - lowerSnow) > 0.003;
 
         if (!isTurning && upperSnow > 0.005) {
-          const spawnChance = activelyChanging ? 0.16 : 0.085;
+          const spawnChance = activelyChanging ? 0.26 : 0.11;
           if (Math.random() < spawnChance) {
-            spawnSnowGrain();
+            spawnSnowGrain(activelyChanging);
           }
         }
 
@@ -1803,9 +1806,15 @@
             hgState.snowGrains.splice(i, 1);
             continue;
           }
-          ctx.fillStyle = `rgba(255, 255, 255, ${g.a.toFixed(3)})`;
+          // Same winter slate-blue watercolor substance as the bulbs (clearly visible against pale glass!)
+          const dg = ctx.createRadialGradient(g.x - g.r * 0.25, g.y - g.r * 0.25, g.r * 0.15, g.x, g.y, g.r * 1.35);
+          dg.addColorStop(0, `rgba(222, 234, 246, ${g.a.toFixed(3)})`);
+          dg.addColorStop(0.45, `rgba(136, 164, 192, ${g.a.toFixed(3)})`);
+          dg.addColorStop(0.85, `rgba(98, 126, 156, ${(g.a * 0.88).toFixed(3)})`);
+          dg.addColorStop(1, "rgba(98, 126, 156, 0)");
+          ctx.fillStyle = dg;
           ctx.beginPath();
-          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          ctx.arc(g.x, g.y, g.r * 1.35, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
