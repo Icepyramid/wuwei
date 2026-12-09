@@ -1117,11 +1117,13 @@
 
   function initDawPlayers() {
     const players = document.querySelectorAll("[data-daw-player]");
-    // Exact GarageBand 110 BPM (4/4) grid mapped to before-www-garageband-tracks.png (990px wide):
-    // Bar 1.0 = x=87.3px (8.818%), 4 bars = 66.923px -> 16.731px/bar (1.690% per bar), 1 bar = 240/110 = 2.181818s
-    const BAR1_PCT = 8.818;
-    const PCT_PER_BAR = 1.690;
+    // Exact GarageBand 110 BPM (4/4) grid mapped to trimmed before-www-garageband-tracks.png (919px wide):
+    // Bar 1.0 = x=87.3px (9.4995%), 1 bar = 16.731px (1.8206%), 1 bar = 240/110 = 2.181818s
+    // Effective music end (after last chord fade-out, trimming dead silence): 110.5s (1:50)
+    const BAR1_PCT = 9.4995;
+    const PCT_PER_BAR = 1.8206;
     const SEC_PER_BAR = 240 / 110;
+    const EFFECTIVE_END = 110.5;
 
     function fmtTime(sec) {
       if (!isFinite(sec) || sec < 0) return "0:00";
@@ -1145,9 +1147,20 @@
 
       let rafId = null;
 
+      function getEndSec() {
+        return isFinite(audio.duration) && audio.duration > 0
+          ? Math.min(audio.duration, EFFECTIVE_END)
+          : EFFECTIVE_END;
+      }
+
       function renderProgress() {
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122.25;
-        const cur = audio.currentTime || 0;
+        const dur = getEndSec();
+        let cur = audio.currentTime || 0;
+        if (!audio.paused && cur >= dur) {
+          audio.pause();
+          audio.currentTime = 0;
+          cur = 0;
+        }
         const pct = Math.max(0, Math.min(1, cur / dur));
 
         // Exact bar-locked playhead position on the 110 BPM GarageBand ruler
@@ -1184,6 +1197,7 @@
 
       toggleBtn.addEventListener("click", () => {
         if (audio.paused) {
+          if (audio.currentTime >= getEndSec()) audio.currentTime = 0;
           audio.play().catch(() => {});
         } else {
           audio.pause();
@@ -1204,8 +1218,7 @@
           const rect = miniBar.getBoundingClientRect();
           if (!rect.width) return;
           const norm = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122.25;
-          audio.currentTime = norm * dur;
+          audio.currentTime = norm * getEndSec();
           renderProgress();
           if (audio.paused) {
             audio.play().catch(() => {});
@@ -1218,8 +1231,7 @@
         if (!rect.width) return;
         const relPct = ((e.clientX - rect.left) / rect.width) * 100;
         const barsFromStart = Math.max(0, (relPct - BAR1_PCT) / PCT_PER_BAR);
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122.25;
-        audio.currentTime = Math.max(0, Math.min(dur, barsFromStart * SEC_PER_BAR));
+        audio.currentTime = Math.max(0, Math.min(getEndSec(), barsFromStart * SEC_PER_BAR));
         renderProgress();
         if (audio.paused) {
           audio.play().catch(() => {});
