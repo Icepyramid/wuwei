@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1259,6 +1259,55 @@
           </div>
         </article>
 
+        <article class="nyt-feature reveal" data-nyt-timeline>
+          <div class="nyt-masthead">
+            <div class="nyt-kicker-row">
+              <span class="nyt-kicker">Early Storytelling Archive · May 5, 2022</span>
+              <span class="nyt-edition">The Origins of Where Winter Whispered</span>
+            </div>
+            <h3 class="nyt-headline">The Choice — Time Line</h3>
+            <p class="nyt-deck">
+              One of my earliest works of storytelling—and where I accidentally built the world for
+              <em>Where Winter Whispered</em>, as many of the settings I first conceived here later grew into its
+              foundation. It began as an English class homework assignment to write an ending for the classroom play
+              <em>The Choice</em> (adapted from Frank Stockton’s “The Lady, or the Tiger?”). Along the way, I saw far
+              greater potential in the story and immersed myself in a 15-page adaptation to find out what could have
+              really happened.
+            </p>
+            <div class="nyt-actions">
+              <button type="button" class="nyt-btn-primary" data-nyt-toggle aria-expanded="false">
+                <span data-nyt-toggle-label>Read the Timeline</span>
+                <span class="nyt-toggle-chevron" aria-hidden="true">&#9662;</span>
+              </button>
+              <a
+                href="assets/the-choice-original-play.pdf"
+                target="_blank"
+                rel="noopener"
+                class="nyt-btn-secondary"
+              >
+                Original School Play (PDF) &nearr;
+              </a>
+            </div>
+          </div>
+
+          <div class="nyt-reader" data-nyt-reader hidden>
+            <div class="nyt-dateline-bar">
+              <span class="nyt-dateline">Set the day of Thomas’s trial to be the end.</span>
+              <button type="button" class="nyt-mode-btn" data-nyt-mode>Show Full Timeline</button>
+            </div>
+
+            <div class="nyt-era-nav" data-nyt-tabs role="tablist" aria-label="Timeline eras"></div>
+
+            <div class="nyt-article-body" data-nyt-body></div>
+
+            <div class="nyt-pager" data-nyt-pager>
+              <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous Era</button>
+              <span class="nyt-pager-count" data-nyt-count>1 / 14</span>
+              <button type="button" class="nyt-pager-btn" data-nyt-next>Next Era &rarr;</button>
+            </div>
+          </div>
+        </article>
+
         <div class="future-grid reveal">
           <div class="future-card">
             <div>
@@ -1322,6 +1371,7 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="app.js?v=42"></script>
+  <script src="choice-timeline.js?v=1"></script>
+  <script src="app.js?v=43"></script>
 </body>
 </html>

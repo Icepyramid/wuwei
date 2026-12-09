@@ -2854,3 +2854,336 @@ body.is-editing .ai-scope-lens {
     white-space: normal;
   }
 }
+
+/* ==========================================================================
+   Before Works: The Choice — New York Times Editorial Edition
+   ========================================================================== */
+
+.nyt-feature {
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
+  background: #fcfbf8;
+  color: #121212;
+  border: 1px solid #ddd8ce;
+  border-top: 4px double #121212;
+  border-radius: 4px;
+  padding: 2rem 2.25rem;
+  box-shadow: 0 12px 32px rgba(24, 22, 18, 0.06);
+}
+
+.nyt-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #d8d3c8;
+}
+
+.nyt-kicker,
+.nyt-edition {
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #363636;
+}
+
+.nyt-edition {
+  font-weight: 500;
+  color: #6b6860;
+}
+
+.nyt-headline {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.95rem, 3.4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #121212;
+  margin: 0 0 0.85rem;
+}
+
+.nyt-deck {
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #33312e;
+  margin: 0 0 1.45rem;
+}
+
+.nyt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nyt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.25rem;
+  background: #121212;
+  color: #fcfbf8;
+  border: 1px solid #121212;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.nyt-btn-primary:hover {
+  background: #2c2c2c;
+}
+
+.nyt-toggle-chevron {
+  display: inline-block;
+  font-size: 0.76rem;
+  transition: transform 200ms ease;
+}
+
+.nyt-feature.is-open .nyt-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+.nyt-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.05rem;
+  background: transparent;
+  color: #222;
+  border: 1px solid #bfb9ad;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.nyt-btn-secondary:hover {
+  border-color: #121212;
+  background: rgba(18, 18, 18, 0.04);
+}
+
+.nyt-reader {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid #121212;
+}
+
+.nyt-dateline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ded9ce;
+}
+
+.nyt-dateline {
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #4b4843;
+}
+
+.nyt-mode-btn {
+  padding: 0.32rem 0.72rem;
+  background: transparent;
+  border: 1px solid #c9c3b8;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.nyt-mode-btn:hover {
+  border-color: #121212;
+  background: rgba(18, 18, 18, 0.05);
+}
+
+.nyt-era-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid #e5e0d6;
+}
+
+.nyt-era-tab {
+  padding: 0.34rem 0.68rem;
+  border: 1px solid #d8d3c8;
+  border-radius: 2px;
+  background: #f5f2eb;
+  color: #3c3a36;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.nyt-era-tab:hover {
+  border-color: #121212;
+  color: #121212;
+}
+
+.nyt-era-tab.is-active {
+  background: #121212;
+  border-color: #121212;
+  color: #fcfbf8;
+  font-weight: 600;
+}
+
+.nyt-article-body {
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  color: #1a1918;
+  max-width: 66ch;
+  margin: 0 auto;
+}
+
+.nyt-section-block + .nyt-section-block {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #ded9ce;
+}
+
+.nyt-era-heading {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.3vw, 1.72rem);
+  font-weight: 700;
+  color: #121212;
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.nyt-beats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.nyt-beats li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.88;
+  color: #21201e;
+}
+
+.nyt-beats li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 5px;
+  height: 5px;
+  background: #121212;
+  transform: rotate(45deg);
+}
+
+.nyt-beats li:first-child::first-letter {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+}
+
+.nyt-colophon {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 3px double #121212;
+  text-align: center;
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+.nyt-colophon-date {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #57544d;
+  margin: 0 0 0.85rem;
+}
+
+.nyt-colophon-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #121212;
+}
+
+.nyt-colophon-names {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #2c2a27;
+}
+
+.nyt-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #d8d3c8;
+}
+
+.nyt-pager-btn {
+  padding: 0.45rem 0.9rem;
+  background: transparent;
+  border: 1px solid #121212;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #121212;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.nyt-pager-btn:hover:not(:disabled) {
+  background: #121212;
+  color: #fcfbf8;
+}
+
+.nyt-pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nyt-pager-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #5e5b54;
+}
+
+@media (max-width: 680px) {
+  .nyt-feature {
+    padding: 1.35rem 1.15rem;
+  }
+  .nyt-beats li {
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+}

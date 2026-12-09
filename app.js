@@ -1265,9 +1265,139 @@
     });
   }
 
+  function initChoiceTimeline() {
+    const root = document.querySelector("[data-nyt-timeline]");
+    const eras = window.CHOICE_TIMELINE_ERAS;
+    if (!root || !Array.isArray(eras) || !eras.length) return;
+
+    const toggleBtn = root.querySelector("[data-nyt-toggle]");
+    const toggleLabel = root.querySelector("[data-nyt-toggle-label]");
+    const reader = root.querySelector("[data-nyt-reader]");
+    const modeBtn = root.querySelector("[data-nyt-mode]");
+    const tabsWrap = root.querySelector("[data-nyt-tabs]");
+    const bodyEl = root.querySelector("[data-nyt-body]");
+    const pagerEl = root.querySelector("[data-nyt-pager]");
+    const prevBtn = root.querySelector("[data-nyt-prev]");
+    const nextBtn = root.querySelector("[data-nyt-next]");
+    const countEl = root.querySelector("[data-nyt-count]");
+
+    let activeIdx = 0;
+    let showAll = false;
+
+    function renderSectionHtml(sec) {
+      const itemsHtml = sec.items.map((text) => `<li>${text}</li>`).join("");
+      let colophonHtml = "";
+      if (sec.colophon) {
+        const namesHtml = sec.colophon.names.map((n) => `<li>${n}</li>`).join("");
+        colophonHtml = `
+          <div class="nyt-colophon">
+            <p class="nyt-colophon-date">${sec.colophon.date}</p>
+            <p class="nyt-colophon-title">${sec.colophon.dedicationTitle}</p>
+            <ul class="nyt-colophon-names">${namesHtml}</ul>
+          </div>
+        `;
+      }
+      return `
+        <div class="nyt-section-block">
+          <h4 class="nyt-era-heading">${sec.heading}</h4>
+          <ul class="nyt-beats">${itemsHtml}</ul>
+          ${colophonHtml}
+        </div>
+      `;
+    }
+
+    function render() {
+      if (tabsWrap) {
+        tabsWrap.style.display = showAll ? "none" : "flex";
+        tabsWrap.querySelectorAll(".nyt-era-tab").forEach((btn, i) => {
+          btn.classList.toggle("is-active", i === activeIdx);
+          btn.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
+        });
+      }
+
+      if (bodyEl) {
+        if (showAll) {
+          bodyEl.innerHTML = eras
+            .map((era) => era.sections.map(renderSectionHtml).join(""))
+            .join("");
+        } else {
+          bodyEl.innerHTML = eras[activeIdx].sections.map(renderSectionHtml).join("");
+        }
+      }
+
+      if (pagerEl) pagerEl.style.display = showAll ? "none" : "flex";
+      if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+      if (nextBtn) nextBtn.disabled = activeIdx >= eras.length - 1;
+      if (countEl) countEl.textContent = `${activeIdx + 1} / ${eras.length}`;
+      if (modeBtn) modeBtn.textContent = showAll ? "Era-by-Era View" : "Show Full Timeline";
+    }
+
+    if (tabsWrap) {
+      tabsWrap.innerHTML = eras
+        .map(
+          (era, i) =>
+            `<button type="button" class="nyt-era-tab${i === 0 ? " is-active" : ""}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-era-idx="${i}">${era.tab}</button>`
+        )
+        .join("");
+
+      tabsWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-era-idx]");
+        if (!btn) return;
+        activeIdx = parseInt(btn.getAttribute("data-era-idx"), 10) || 0;
+        render();
+      });
+    }
+
+    if (toggleBtn && reader) {
+      toggleBtn.addEventListener("click", () => {
+        const opening = reader.hasAttribute("hidden");
+        if (opening) {
+          reader.removeAttribute("hidden");
+          root.classList.add("is-open");
+          toggleBtn.setAttribute("aria-expanded", "true");
+          if (toggleLabel) toggleLabel.textContent = "Fold Timeline";
+          render();
+        } else {
+          reader.setAttribute("hidden", "");
+          root.classList.remove("is-open");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          if (toggleLabel) toggleLabel.textContent = "Read the Timeline";
+        }
+      });
+    }
+
+    if (modeBtn) {
+      modeBtn.addEventListener("click", () => {
+        showAll = !showAll;
+        render();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (activeIdx > 0) {
+          activeIdx -= 1;
+          render();
+          reader.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (activeIdx < eras.length - 1) {
+          activeIdx += 1;
+          render();
+          reader.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+  }
+
   initOriginReels();
   initAiMicroscope();
   initDawPlayers();
+  initChoiceTimeline();
 
   initLivingWatercolor();
   loadInitialContent();
