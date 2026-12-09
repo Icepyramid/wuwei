@@ -1531,10 +1531,11 @@
     const hgState = {
       drained: 0,           // 0 = full on top, 1 = empty on top (all at bottom)
       targetDrained: 0,
-      flipping: false,
-      flipStart: 0,
-      flipDuration: 620,
-      angle: 0,             // rotates 0 -> PI ONCE on backward flip, then resets seamlessly
+      phase: "idle",        // "idle" | "flipping" | "settling" | "pouring"
+      phaseStart: 0,
+      flipDuration: 1150,   // calm, unhurried 180-degree turn
+      settlePause: 260,     // quiet beat after turning before sand begins to fall
+      angle: 0,
       pouringUntil: 0,
       mist: Array.from({ length: 14 }, (_, i) => ({
         x: (i * 27) % 320,
@@ -1557,12 +1558,12 @@
     function spawnWatercolorWisps(count) {
       for (let i = 0; i < count; i++) {
         hgState.wisps.push({
-          x: 158 + (Math.random() - 0.5) * 8,
-          y: 206 + Math.random() * 10,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: 1.5 + Math.random() * 1.4,
-          r: 2.6 + Math.random() * 3.2,
-          a: 0.28 + Math.random() * 0.26,
+          x: 158 + (Math.random() - 0.5) * 7,
+          y: 206 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 0.26,
+          vy: 0.85 + Math.random() * 0.85,
+          r: 2.5 + Math.random() * 3.0,
+          a: 0.24 + Math.random() * 0.22,
         });
       }
     }
@@ -1596,33 +1597,46 @@
         const H = hgCanvas.height; // 426
         const sec = now * 0.001;
 
-        // 1. Update single-flip animation (rotates 0 -> PI ONCE, never twice)
-        if (hgState.flipping) {
-          const t = Math.min(1, (now - hgState.flipStart) / hgState.flipDuration);
-          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        // 1. Relaxed single-flip state machine (flip ONCE -> calm beat -> slow misty pour down to target)
+        if (hgState.phase === "flipping") {
+          const t = Math.min(1, (now - hgState.phaseStart) / hgState.flipDuration);
+          // Smooth sine-in-out ease for a gentle, unhurried turn
+          const eased = 0.5 - 0.5 * Math.cos(t * Math.PI);
           hgState.angle = eased * Math.PI;
           if (t >= 1) {
-            hgState.flipping = false;
             hgState.angle = 0;
-            const flippedDrained = 1 - hgState.drained;
-            hgState.drained = Math.min(flippedDrained, Math.max(0, hgState.targetDrained - 0.09));
-            hgState.pouringUntil = now + 1050;
+            // After ONE 180-degree flip: whatever was on the bottom is now on top (1 - drained).
+            // If that swapped top amount isn't full enough to pour down to targetDrained, start full on top (0) so it pours gently down to target.
+            const swappedDrained = 1 - hgState.drained;
+            hgState.drained = swappedDrained <= hgState.targetDrained ? swappedDrained : 0;
+            hgState.phase = "settling";
+            hgState.phaseStart = now;
+          }
+        } else if (hgState.phase === "settling") {
+          if (now - hgState.phaseStart >= hgState.settlePause) {
+            hgState.phase = "pouring";
+            hgState.pouringUntil = now + 1800;
           }
         } else {
           const diff = hgState.targetDrained - hgState.drained;
           if (Math.abs(diff) > 0.001) {
-            hgState.drained += diff * 0.075;
+            // Relaxed, meditative pour speed
+            hgState.drained += diff * 0.026;
             if (Math.abs(hgState.targetDrained - hgState.drained) <= 0.0015) {
               hgState.drained = hgState.targetDrained;
+              hgState.phase = "idle";
             }
+          } else if (now >= hgState.pouringUntil) {
+            hgState.phase = "idle";
           }
         }
 
         const isPouring =
-          !hgState.flipping &&
-          (now < hgState.pouringUntil || Math.abs(hgState.targetDrained - hgState.drained) > 0.004);
-        if (isPouring && hgState.drained < 0.998) {
-          spawnWatercolorWisps(2);
+          hgState.phase !== "flipping" &&
+          hgState.phase !== "settling" &&
+          (now < hgState.pouringUntil || Math.abs(hgState.targetDrained - hgState.drained) > 0.003);
+        if (isPouring && hgState.drained < 0.998 && Math.random() < 0.65) {
+          spawnWatercolorWisps(1);
         }
 
         // 2. Soft pale winter paper backdrop
@@ -1779,16 +1793,20 @@
       const now = performance.now();
 
       if (direction < 0) {
-        // Flip ONCE (0 -> 180deg), then let the blurry watercolor sand drop naturally to the earlier level!
-        hgState.flipping = true;
-        hgState.flipStart = now;
-        hgState.wisps = [];
+        // Only start a new flip if not already mid-flip (wait until ready to be flipped again!)
+        if (hgState.phase !== "flipping") {
+          hgState.phase = "flipping";
+          hgState.phaseStart = now;
+          hgState.wisps = [];
+        }
       } else if (direction > 0) {
-        hgState.flipping = false;
-        hgState.angle = 0;
-        hgState.pouringUntil = now + 950;
+        if (hgState.phase !== "flipping") {
+          hgState.phase = "pouring";
+          hgState.angle = 0;
+          hgState.pouringUntil = now + 1600;
+        }
       } else {
-        hgState.flipping = false;
+        hgState.phase = "idle";
         hgState.angle = 0;
         hgState.drained = p;
       }
@@ -1859,7 +1877,7 @@
       if (modeBtn) modeBtn.textContent = showAll ? "Era-by-Era" : "Full Timeline";
 
       if (showAll) {
-        hgState.flipping = false;
+        hgState.phase = "idle";
         hgState.angle = 0;
         hgState.drained = 0;
         hgState.targetDrained = 0;
