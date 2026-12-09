@@ -1531,7 +1531,7 @@
     //     * If old bottom < desired new top (d0 + d1 < 1): 2 flips! (drain excess down, then flip back upright)
     const hgCanvas = root.querySelector("[data-hg-canvas]");
     const hgImg = new Image();
-    hgImg.src = "assets/choice-hourglass-watercolor.jpg?v=2";
+    hgImg.src = "assets/choice-hourglass-watercolor-rot.jpg";
 
     const hgState = {
       bulbA: 1.0,           // currently upright top bulb (1 = full, 0 = empty at The Epiphany)
@@ -1769,49 +1769,20 @@
         ctx.save();
         ctx.setTransform(hgCanvas.width / W, 0, 0, hgCanvas.height / H, 0, 0);
 
-        // 2a. Always paint the calm winter watercolor sky FULL-FRAME underneath (never empty corners during flips!)
-        const skyGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 40, W * 0.5, H * 0.5, 310);
-        skyGrad.addColorStop(0, "#f5f8fb");
-        skyGrad.addColorStop(0.55, "#e2ebf3");
-        skyGrad.addColorStop(1, "#cedbe8");
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // When upright/inverted (not mid-turn), draw the full original watercolor canvas seamlessly;
-        // when mid-turn, draw the sky cleanly and rotate ONLY the sculpted glass silhouette!
+        // 2a. Rotate the ENTIRE extended watercolor painting (600x600 centered on 360x480) as a whole — zero empty corners!
         const morphA = (1 - Math.cos(hgState.angle)) * 0.5;
         const morphB = (1 + Math.cos(hgState.angle)) * 0.5;
 
-        if (!isTurning && hgImg.complete && hgImg.naturalWidth > 0) {
-          ctx.save();
-          ctx.translate(W / 2, H / 2);
-          ctx.rotate(hgState.angle);
-          ctx.translate(-W / 2, -H / 2);
-          ctx.drawImage(hgImg, 0, 0, W, H);
-          drawContinuousBulbSnow(ctx, true, hgState.bulbA, morphA, sec);
-          drawContinuousBulbSnow(ctx, false, hgState.bulbB, morphB, sec);
-          ctx.restore();
-        } else {
-          // Mid-flip: keep the outer watercolor sky completely full & stationary, rotate ONLY the pure glass + snow!
-          if (hgImg.complete && hgImg.naturalWidth > 0) {
-            ctx.save();
-            ctx.filter = "blur(10px)";
-            ctx.drawImage(hgImg, -28, -28, W + 56, H + 56);
-            ctx.restore();
-          }
-          ctx.save();
-          ctx.translate(W / 2, H / 2);
-          ctx.rotate(hgState.angle);
-          ctx.translate(-W / 2, -H / 2);
-          traceGlassOuterSilhouette(ctx);
-          ctx.clip();
-          if (hgImg.complete && hgImg.naturalWidth > 0) {
-            ctx.drawImage(hgImg, 0, 0, W, H);
-          }
-          drawContinuousBulbSnow(ctx, true, hgState.bulbA, morphA, sec);
-          drawContinuousBulbSnow(ctx, false, hgState.bulbB, morphB, sec);
-          ctx.restore();
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(hgState.angle);
+        ctx.translate(-W / 2, -H / 2);
+        if (hgImg.complete && hgImg.naturalWidth > 0) {
+          ctx.drawImage(hgImg, -120, -60, 600, 600);
         }
+        drawContinuousBulbSnow(ctx, true, hgState.bulbA, morphA, sec);
+        drawContinuousBulbSnow(ctx, false, hgState.bulbB, morphB, sec);
+        ctx.restore();
 
         // 3. Falling snowflakes STRICTLY CLIPPED inside the lower glass bulb!
         const landingY = Math.max(264, 408 - lowerSnow * 136);
