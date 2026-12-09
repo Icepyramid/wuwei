@@ -2584,3 +2584,207 @@ body.is-editing .ai-scope-lens {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Before Works: 2021 GarageBand Multi-Track Soundtrack Player
+   ========================================================================== */
+
+.daw-feature {
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.daw-header {
+  max-width: 720px;
+  margin-bottom: 1.5rem;
+}
+
+.daw-header h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0.65rem 0 0.55rem;
+  line-height: 1.2;
+}
+
+.daw-header p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.daw-player {
+  background: #141618;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(18, 22, 26, 0.24);
+}
+
+.daw-transport {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  background: linear-gradient(180deg, #25282c 0%, #1c1f22 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f0f2f4;
+}
+
+.daw-play-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(92, 232, 118, 0.45);
+  background: linear-gradient(180deg, #29b34a 0%, #1b8c37 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(34, 179, 70, 0.34);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.daw-play-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(34, 179, 70, 0.48);
+}
+
+.daw-play-btn:active {
+  transform: scale(0.97);
+}
+
+.daw-play-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.daw-play-btn .daw-icon-pause {
+  display: none;
+}
+
+.daw-player.is-playing .daw-play-btn .daw-icon-play {
+  display: none;
+}
+
+.daw-player.is-playing .daw-play-btn .daw-icon-pause {
+  display: block;
+}
+
+.daw-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.daw-track-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #f4f6f8;
+  letter-spacing: -0.01em;
+}
+
+.daw-instruments {
+  font-size: 0.78rem;
+  color: rgba(232, 238, 244, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.daw-time {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #9be8ab;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 0.32rem 0.62rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.daw-stage {
+  position: relative;
+  width: 100%;
+  background: #141618;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  line-height: 0;
+}
+
+.daw-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.daw-played-veil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8.9%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(64, 214, 102, 0.05) 0%, rgba(64, 214, 102, 0.14) 100%);
+  pointer-events: none;
+}
+
+.daw-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8.9%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(105, 245, 134, 0.9), 0 0 3px rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.daw-playhead-cap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 15px;
+  background: #f5f7f9;
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.daw-footer-hint {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.78rem;
+  color: rgba(232, 238, 244, 0.56);
+  background: #17191c;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .daw-feature {
+    padding: 1.25rem;
+  }
+  .daw-transport {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem;
+  }
+  .daw-instruments {
+    white-space: normal;
+  }
+}

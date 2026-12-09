@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1195,6 +1195,54 @@
           </p>
         </div>
 
+        <article class="daw-feature reveal">
+          <div class="daw-header">
+            <span class="badge-pill">2021 · GarageBand</span>
+            <h3>Early Soundtrack for Storytelling</h3>
+            <p>
+              My early 2021 attempt at composing soundtracks for storytelling on iPad in GarageBand—layering grand
+              piano, strings, acoustic guitar, pipa, and drums to feel out the mood of a story before putting it
+              into words.
+            </p>
+          </div>
+
+          <div class="daw-player" data-daw-player>
+            <div class="daw-transport">
+              <button type="button" class="daw-play-btn" data-daw-toggle aria-label="Play 2021 soundtrack">
+                <svg class="daw-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="7,5 20,12 7,19" fill="currentColor"></polygon>
+                </svg>
+                <svg class="daw-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="5" width="4.5" height="14" rx="1" fill="currentColor"></rect>
+                  <rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="currentColor"></rect>
+                </svg>
+              </button>
+              <div class="daw-meta">
+                <span class="daw-track-title">Storytelling Soundtrack Sketch (2021)</span>
+                <span class="daw-instruments">Grand Piano · Pop &amp; Cinematic Strings · Acoustic Guitar · Pipa · Drums</span>
+              </div>
+              <span class="daw-time" data-daw-time>0:00 / 2:02</span>
+            </div>
+
+            <div class="daw-stage" data-daw-stage role="slider" tabindex="0" aria-label="Soundtrack timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click anywhere on the tracks to jump">
+              <img
+                src="assets/before-www-garageband-tracks.png"
+                alt="GarageBand multi-track view of the 2021 storytelling soundtrack showing 13 instrument tracks"
+                draggable="false"
+              />
+              <div class="daw-played-veil" data-daw-veil aria-hidden="true"></div>
+              <div class="daw-playhead" data-daw-playhead aria-hidden="true">
+                <span class="daw-playhead-cap"></span>
+              </div>
+            </div>
+
+            <div class="daw-footer-hint">
+              Click anywhere along the green bars to jump to that moment in the piece.
+            </div>
+            <audio data-daw-audio preload="metadata" src="assets/before-www-soundtrack-2021.m4a"></audio>
+          </div>
+        </article>
+
         <div class="future-grid reveal">
           <div class="future-card">
             <div>
@@ -1258,6 +1306,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="app.js?v=39"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

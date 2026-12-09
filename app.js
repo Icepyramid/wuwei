@@ -1115,8 +1115,114 @@
     });
   }
 
+  function initDawPlayers() {
+    const players = document.querySelectorAll("[data-daw-player]");
+    const START_PCT = 8.9;
+    const END_PCT = 95.0;
+    const SPAN_PCT = END_PCT - START_PCT;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    players.forEach((player) => {
+      const audio = player.querySelector("[data-daw-audio]");
+      const toggleBtn = player.querySelector("[data-daw-toggle]");
+      const stage = player.querySelector("[data-daw-stage]");
+      const playhead = player.querySelector("[data-daw-playhead]");
+      const veil = player.querySelector("[data-daw-veil]");
+      const timeEl = player.querySelector("[data-daw-time]");
+      if (!audio || !toggleBtn || !stage || !playhead) return;
+
+      let rafId = null;
+
+      function renderProgress() {
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122;
+        const cur = audio.currentTime || 0;
+        const pct = Math.max(0, Math.min(1, cur / dur));
+        const leftPct = START_PCT + pct * SPAN_PCT;
+        playhead.style.left = `${leftPct.toFixed(3)}%`;
+        if (veil) veil.style.width = `${(pct * SPAN_PCT).toFixed(3)}%`;
+        stage.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
+        if (timeEl) timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+      }
+
+      function tick() {
+        renderProgress();
+        if (!audio.paused && !audio.ended) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function syncState() {
+        const playing = !audio.paused && !audio.ended;
+        player.classList.toggle("is-playing", playing);
+        toggleBtn.setAttribute("aria-label", playing ? "Pause 2021 soundtrack" : "Play 2021 soundtrack");
+        if (playing && !rafId) {
+          rafId = requestAnimationFrame(tick);
+        } else if (!playing && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+          renderProgress();
+        }
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      stage.addEventListener("click", (e) => {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width) return;
+        const relPct = ((e.clientX - rect.left) / rect.width) * 100;
+        const norm = Math.max(0, Math.min(1, (relPct - START_PCT) / SPAN_PCT));
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122;
+        audio.currentTime = norm * dur;
+        renderProgress();
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+      });
+
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggleBtn.click();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          audio.currentTime = Math.min(audio.duration || 122, audio.currentTime + 5);
+          renderProgress();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          audio.currentTime = Math.max(0, audio.currentTime - 5);
+          renderProgress();
+        }
+      });
+
+      audio.addEventListener("loadedmetadata", renderProgress);
+      audio.addEventListener("play", syncState);
+      audio.addEventListener("pause", syncState);
+      audio.addEventListener("ended", () => {
+        syncState();
+        renderProgress();
+      });
+
+      renderProgress();
+    });
+  }
+
   initOriginReels();
   initAiMicroscope();
+  initDawPlayers();
 
   initLivingWatercolor();
   loadInitialContent();
