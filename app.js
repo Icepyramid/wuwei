@@ -1534,13 +1534,16 @@
     hgImg.src = "assets/choice-hourglass-watercolor-rot.jpg";
 
     const hgState = {
-      bulbA: 1.0,           // currently upright top bulb (1 = full, 0 = empty at The Epiphany)
-      bulbB: 0.0,           // currently upright bottom bulb (0 = empty, 1 = full at The Epiphany)
-      targetDrained: 0.0,   // target upright bottom amount (target top = 1 - targetDrained)
-      phase: "idle",        // "idle" | "flip1" | "pouring-inv-one" | "pouring-inv-two" | "flip2"
+      bulbA: 1.0,           // bulb A fill (starts on top: 1.0)
+      bulbB: 0.0,           // bulb B fill (starts on bottom: 0.0)
+      inverted: false,      // false = Bulb A on top, true = Bulb B on top (no angle snap!)
+      targetDrained: 0.0,   // desired lower-bulb fill for current story era (0..1)
+      blood: 0.0,           // independent smooth crimson level — glides ONLY toward targetDrained, never flashes on flip!
+      phase: "idle",        // "idle" | "flip1" | "pouring-inv-two" | "flip2"
       phaseStart: 0,
+      flipFromAngle: 0,
       flipDuration: 1250,   // calm, unhurried 180-degree turn
-      angle: 0,             // continuous 0 -> PI (-> 2PI only when 2 flips needed)
+      angle: 0,             // strictly continuous monotonic angle (0 -> PI -> 2PI -> 3PI...)
       mist: Array.from({ length: 10 }, (_, i) => ({
         x: (i * 41) % 360,
         y: 20 + ((i * 47) % 440),
@@ -1559,14 +1562,32 @@
       snowGrains: [],
     };
 
+    function getTopBulbFill() {
+      return hgState.inverted ? hgState.bulbB : hgState.bulbA;
+    }
+
+    function getBotBulbFill() {
+      return hgState.inverted ? hgState.bulbA : hgState.bulbB;
+    }
+
+    function setBotBulbFill(val) {
+      const clamped = Math.max(0, Math.min(1, val));
+      if (hgState.inverted) {
+        hgState.bulbA = clamped;
+        hgState.bulbB = 1 - clamped;
+      } else {
+        hgState.bulbB = clamped;
+        hgState.bulbA = 1 - clamped;
+      }
+    }
+
     function spawnSnowGrain() {
       hgState.snowGrains.push({
         x: 180 + (Math.random() - 0.5) * 5,
         y: 248 + Math.random() * 4,
-        // Gentle outward fan so snowflakes disperse naturally across the lower bulb instead of falling like a tap
         vx: (Math.random() - 0.5) * 0.52,
-        vy: 0.13 + Math.random() * 0.17, // very slow, lazy winter snowfall
-        r: 0.75 + Math.random() * 1.15,  // tiny delicate snowflakes
+        vy: 0.13 + Math.random() * 0.17,
+        r: 0.75 + Math.random() * 1.15,
         swayAmp: 0.28 + Math.random() * 0.42,
         swayFreq: 0.8 + Math.random() * 1.1,
         swayPhase: Math.random() * Math.PI * 2,
@@ -1593,49 +1614,34 @@
       ctx.closePath();
     }
 
-    // Outer glass silhouette clip so ONLY the glass hourglass rotates over the calm winter sky (no rotating rectangle corners!)
-    function traceGlassOuterSilhouette(ctx) {
-      ctx.beginPath();
-      ctx.moveTo(180, 58);
-      ctx.bezierCurveTo(226, 58, 258, 86, 258, 134);
-      ctx.bezierCurveTo(258, 184, 206, 216, 194, 240);
-      ctx.bezierCurveTo(206, 264, 258, 296, 258, 346);
-      ctx.bezierCurveTo(258, 394, 226, 422, 180, 422);
-      ctx.bezierCurveTo(134, 422, 102, 394, 102, 346);
-      ctx.bezierCurveTo(102, 296, 154, 264, 166, 240);
-      ctx.bezierCurveTo(154, 216, 102, 184, 102, 134);
-      ctx.bezierCurveTo(102, 86, 134, 58, 180, 58);
-      ctx.closePath();
-    }
-
-    // Unified bulb snow renderer: smoothly morphs between neck-resting (when upper) and dome-resting (when lower)
+    // Branch-free, 100% continuous bulb snow renderer (zero visual pop or cut at 90deg!)
+    // morph: 0 = resting toward waist (upper), 1 = resting toward outer dome (lower)
     function drawContinuousBulbSnow(ctx, isBulbA, fill, morph, sec) {
       if (fill <= 0.003) return;
       ctx.save();
       traceGlassBulb(ctx, isBulbA);
       ctx.clip();
 
-      const drift = Math.sin(sec * 0.8) * 2.0;
-      const span = 148;
-      let yStart, yEnd, curveY;
+      const drift = Math.sin(sec * 0.8) * 1.8;
+      const span = 152;
       const h = fill * span;
+
+      let yTop, yBot;
       if (isBulbA) {
-        const waistTop = 232 - h;
-        const domeBot = 70 + h;
-        yStart = waistTop * (1 - morph) + 70 * morph;
-        yEnd = 232 * (1 - morph) + domeBot * morph;
-        const crestCurve = (1 - morph) * 6 - morph * (8 + Math.sin(fill * Math.PI) * 14);
-        curveY = morph < 0.5 ? yStart + crestCurve : yEnd + crestCurve;
+        // Bulb A: dome = 70, waist = 232
+        yTop = (232 - h) * (1 - morph) + 70 * morph;
+        yBot = 232 * (1 - morph) + (70 + h) * morph;
       } else {
-        const waistBot = 248 + h;
-        const domeTop = 410 - h;
-        yStart = 248 * (1 - morph) + domeTop * morph;
-        yEnd = waistBot * (1 - morph) + 410 * morph;
-        const crestCurve = morph * -(8 + Math.sin(fill * Math.PI) * 14) + (1 - morph) * -6;
-        curveY = morph >= 0.5 ? yStart + crestCurve : yEnd + crestCurve;
+        // Bulb B: waist = 248, dome = 410
+        yTop = 248 * (1 - morph) + (410 - h) * morph;
+        yBot = (248 + h) * (1 - morph) + 410 * morph;
       }
 
-      const grad = ctx.createLinearGradient(112, yStart, 248, yEnd);
+      // Smoothly curved upper & lower edges (no conditional branch at morph=0.5!)
+      const topBow = isBulbA ? (1 - morph) * 5 : -morph * (7 + Math.sin(fill * Math.PI) * 11);
+      const botBow = isBulbA ? morph * (7 + Math.sin(fill * Math.PI) * 11) : -(1 - morph) * 5;
+
+      const grad = ctx.createLinearGradient(112, yTop, 248, yBot);
       grad.addColorStop(0, "rgba(236, 244, 252, 0.9)");
       grad.addColorStop(0.5, "rgba(180, 202, 222, 0.87)");
       grad.addColorStop(1, "rgba(128, 154, 180, 0.89)");
@@ -1643,40 +1649,34 @@
       ctx.filter = "blur(1.5px)";
       ctx.fillStyle = grad;
       ctx.beginPath();
-      if ((isBulbA && morph < 0.5) || (!isBulbA && morph >= 0.5)) {
-        ctx.moveTo(100, yStart);
-        ctx.quadraticCurveTo(180 + drift, curveY, 260, yStart);
-        ctx.lineTo(260, yEnd + 10);
-        ctx.lineTo(100, yEnd + 10);
-      } else {
-        ctx.moveTo(100, yStart - 10);
-        ctx.lineTo(260, yStart - 10);
-        ctx.lineTo(260, yEnd);
-        ctx.quadraticCurveTo(180 - drift, curveY, 100, yEnd);
-      }
+      ctx.moveTo(96, yTop);
+      ctx.quadraticCurveTo(180 + drift, yTop + topBow, 264, yTop);
+      ctx.lineTo(264, yBot);
+      ctx.quadraticCurveTo(180 - drift, yBot + botBow, 96, yBot);
       ctx.closePath();
       ctx.fill();
 
+      // Luminous frost sheen smoothly fading between the two surfaces as morph changes
       ctx.filter = "blur(0.9px)";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      const surfY = (isBulbA && morph < 0.5) || (!isBulbA && morph >= 0.5) ? yStart : yEnd;
-      ctx.moveTo(108, surfY);
-      ctx.quadraticCurveTo(180 + drift * 0.6, curveY, 252, surfY);
-      ctx.stroke();
-
-      ctx.filter = "none";
-      const minY = Math.min(yStart, yEnd) + 8;
-      const bodyH = Math.max(10, Math.abs(yEnd - yStart) - 14);
-      for (let k = 0; k < 12; k++) {
-        const sx = 128 + ((k * 29) % 104);
-        const sy = minY + ((k * 19) % bodyH);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.58)";
+      const topRimAlpha = isBulbA ? 1 - morph : morph;
+      const botRimAlpha = 1 - topRimAlpha;
+      if (topRimAlpha > 0.05) {
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.88 * topRimAlpha).toFixed(3)})`;
+        ctx.lineWidth = 2.3;
         ctx.beginPath();
-        ctx.arc(sx, sy, 1.0 + (k % 2) * 0.65, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(106, yTop);
+        ctx.quadraticCurveTo(180 + drift, yTop + topBow, 254, yTop);
+        ctx.stroke();
       }
+      if (botRimAlpha > 0.05) {
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.88 * botRimAlpha).toFixed(3)})`;
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(106, yBot);
+        ctx.quadraticCurveTo(180 - drift, yBot + botBow, 254, yBot);
+        ctx.stroke();
+      }
+
       ctx.restore();
     }
 
@@ -1690,73 +1690,78 @@
         const H = 480;
         const sec = now * 0.001;
 
-        // 1. Smart 1-flip vs 2-flip state machine
+        // 1. Independent smooth crimson progress — glides steadily to targetDrained, NEVER flashes on flip!
+        const bloodDiff = hgState.targetDrained - hgState.blood;
+        if (Math.abs(bloodDiff) > 0.0008) {
+          hgState.blood += bloodDiff * 0.016;
+        } else {
+          hgState.blood = hgState.targetDrained;
+        }
+
+        // 2. Smart, monotonic 1-flip vs 2-flip state machine (angle NEVER snaps!)
         if (hgState.phase === "flip1") {
           const t = Math.min(1, (now - hgState.phaseStart) / hgState.flipDuration);
           const eased = 0.5 - 0.5 * Math.cos(t * Math.PI);
-          hgState.angle = eased * Math.PI;
+          hgState.angle = hgState.flipFromAngle + eased * Math.PI;
           if (t >= 1) {
-            hgState.angle = Math.PI;
-            // Now Bulb B (old bottom) is on TOP!
-            // If Bulb B >= desired new top (1 - targetDrained), ONE flip is enough — just let it drain to (1 - targetDrained)!
+            hgState.angle = hgState.flipFromAngle + Math.PI;
+            hgState.inverted = !hgState.inverted; // the other bulb is now physically on top!
+            const currentTop = getTopBulbFill();
             const desiredTop = 1 - hgState.targetDrained;
-            if (hgState.bulbB >= desiredTop - 0.002) {
-              // Seamlessly relabel symmetrical bulbs so angle resets to 0 with ZERO visual jump, then drain naturally!
-              const newTop = hgState.bulbB;
-              const newBot = hgState.bulbA;
-              hgState.bulbA = newTop;
-              hgState.bulbB = newBot;
-              hgState.angle = 0;
+            if (currentTop >= desiredTop - 0.002) {
+              // ONE flip is enough! Keep this orientation (zero snap!) and let snow gently drain down to target!
               hgState.phase = "idle";
             } else {
-              // Not enough sand on the fuller side yet: pour down to targetDrained, then Flip 2 back upright!
+              // TWO flips needed: let excess snow drain down until currentTop === targetDrained, then Flip 2!
               hgState.phase = "pouring-inv-two";
             }
           }
         } else if (hgState.phase === "pouring-inv-two") {
-          hgState.angle = Math.PI;
-          const diff = hgState.bulbB - hgState.targetDrained;
+          // Wait until currentTop drains down to targetDrained (so currentBot reaches 1 - targetDrained)
+          const currentTop = getTopBulbFill();
+          const diff = currentTop - hgState.targetDrained;
           if (diff > 0.002) {
             const step = Math.max(0.0009, diff * 0.014);
-            hgState.bulbB = Math.max(hgState.targetDrained, hgState.bulbB - step);
-            hgState.bulbA = 1 - hgState.bulbB;
+            setBotBulbFill(getBotBulbFill() + step);
           } else {
-            hgState.bulbB = hgState.targetDrained;
-            hgState.bulbA = 1 - hgState.bulbB;
+            setBotBulbFill(1 - hgState.targetDrained);
             hgState.phase = "flip2";
             hgState.phaseStart = now;
+            hgState.flipFromAngle = hgState.angle;
           }
         } else if (hgState.phase === "flip2") {
           const t = Math.min(1, (now - hgState.phaseStart) / hgState.flipDuration);
           const eased = 0.5 - 0.5 * Math.cos(t * Math.PI);
-          hgState.angle = Math.PI + eased * Math.PI;
+          hgState.angle = hgState.flipFromAngle + eased * Math.PI;
           if (t >= 1) {
-            hgState.angle = 0;
+            hgState.angle = hgState.flipFromAngle + Math.PI;
+            hgState.inverted = !hgState.inverted;
             hgState.phase = "idle";
-            if (hgState.targetDrained < hgState.bulbB - 0.003) {
+            if (hgState.targetDrained < getBotBulbFill() - 0.003) {
               hgState.phase = "flip1";
               hgState.phaseStart = now;
+              hgState.flipFromAngle = hgState.angle;
             }
           }
         } else {
-          // Upright (idle / forward / post-single-flip settle): smoothly drain bulbA -> bulbB until bulbB === targetDrained
-          hgState.angle = 0;
-          const diff = hgState.targetDrained - hgState.bulbB;
+          // Idle / forward / post-single-flip settle: smoothly drain top -> bottom until bot === targetDrained
+          const curBot = getBotBulbFill();
+          const diff = hgState.targetDrained - curBot;
           if (diff > 0.0015) {
             const step = Math.max(0.0008, diff * 0.012);
-            hgState.bulbB = Math.min(hgState.targetDrained, hgState.bulbB + step);
-            hgState.bulbA = 1 - hgState.bulbB;
+            setBotBulbFill(Math.min(hgState.targetDrained, curBot + step));
           } else if (diff < -0.003) {
             hgState.phase = "flip1";
             hgState.phaseStart = now;
+            hgState.flipFromAngle = hgState.angle;
           }
         }
 
         const isTurning = hgState.phase === "flip1" || hgState.phase === "flip2";
-        const upperSnow = hgState.phase === "pouring-inv-two" ? hgState.bulbB : hgState.bulbA;
-        const lowerSnow = hgState.phase === "pouring-inv-two" ? hgState.bulbA : hgState.bulbB;
+        const upperSnow = getTopBulbFill();
+        const lowerSnow = getBotBulbFill();
         const activelyChanging =
-          hgState.phase === "pouring-inv-two" || Math.abs(hgState.targetDrained - hgState.bulbB) > 0.003;
+          hgState.phase === "pouring-inv-two" || Math.abs(hgState.targetDrained - lowerSnow) > 0.003;
 
         if (!isTurning && upperSnow > 0.005) {
           const spawnChance = activelyChanging ? 0.16 : 0.085;
@@ -1765,11 +1770,10 @@
           }
         }
 
-        // 2. Render logical 360x480 scaled crisply to high-DPI canvas
+        // 3. Render logical 360x480 scaled crisply to high-DPI canvas
         ctx.save();
         ctx.setTransform(hgCanvas.width / W, 0, 0, hgCanvas.height / H, 0, 0);
 
-        // 2a. Rotate the ENTIRE extended watercolor painting (600x600 centered on 360x480) as a whole — zero empty corners!
         const morphA = (1 - Math.cos(hgState.angle)) * 0.5;
         const morphB = (1 + Math.cos(hgState.angle)) * 0.5;
 
@@ -1784,7 +1788,7 @@
         drawContinuousBulbSnow(ctx, false, hgState.bulbB, morphB, sec);
         ctx.restore();
 
-        // 3. Falling snowflakes STRICTLY CLIPPED inside the lower glass bulb!
+        // 4. Falling snowflakes STRICTLY CLIPPED inside the lower glass bulb
         const landingY = Math.max(264, 408 - lowerSnow * 136);
         ctx.save();
         traceGlassBulb(ctx, false);
@@ -1792,7 +1796,7 @@
         for (let i = hgState.snowGrains.length - 1; i >= 0; i--) {
           const g = hgState.snowGrains[i];
           g.y += g.vy;
-          g.vx *= 0.994; // soft air resistance as snowflakes spread across the bulb
+          g.vx *= 0.994;
           g.x += g.vx + Math.sin(sec * g.swayFreq + g.swayPhase) * g.swayAmp;
           if (isTurning) g.a *= 0.9;
           if (g.y >= landingY || g.a < 0.04) {
@@ -1806,8 +1810,8 @@
         }
         ctx.restore();
 
-        // 4. Gradual creeping crimson watercolor wash (blood seeping in as the reader nears the end)
-        const blood = Math.max(0, Math.min(1, lowerSnow));
+        // 5. Gradual creeping crimson watercolor wash (driven by smooth hgState.blood, never flickers on flips!)
+        const blood = Math.max(0, Math.min(1, hgState.blood));
         if (blood > 0.015) {
           ctx.save();
           ctx.globalCompositeOperation = "multiply";
@@ -1840,7 +1844,7 @@
           ctx.restore();
         }
 
-        // 5. Subtle drifting winter mist & ambient snowflakes flying UPWARD in the background
+        // 6. Subtle drifting winter mist & ambient snowflakes flying UPWARD in the background
         hgState.mist.forEach((m) => {
           m.x += m.vx;
           if (m.x - m.r > W) m.x = -m.r;
@@ -1855,7 +1859,7 @@
         });
 
         hgState.bgFlakes.forEach((f, idx) => {
-          f.y -= f.vy; // flies gently UPWARD
+          f.y -= f.vy;
           f.x += f.vx * 0.45 + Math.sin(sec * 1.1 + idx) * 0.16;
           if (f.y < -6) {
             f.y = H + 6;
@@ -1891,12 +1895,15 @@
         if (hgState.phase === "idle") {
           hgState.phase = "flip1";
           hgState.phaseStart = now;
+          hgState.flipFromAngle = hgState.angle;
         }
       } else if (direction === 0) {
         hgState.phase = "idle";
+        hgState.inverted = false;
         hgState.angle = 0;
         hgState.bulbB = p;
         hgState.bulbA = 1 - p;
+        hgState.blood = p;
       }
     }
 
@@ -1907,10 +1914,8 @@
         if (maxScroll <= 0) return;
         const p = Math.max(0, Math.min(1, scrollBox.scrollTop / maxScroll));
         hgState.phase = "idle";
-        hgState.angle = 0;
         hgState.targetDrained = p;
-        hgState.bulbB = p;
-        hgState.bulbA = 1 - p;
+        setBotBulbFill(p);
       });
     }
 
