@@ -1767,7 +1767,7 @@
           hgState.phase === "pouring-inv-two" || Math.abs(hgState.targetDrained - lowerSnow) > 0.003;
 
         if (!isTurning && upperSnow > 0.005) {
-          const spawnChance = activelyChanging ? 0.26 : 0.11;
+          const spawnChance = activelyChanging ? 0.13 : 0.024;
           if (Math.random() < spawnChance) {
             spawnSnowGrain(activelyChanging);
           }
