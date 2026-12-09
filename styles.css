@@ -3438,27 +3438,28 @@ body.is-editing .ai-scope-lens {
   background: rgba(200, 100, 66, 0.05);
 }
 
-/* Side Living Misty-Watercolor Hourglass (Larger, No Explanatory Words) */
+/* Side Living Pure-Glass Watercolor Hourglass (Large, Balanced, No Words) */
 .hg-side-wrap {
   display: flex;
-  justify-content: flex-start;
-  margin-top: 0.4rem;
+  justify-content: center;
+  margin-top: 1rem;
 }
 
 .hg-widget--large {
-  width: 168px;
-  height: 224px;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 3 / 4;
   border-radius: 18px;
   overflow: hidden;
   background: #edf2f7;
-  border: 1px solid rgba(112, 134, 158, 0.22);
-  box-shadow: 0 14px 34px rgba(48, 66, 88, 0.12);
+  border: 1px solid rgba(112, 134, 158, 0.2);
+  box-shadow: 0 14px 36px rgba(48, 66, 88, 0.11);
 }
 
 .hg-widget--large .hg-canvas {
   display: block;
-  width: 168px;
-  height: 224px;
+  width: 100%;
+  height: 100%;
 }
 
 /* Soft Warm Reader Surface Matching Rest of Website (Keeping NYT Serif Font Inside) */
