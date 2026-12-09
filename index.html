@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=40" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1191,12 +1191,13 @@
           <h2 class="section-title">Before Where Winter Whispered</h2>
           <p class="section-subtitle">
             Before <em>Where Winter Whispered</em> became the center of my creative world, I explored storytelling,
-            experiments, and projects across different mediums. Those earlier works will be added here next.
+            experiments, and projects across different mediums.
           </p>
         </div>
 
-        <article class="daw-feature reveal">
-          <div class="daw-header">
+        <!-- Row 1: 2021 GarageBand Soundtrack (Left words, Right player) -->
+        <article class="before-split reveal">
+          <div class="before-copy">
             <span class="badge-pill">2021 · GarageBand</span>
             <h3>Early Soundtrack for Storytelling</h3>
             <p>
@@ -1206,104 +1207,170 @@
             </p>
           </div>
 
-          <div class="daw-player" data-daw-player>
-            <div class="daw-transport">
-              <button type="button" class="daw-play-btn" data-daw-toggle aria-label="Play 2021 soundtrack">
-                <svg class="daw-icon-play" viewBox="0 0 24 24" aria-hidden="true">
-                  <polygon points="7,5 20,12 7,19" fill="currentColor"></polygon>
-                </svg>
-                <svg class="daw-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="6" y="5" width="4.5" height="14" rx="1" fill="currentColor"></rect>
-                  <rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="currentColor"></rect>
-                </svg>
-              </button>
-              <div class="daw-meta">
-                <span class="daw-track-title">Storytelling Soundtrack Sketch (2021)</span>
-                <span class="daw-instruments">Grand Piano · Pop &amp; Cinematic Strings · Acoustic Guitar · Drums</span>
+          <div class="before-media">
+            <div class="daw-player" data-daw-player>
+              <div class="daw-transport">
+                <button type="button" class="daw-play-btn" data-daw-toggle aria-label="Play 2021 soundtrack">
+                  <svg class="daw-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <polygon points="7,5 20,12 7,19" fill="currentColor"></polygon>
+                  </svg>
+                  <svg class="daw-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="5" width="4.5" height="14" rx="1" fill="currentColor"></rect>
+                    <rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="currentColor"></rect>
+                  </svg>
+                </button>
+                <div class="daw-meta">
+                  <span class="daw-track-title">Storytelling Soundtrack Sketch (2021)</span>
+                  <span class="daw-instruments">Grand Piano · Pop &amp; Cinematic Strings · Acoustic Guitar · Drums</span>
+                </div>
+                <span class="daw-time" data-daw-time>0:00 / 1:50</span>
+                <button
+                  type="button"
+                  class="daw-fold-btn"
+                  data-daw-fold
+                  aria-expanded="true"
+                  aria-label="Hide GarageBand track view"
+                >
+                  <span data-daw-fold-label>Hide Tracks</span>
+                  <span class="daw-fold-chevron" aria-hidden="true">&#9652;</span>
+                </button>
               </div>
-              <span class="daw-time" data-daw-time>0:00 / 1:50</span>
-              <button
-                type="button"
-                class="daw-fold-btn"
-                data-daw-fold
-                aria-expanded="true"
-                aria-label="Hide GarageBand track view"
-              >
-                <span data-daw-fold-label>Hide Tracks</span>
-                <span class="daw-fold-chevron" aria-hidden="true">&#9652;</span>
-              </button>
-            </div>
 
-            <div class="daw-mini-bar" data-daw-mini-bar title="Click to jump in the song">
-              <div class="daw-mini-fill" data-daw-mini-fill></div>
-            </div>
+              <div class="daw-mini-bar" data-daw-mini-bar title="Click to jump in the song">
+                <div class="daw-mini-fill" data-daw-mini-fill></div>
+              </div>
 
-            <div class="daw-collapsible" data-daw-collapsible>
-              <div class="daw-stage" data-daw-stage role="slider" tabindex="0" aria-label="Soundtrack timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click anywhere on the tracks to jump">
-                <img
-                  src="assets/before-www-garageband-tracks.png?v=3"
-                  alt="GarageBand multi-track view of the 2021 storytelling soundtrack showing the 10 active instrument tracks"
-                  draggable="false"
-                />
-                <div class="daw-played-veil" data-daw-veil aria-hidden="true"></div>
-                <div class="daw-playhead" data-daw-playhead aria-hidden="true">
-                  <span class="daw-playhead-cap"></span>
+              <div class="daw-collapsible" data-daw-collapsible>
+                <div class="daw-stage" data-daw-stage role="slider" tabindex="0" aria-label="Soundtrack timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click anywhere on the tracks to jump">
+                  <img
+                    src="assets/before-www-garageband-tracks.png?v=3"
+                    alt="GarageBand multi-track view of the 2021 storytelling soundtrack showing the 10 active instrument tracks"
+                    draggable="false"
+                  />
+                  <div class="daw-played-veil" data-daw-veil aria-hidden="true"></div>
+                  <div class="daw-playhead" data-daw-playhead aria-hidden="true">
+                    <span class="daw-playhead-cap"></span>
+                  </div>
+                </div>
+
+                <div class="daw-footer-hint">
+                  Click anywhere along the green bars to jump to that moment in the piece.
                 </div>
               </div>
-
-              <div class="daw-footer-hint">
-                Click anywhere along the green bars to jump to that moment in the piece.
-              </div>
+              <audio data-daw-audio preload="metadata" src="assets/before-www-soundtrack-2021.m4a"></audio>
             </div>
-            <audio data-daw-audio preload="metadata" src="assets/before-www-soundtrack-2021.m4a"></audio>
           </div>
         </article>
 
-        <article class="nyt-feature reveal" data-nyt-timeline>
-          <div class="nyt-masthead">
-            <div class="nyt-kicker-row">
-              <span class="nyt-kicker">Early Storytelling Archive · May 5, 2022</span>
-              <span class="nyt-edition">The Origins of Where Winter Whispered</span>
-            </div>
-            <h3 class="nyt-headline">The Choice — Time Line</h3>
-            <p class="nyt-deck">
+        <!-- Row 2: The Choice (Left story & switcher, Right NYT Timeline / School Play reader) -->
+        <article class="before-split before-split--choice reveal" data-nyt-timeline>
+          <div class="before-copy before-copy--sticky">
+            <span class="badge-pill">May 5, 2022 · Early Storytelling</span>
+            <h3>The Choice</h3>
+            <p>
               One of my earliest works of storytelling—and where I accidentally built the world for
-              <em>Where Winter Whispered</em>, as many of the settings I first conceived here later grew into its
-              foundation. It began as an English class homework assignment to write an ending for the classroom play
-              <em>The Choice</em> (adapted from Frank Stockton’s “The Lady, or the Tiger?”). Along the way, I saw far
-              greater potential in the story and immersed myself in a 15-page adaptation to find out what could have
-              really happened.
+              <em>Where Winter Whispered</em>, as many of the settings I first conceived here later became its
+              foundation.
             </p>
-            <div class="nyt-actions">
-              <button type="button" class="nyt-btn-primary" data-nyt-toggle aria-expanded="false">
-                <span data-nyt-toggle-label>Read the Timeline</span>
-                <span class="nyt-toggle-chevron" aria-hidden="true">&#9662;</span>
+            <p>
+              It began as an English school homework assignment to write an ending for the classroom play
+              <em>The Choice</em>, but along the way I saw great potential in the story and immersed myself in its
+              adaptation to find out what could have really happened.
+            </p>
+
+            <div class="choice-switcher" role="tablist" aria-label="Switch between Timeline and Original School Play">
+              <button
+                type="button"
+                class="choice-switch-btn is-active"
+                data-choice-switch="timeline"
+                role="tab"
+                aria-selected="true"
+              >
+                My Adaptation · Time Line
               </button>
+              <button
+                type="button"
+                class="choice-switch-btn"
+                data-choice-switch="play"
+                role="tab"
+                aria-selected="false"
+              >
+                Original School Play (6 Pages)
+              </button>
+            </div>
+
+            <div class="choice-pdf-links">
+              <a
+                href="assets/the-choice-timeline-nyt.pdf"
+                target="_blank"
+                rel="noopener"
+                class="nyt-btn-secondary"
+              >
+                Time Line PDF (NYT Font) &nearr;
+              </a>
               <a
                 href="assets/the-choice-original-play.pdf"
                 target="_blank"
                 rel="noopener"
                 class="nyt-btn-secondary"
               >
-                Original School Play (PDF) &nearr;
+                Original Play PDF &nearr;
               </a>
             </div>
           </div>
 
-          <div class="nyt-reader" data-nyt-reader hidden>
-            <div class="nyt-dateline-bar">
-              <span class="nyt-dateline">Set the day of Thomas’s trial to be the end.</span>
-              <button type="button" class="nyt-mode-btn" data-nyt-mode>Show Full Timeline</button>
+          <div class="before-media">
+            <!-- Panel 1: New York Times Broadsheet Timeline Reader -->
+            <div class="nyt-card" data-choice-panel="timeline">
+              <div class="nyt-kicker-row">
+                <span class="nyt-kicker">The Choice · Time Line</span>
+                <div class="nyt-card-controls">
+                  <button type="button" class="nyt-mode-btn" data-nyt-mode>Show Full Timeline</button>
+                  <button type="button" class="nyt-mode-btn" data-nyt-fold aria-expanded="true">Fold</button>
+                </div>
+              </div>
+              <p class="nyt-dateline">Set the day of Thomas’s trial to be the end.</p>
+
+              <div class="nyt-reader-inner" data-nyt-reader>
+                <div class="nyt-era-nav" data-nyt-tabs role="tablist" aria-label="Timeline eras"></div>
+                <div class="nyt-scroll-box">
+                  <div class="nyt-article-body" data-nyt-body></div>
+                </div>
+                <div class="nyt-pager" data-nyt-pager>
+                  <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous Era</button>
+                  <span class="nyt-pager-count" data-nyt-count>1 / 14</span>
+                  <button type="button" class="nyt-pager-btn" data-nyt-next>Next Era &rarr;</button>
+                </div>
+              </div>
             </div>
 
-            <div class="nyt-era-nav" data-nyt-tabs role="tablist" aria-label="Timeline eras"></div>
-
-            <div class="nyt-article-body" data-nyt-body></div>
-
-            <div class="nyt-pager" data-nyt-pager>
-              <button type="button" class="nyt-pager-btn" data-nyt-prev>&larr; Previous Era</button>
-              <span class="nyt-pager-count" data-nyt-count>1 / 14</span>
-              <button type="button" class="nyt-pager-btn" data-nyt-next>Next Era &rarr;</button>
+            <!-- Panel 2: In-Site Original School Play Reader (6 pages) -->
+            <div class="play-card" data-choice-panel="play" hidden>
+              <div class="nyt-kicker-row">
+                <span class="nyt-kicker">Original School Play · The Choice</span>
+                <span class="nyt-edition">By Spencer Kayden · Click page to zoom</span>
+              </div>
+              <div class="play-stage">
+                <img
+                  src="assets/choice-play/page-1.jpg"
+                  alt="The Choice original school play, Page 1"
+                  data-play-img
+                  data-lightbox-src="assets/choice-play/page-1.jpg"
+                  data-lightbox-caption="The Choice (Original School Play) — Page 1 of 6"
+                />
+              </div>
+              <div class="nyt-pager">
+                <button type="button" class="nyt-pager-btn" data-play-prev disabled>&larr; Prev Page</button>
+                <div class="play-dots" data-play-dots>
+                  <button type="button" class="play-dot is-active" data-play-page="1">1</button>
+                  <button type="button" class="play-dot" data-play-page="2">2</button>
+                  <button type="button" class="play-dot" data-play-page="3">3</button>
+                  <button type="button" class="play-dot" data-play-page="4">4</button>
+                  <button type="button" class="play-dot" data-play-page="5">5</button>
+                  <button type="button" class="play-dot" data-play-page="6">6</button>
+                </div>
+                <button type="button" class="nyt-pager-btn" data-play-next>Next Page &rarr;</button>
+              </div>
             </div>
           </div>
         </article>
@@ -1372,6 +1439,6 @@
   </div>
 
   <script src="choice-timeline.js?v=1"></script>
-  <script src="app.js?v=43"></script>
+  <script src="app.js?v=44"></script>
 </body>
 </html>

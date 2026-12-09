@@ -1270,16 +1270,66 @@
     const eras = window.CHOICE_TIMELINE_ERAS;
     if (!root || !Array.isArray(eras) || !eras.length) return;
 
-    const toggleBtn = root.querySelector("[data-nyt-toggle]");
-    const toggleLabel = root.querySelector("[data-nyt-toggle-label]");
     const reader = root.querySelector("[data-nyt-reader]");
+    const foldBtn = root.querySelector("[data-nyt-fold]");
     const modeBtn = root.querySelector("[data-nyt-mode]");
     const tabsWrap = root.querySelector("[data-nyt-tabs]");
     const bodyEl = root.querySelector("[data-nyt-body]");
+    const scrollBox = root.querySelector(".nyt-scroll-box");
     const pagerEl = root.querySelector("[data-nyt-pager]");
     const prevBtn = root.querySelector("[data-nyt-prev]");
     const nextBtn = root.querySelector("[data-nyt-next]");
     const countEl = root.querySelector("[data-nyt-count]");
+
+    // Switch between Timeline & Original School Play directly on-site
+    const switchBtns = root.querySelectorAll("[data-choice-switch]");
+    const panels = root.querySelectorAll("[data-choice-panel]");
+
+    switchBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-choice-switch");
+        switchBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((p) => {
+          const match = p.getAttribute("data-choice-panel") === target;
+          if (match) p.removeAttribute("hidden");
+          else p.setAttribute("hidden", "");
+        });
+      });
+    });
+
+    // In-site 6-page School Play reader
+    const playImg = root.querySelector("[data-play-img]");
+    const playPrev = root.querySelector("[data-play-prev]");
+    const playNext = root.querySelector("[data-play-next]");
+    const playDots = root.querySelectorAll("[data-play-page]");
+    const TOTAL_PLAY_PAGES = 6;
+    let playPage = 1;
+
+    function renderPlayPage(nextPage) {
+      playPage = Math.max(1, Math.min(TOTAL_PLAY_PAGES, nextPage));
+      const src = `assets/choice-play/page-${playPage}.jpg`;
+      if (playImg) {
+        playImg.src = src;
+        playImg.alt = `The Choice original school play, Page ${playPage}`;
+        playImg.setAttribute("data-lightbox-src", src);
+        playImg.setAttribute("data-lightbox-caption", `The Choice (Original School Play) — Page ${playPage} of ${TOTAL_PLAY_PAGES}`);
+      }
+      if (playPrev) playPrev.disabled = playPage <= 1;
+      if (playNext) playNext.disabled = playPage >= TOTAL_PLAY_PAGES;
+      playDots.forEach((d) => {
+        d.classList.toggle("is-active", parseInt(d.getAttribute("data-play-page"), 10) === playPage);
+      });
+    }
+
+    if (playPrev) playPrev.addEventListener("click", () => renderPlayPage(playPage - 1));
+    if (playNext) playNext.addEventListener("click", () => renderPlayPage(playPage + 1));
+    playDots.forEach((d) => {
+      d.addEventListener("click", () => renderPlayPage(parseInt(d.getAttribute("data-play-page"), 10) || 1));
+    });
 
     let activeIdx = 0;
     let showAll = false;
@@ -1325,11 +1375,12 @@
         }
       }
 
+      if (scrollBox) scrollBox.scrollTop = 0;
       if (pagerEl) pagerEl.style.display = showAll ? "none" : "flex";
       if (prevBtn) prevBtn.disabled = activeIdx <= 0;
       if (nextBtn) nextBtn.disabled = activeIdx >= eras.length - 1;
       if (countEl) countEl.textContent = `${activeIdx + 1} / ${eras.length}`;
-      if (modeBtn) modeBtn.textContent = showAll ? "Era-by-Era View" : "Show Full Timeline";
+      if (modeBtn) modeBtn.textContent = showAll ? "Era-by-Era" : "Full Timeline";
     }
 
     if (tabsWrap) {
@@ -1348,20 +1399,17 @@
       });
     }
 
-    if (toggleBtn && reader) {
-      toggleBtn.addEventListener("click", () => {
-        const opening = reader.hasAttribute("hidden");
-        if (opening) {
-          reader.removeAttribute("hidden");
-          root.classList.add("is-open");
-          toggleBtn.setAttribute("aria-expanded", "true");
-          if (toggleLabel) toggleLabel.textContent = "Fold Timeline";
-          render();
-        } else {
+    if (foldBtn && reader) {
+      foldBtn.addEventListener("click", () => {
+        const hiding = !reader.hasAttribute("hidden");
+        if (hiding) {
           reader.setAttribute("hidden", "");
-          root.classList.remove("is-open");
-          toggleBtn.setAttribute("aria-expanded", "false");
-          if (toggleLabel) toggleLabel.textContent = "Read the Timeline";
+          foldBtn.setAttribute("aria-expanded", "false");
+          foldBtn.textContent = "Unfold";
+        } else {
+          reader.removeAttribute("hidden");
+          foldBtn.setAttribute("aria-expanded", "true");
+          foldBtn.textContent = "Fold";
         }
       });
     }
@@ -1369,6 +1417,13 @@
     if (modeBtn) {
       modeBtn.addEventListener("click", () => {
         showAll = !showAll;
+        if (reader && reader.hasAttribute("hidden")) {
+          reader.removeAttribute("hidden");
+          if (foldBtn) {
+            foldBtn.setAttribute("aria-expanded", "true");
+            foldBtn.textContent = "Fold";
+          }
+        }
         render();
       });
     }
@@ -1378,7 +1433,6 @@
         if (activeIdx > 0) {
           activeIdx -= 1;
           render();
-          reader.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     }
@@ -1388,10 +1442,11 @@
         if (activeIdx < eras.length - 1) {
           activeIdx += 1;
           render();
-          reader.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     }
+
+    render();
   }
 
   initOriginReels();

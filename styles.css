@@ -3178,9 +3178,194 @@ body.is-editing .ai-scope-lens {
   color: #5e5b54;
 }
 
+/* ==========================================================================
+   Before Works: Two-Column Left/Right Editorial Layout (Matching After Works)
+   ========================================================================== */
+
+.before-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 2.5rem;
+  align-items: start;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.before-split:first-of-type {
+  padding-top: 1.5rem;
+  border-top: none;
+}
+
+.before-copy h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0.65rem 0 0.75rem;
+  line-height: 1.2;
+}
+
+.before-copy p {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.72;
+  margin: 0 0 0.9rem;
+}
+
+.before-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.before-copy--sticky {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.before-media {
+  min-width: 0;
+}
+
+.choice-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.35rem 0 1rem;
+}
+
+.choice-switch-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.68rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #d5cfc3;
+  background: var(--paper-card);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.choice-switch-btn:hover {
+  border-color: #121212;
+}
+
+.choice-switch-btn.is-active {
+  background: #121212;
+  border-color: #121212;
+  color: #fcfbf8;
+}
+
+.choice-pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.nyt-card,
+.play-card {
+  background: #fcfbf8;
+  color: #121212;
+  border: 1px solid #ddd8ce;
+  border-top: 4px double #121212;
+  border-radius: 4px;
+  padding: 1.35rem 1.55rem;
+  box-shadow: 0 12px 32px rgba(24, 22, 18, 0.06);
+}
+
+.nyt-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nyt-card .nyt-dateline {
+  margin: 0 0 0.95rem;
+}
+
+.nyt-scroll-box {
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 0.45rem;
+}
+
+.nyt-scroll-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nyt-scroll-box::-webkit-scrollbar-thumb {
+  background: #cfc9bc;
+  border-radius: 999px;
+}
+
+.play-stage {
+  background: #f2eee6;
+  border: 1px solid #ded9ce;
+  border-radius: 3px;
+  overflow: hidden;
+  text-align: center;
+  cursor: zoom-in;
+}
+
+.play-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.play-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.play-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  border: 1px solid #cfc9bc;
+  background: #f5f2eb;
+  color: #333;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.play-dot:hover {
+  border-color: #121212;
+}
+
+.play-dot.is-active {
+  background: #121212;
+  border-color: #121212;
+  color: #fcfbf8;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .before-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+  }
+  .before-copy--sticky {
+    position: static;
+  }
+  .nyt-scroll-box {
+    max-height: none;
+  }
+}
+
 @media (max-width: 680px) {
-  .nyt-feature {
-    padding: 1.35rem 1.15rem;
+  .nyt-feature,
+  .nyt-card,
+  .play-card {
+    padding: 1.15rem 1rem;
   }
   .nyt-beats li {
     font-size: 0.92rem;
