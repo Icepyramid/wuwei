@@ -1581,6 +1581,8 @@
         a: 0.25 + (i % 4) * 0.12,
       })),
       snowGrains: [],
+      ripples: [],
+      splashes: [],
     };
 
     function getTopBulbFill() {
@@ -1812,8 +1814,15 @@
         drawContinuousBulbSnow(ctx, false, hgState.bulbB, morphB, sec);
         ctx.restore();
 
-        // 4. Falling snowflakes STRICTLY CLIPPED inside the lower glass bulb
-        const landingY = Math.max(264, 408 - lowerSnow * 136);
+        // 4. Falling droplets strictly clipped inside the lower glass bulb, vanishing cleanly AT the curved water surface with tiny ripples!
+        const waterEdgeY = 410 - lowerSnow * 152;
+        const waterBow = -(7 + Math.sin(lowerSnow * Math.PI) * 11) * 0.5;
+        function waterSurfaceY(x) {
+          if (lowerSnow <= 0.003) return 408;
+          const u = Math.max(-1, Math.min(1, (x - 180) / 84));
+          return waterEdgeY + waterBow * (1 - u * u);
+        }
+
         ctx.save();
         traceGlassBulb(ctx, false);
         ctx.clip();
@@ -1823,7 +1832,28 @@
           g.vx *= 0.994;
           g.x += g.vx + Math.sin(sec * g.swayFreq + g.swayPhase) * g.swayAmp;
           if (isTurning) g.a *= 0.9;
-          if (g.y >= landingY || g.a < 0.04) {
+          const surfY = waterSurfaceY(g.x);
+          if (g.y + g.r >= surfY || g.a < 0.04) {
+            if (!isTurning && g.a >= 0.08 && lowerSnow > 0.003) {
+              // Subtle expanding elliptical water ripple + 2 tiny micro-splash beads on impact
+              hgState.ripples.push({
+                x: g.x,
+                y: surfY + 0.5,
+                r: Math.max(1.8, g.r * 0.9),
+                maxR: 7.5 + g.r * 3.8,
+                a: 0.72,
+              });
+              for (let s = 0; s < 2; s++) {
+                hgState.splashes.push({
+                  x: g.x + (s === 0 ? -1.5 : 1.5),
+                  y: surfY - 0.5,
+                  vx: (s === 0 ? -1 : 1) * (0.28 + Math.random() * 0.3),
+                  vy: -(0.55 + Math.random() * 0.45),
+                  r: Math.max(0.65, g.r * 0.34),
+                  a: 0.7,
+                });
+              }
+            }
             hgState.snowGrains.splice(i, 1);
             continue;
           }
@@ -1836,6 +1866,40 @@
           ctx.fillStyle = dg;
           ctx.beginPath();
           ctx.arc(g.x, g.y, g.r * 1.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw delicate expanding water surface ripples
+        for (let i = hgState.ripples.length - 1; i >= 0; i--) {
+          const rp = hgState.ripples[i];
+          rp.r += (rp.maxR - rp.r) * 0.1 + 0.18;
+          rp.a *= 0.92;
+          if (isTurning) rp.a *= 0.85;
+          if (rp.a < 0.03 || rp.r >= rp.maxR) {
+            hgState.ripples.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(255, 255, 255, ${rp.a.toFixed(3)})`;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.26, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Draw tiny upward micro-splash beads that fade smoothly back into the surface
+        for (let i = hgState.splashes.length - 1; i >= 0; i--) {
+          const sp = hgState.splashes[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.07;
+          sp.a *= 0.91;
+          if (sp.a < 0.04 || sp.y > waterSurfaceY(sp.x) + 1) {
+            hgState.splashes.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(218, 232, 246, ${sp.a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
