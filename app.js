@@ -1117,9 +1117,11 @@
 
   function initDawPlayers() {
     const players = document.querySelectorAll("[data-daw-player]");
-    const START_PCT = 8.9;
-    const END_PCT = 95.0;
-    const SPAN_PCT = END_PCT - START_PCT;
+    // Exact GarageBand 110 BPM (4/4) grid mapped to before-www-garageband-tracks.png (990px wide):
+    // Bar 1.0 = x=87.3px (8.818%), 4 bars = 66.923px -> 16.731px/bar (1.690% per bar), 1 bar = 240/110 = 2.181818s
+    const BAR1_PCT = 8.818;
+    const PCT_PER_BAR = 1.690;
+    const SEC_PER_BAR = 240 / 110;
 
     function fmtTime(sec) {
       if (!isFinite(sec) || sec < 0) return "0:00";
@@ -1135,17 +1137,25 @@
       const playhead = player.querySelector("[data-daw-playhead]");
       const veil = player.querySelector("[data-daw-veil]");
       const timeEl = player.querySelector("[data-daw-time]");
+      const foldBtn = player.querySelector("[data-daw-fold]");
+      const foldLabel = player.querySelector("[data-daw-fold-label]");
+      const miniBar = player.querySelector("[data-daw-mini-bar]");
+      const miniFill = player.querySelector("[data-daw-mini-fill]");
       if (!audio || !toggleBtn || !stage || !playhead) return;
 
       let rafId = null;
 
       function renderProgress() {
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122;
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122.25;
         const cur = audio.currentTime || 0;
         const pct = Math.max(0, Math.min(1, cur / dur));
-        const leftPct = START_PCT + pct * SPAN_PCT;
+
+        // Exact bar-locked playhead position on the 110 BPM GarageBand ruler
+        const barsElapsed = cur / SEC_PER_BAR;
+        const leftPct = Math.max(BAR1_PCT, Math.min(100, BAR1_PCT + barsElapsed * PCT_PER_BAR));
         playhead.style.left = `${leftPct.toFixed(3)}%`;
-        if (veil) veil.style.width = `${(pct * SPAN_PCT).toFixed(3)}%`;
+        if (veil) veil.style.width = `${Math.max(0, leftPct - BAR1_PCT).toFixed(3)}%`;
+        if (miniFill) miniFill.style.width = `${(pct * 100).toFixed(3)}%`;
         stage.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
         if (timeEl) timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
       }
@@ -1180,13 +1190,36 @@
         }
       });
 
+      if (foldBtn) {
+        foldBtn.addEventListener("click", () => {
+          const folded = player.classList.toggle("is-folded");
+          foldBtn.setAttribute("aria-expanded", folded ? "false" : "true");
+          foldBtn.setAttribute("aria-label", folded ? "Show GarageBand track view" : "Hide GarageBand track view");
+          if (foldLabel) foldLabel.textContent = folded ? "Show Tracks" : "Hide Tracks";
+        });
+      }
+
+      if (miniBar) {
+        miniBar.addEventListener("click", (e) => {
+          const rect = miniBar.getBoundingClientRect();
+          if (!rect.width) return;
+          const norm = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122.25;
+          audio.currentTime = norm * dur;
+          renderProgress();
+          if (audio.paused) {
+            audio.play().catch(() => {});
+          }
+        });
+      }
+
       stage.addEventListener("click", (e) => {
         const rect = stage.getBoundingClientRect();
         if (!rect.width) return;
         const relPct = ((e.clientX - rect.left) / rect.width) * 100;
-        const norm = Math.max(0, Math.min(1, (relPct - START_PCT) / SPAN_PCT));
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122;
-        audio.currentTime = norm * dur;
+        const barsFromStart = Math.max(0, (relPct - BAR1_PCT) / PCT_PER_BAR);
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 122.25;
+        audio.currentTime = Math.max(0, Math.min(dur, barsFromStart * SEC_PER_BAR));
         renderProgress();
         if (audio.paused) {
           audio.play().catch(() => {});

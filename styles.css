@@ -2714,6 +2714,72 @@ body.is-editing .ai-scope-lens {
   white-space: nowrap;
 }
 
+.daw-fold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(240, 244, 248, 0.86);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.daw-fold-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.daw-fold-chevron {
+  display: inline-block;
+  font-size: 0.72rem;
+  transition: transform 220ms ease;
+}
+
+.daw-player.is-folded .daw-fold-chevron {
+  transform: rotate(180deg);
+}
+
+.daw-mini-bar {
+  position: relative;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  transition: height 160ms ease;
+}
+
+.daw-player.is-folded .daw-mini-bar {
+  height: 8px;
+}
+
+.daw-mini-bar:hover {
+  height: 9px;
+}
+
+.daw-mini-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1f9d3f 0%, #4de370 100%);
+  box-shadow: 0 0 10px rgba(77, 227, 112, 0.55);
+  pointer-events: none;
+}
+
+.daw-collapsible {
+  overflow: hidden;
+}
+
+.daw-player.is-folded .daw-collapsible {
+  display: none;
+}
+
 .daw-stage {
   position: relative;
   width: 100%;
