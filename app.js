@@ -272,13 +272,13 @@
 
   const DOC_SPECS = {
     play: {
-      title: "The Choice (Original School Play)",
+      title: "Original Play Script — The Choice",
       total: 6,
       pdfUrl: "assets/the-choice-original-play.pdf",
       pageSrc: (n) => `assets/choice-play/page-${n}.jpg`,
     },
     "timeline-pdf": {
-      title: "The Choice — Time Line (Original PDF)",
+      title: "My Adaptation: The Timeline",
       total: 20,
       pdfUrl: "assets/the-choice-timeline-nyt.pdf?v=2",
       pageSrc: (n) => `assets/choice-timeline-pdf/page-${String(n).padStart(2, "0")}.jpg`,
