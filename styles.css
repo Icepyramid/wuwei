@@ -3610,10 +3610,16 @@ body.is-editing .ai-scope-lens {
 .lol-ending {
   text-align: center;
   font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.08rem;
   color: var(--ink-muted);
   margin-top: 1.35rem;
+}
+
+/* Keep all text crisp and upright across the entire website */
+body,
+body * {
+  font-style: normal !important;
 }
 
 .nyt-scroll-box::-webkit-scrollbar {
