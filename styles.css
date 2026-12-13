@@ -3378,50 +3378,8 @@ body.is-editing .ai-scope-lens {
 }
 
 .before-stage-card--choice .stage-media {
-  align-self: end;
-}
-
-.before-stage-card--choice .play-card,
-.before-stage-card--choice .nyt-card {
-  height: 920px;
-  display: flex;
-  flex-direction: column;
-}
-
-.before-stage-card--choice .play-card[hidden],
-.before-stage-card--choice .nyt-card[hidden] {
-  display: none;
-}
-
-.before-stage-card--choice .play-stage {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.before-stage-card--choice .play-stage img {
-  max-height: 100%;
-  width: auto;
-  max-width: 100%;
-}
-
-.before-stage-card--choice .nyt-reader-inner {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.before-stage-card--choice .nyt-scroll-box {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
-}
-
-.before-stage-card--choice .nyt-pager {
-  margin-top: auto;
+  align-self: start;
+  margin-top: 11.5rem;
 }
 
 .before-stage-card--choice .stage-copy {
@@ -3771,6 +3729,9 @@ body * {
 }
 
 @media (max-width: 900px) {
+  .before-stage-card--choice .stage-media {
+    margin-top: 0;
+  }
   .before-split {
     grid-template-columns: 1fr;
     gap: 1.5rem;
