@@ -1340,6 +1340,8 @@
       }
 
       toggleBtn.addEventListener("click", () => {
+        audio.muted = false;
+        audio.volume = 1;
         if (audio.paused) {
           if (audio.currentTime >= getEndSec()) audio.currentTime = 0;
           audio.play().catch(() => {});
@@ -1392,6 +1394,8 @@
           dragging = false;
           try { el.releasePointerCapture(e.pointerId); } catch (_) {}
           seekFn(e.clientX);
+          audio.muted = false;
+          audio.volume = 1;
           if (audio.paused) {
             audio.play().catch(() => {});
           }

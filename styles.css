@@ -3517,8 +3517,11 @@ body.is-editing .ai-scope-lens {
 }
 
 .nyt-card .nyt-dateline {
-  margin: 0 0 0.9rem;
-  color: var(--ink-muted);
+  margin: 0 0 0.95rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-style: italic;
 }
 
 .nyt-card .nyt-era-nav {
