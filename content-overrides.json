@@ -1,1 +1,24 @@
-{"dom":{},"atlas":{},"excerpts":{}}
+{
+  "dom": {
+    "el-1": "\n              I’m <strong>Wu Wei</strong>, a speculative fiction writer, game designer, and founder.\n              At the heart of my work is <strong><em>Where Winter Whispered,&nbsp;</em></strong>a living novel and\n              worldbuilding archive exploring prophecy, economics, and human choice. Inside that universe lives\n              its secret <strong>Chapter 2.5</strong>, <strong><em>Fragile World (千行彰)</em></strong>: a strategy\n              board game created for that world that went on to become a registered game company and an in-development\n              cross-platform Godot digital game, even though I don’t come from a coding background. This website is built\n              with AI, but I tried to make sure all the words are typed by me with my authentic voice.\n            ",
+    "el-16": "\n                  A strategy board game created for the world of <em>Where Winter\n                  Whispered</em>—grown into a registered company and an in-development Godot digital demo.\n                ",
+    "el-67": "\n            I believe creating a board game is a form of storytelling, it’s just that nobody sees it this way.\n            I am not inventing the world of <em>Where Winter Whispered,</em> I am discovering it. Along the way,\n            I want to see if they can have their own chess, so\n            I tried to create a game that might one day exceed chess.\n          ",
+    "el-80": "Nur Circulating Colors",
+    "el-102": "\n                By graduation week, those handmade cardboard squares had grown into multi-table tournament brackets with\n                peers from 40+ countries leaning into every hidden-revealing sequences. The game wasn’t just deep to play,\n                but genuinely dramatic to watch.\n              ",
+    "el-123": "\n                After the gap year ended, I declined an invitation to return to my international school on full\n                scholarship—even with a startup office offered. I committed myself fully to building <em>Fragile World</em>\n                as a story to be experienced.",
+    "el-124": "\n                I incorporated a dedicated game studio in Chengdu High-Tech Zone (<strong>Laibuding Digital\n                Technology / 来布丁数字科技</strong>), brought together international collaborators from my traveling experience from Israel,\n                Kenya, Morocco, Hong Kong, and China across art, music, engineering, and translation, and prepared\n                the <strong>Five Elements (五行 / 千行彰)</strong> physical edition for factory production.",
+    "el-126": "<strong>Chinese copyright &amp; trademark:</strong> Secured official Chinese copyright registration for the rulebook alongside Chinese trademark protection for \"Fragile World<em>千行彰\"</em>.",
+    "el-142": "\n                    <em>Fragile World</em> is not a finished release yet—it is an actively developing playable demo,\n                    with art and music polish still underway as I write this site. You may encounter\n                    occasional bugs. Download the current desktop demo below to give it a try."
+  },
+  "atlas": {
+    "tent": {
+      "kicker": "CORE PREMISE & EPISTEMIC RULE",
+      "title": "The White Tent on the Bearing",
+      "paragraphs": [
+        "High above the cloudbound peaks of Cloudsway stands a solitary white tent with no priests, idols, or throne—only a wooden box, a hanging cord, and a warning card: “Ponder before pulling.” A visitor holds a question silently in mind, pulls the cord, and receives an answer that burns to ash after being read.",
+        "Society repeats three rules as fact: one draw per decade, one question per card, and whatever is written comes to pass. Yet the deepest twist is epistemic: the Tent answers inside the boundaries of the asker’s own understanding—leaving room for misinterpretation, puppets, institutional staging, and human hands behind apparent divinity."
+      ]
+    }
+  },
+  "excerpts": {}
+}
