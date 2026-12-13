@@ -690,13 +690,13 @@
       setEditingMode(!isEditing);
     });
 
-    saveBtn.addEventListener("click", async () => {
+    async function persistOverrides(silent = false) {
       const payload = collectOverrides();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (_) {}
 
-      statusEl.textContent = "Saving...";
+      if (!silent) statusEl.textContent = "Saving...";
       try {
         const res = await fetch("/api/save-content", {
           method: "POST",
@@ -704,15 +704,33 @@
           body: JSON.stringify(payload),
         });
         if (res.ok) {
-          statusEl.textContent = "Saved to website files!";
+          statusEl.textContent = silent ? "Auto-saved" : "Saved to website files!";
           setTimeout(() => {
             if (isEditing) statusEl.textContent = "Click any text to edit";
-          }, 2500);
-          return;
+          }, 2200);
+          return true;
         }
       } catch (_) {}
+      return false;
+    }
+
+    let autoSaveTimer = null;
+    document.addEventListener("input", (e) => {
+      if (!isEditing) return;
+      if (!e.target || !e.target.closest || !e.target.closest('[data-editable="true"]')) return;
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        persistOverrides(true);
+      }, 900);
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      clearTimeout(autoSaveTimer);
+      const ok = await persistOverrides(false);
+      if (ok) return;
 
       // Fallback when opened via file:// without local server: download JSON file
+      const payload = collectOverrides();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
