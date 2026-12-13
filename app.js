@@ -2172,95 +2172,24 @@
     const chapters = window.LINE_OF_LIFE_CHAPTERS;
     if (!root || !Array.isArray(chapters) || !chapters.length) return;
 
-    const tabsWrap = root.querySelector("[data-lol-tabs]");
     const bodyEl = root.querySelector("[data-lol-body]");
-    const scrollBox = root.querySelector(".nyt-scroll-box");
-    const pagerEl = root.querySelector("[data-lol-pager]");
-    const prevBtn = root.querySelector("[data-lol-prev]");
-    const nextBtn = root.querySelector("[data-lol-next]");
-    const countEl = root.querySelector("[data-lol-count]");
-    const modeBtn = root.querySelector("[data-lol-mode]");
+    if (!bodyEl) return;
 
-    let activeIdx = 0;
-    let showAll = false;
-
-    function renderChapterHtml(ch) {
-      const paras = ch.paragraphs.map((p) => `<p>${p}</p>`).join("");
-      const poem = ch.poem ? `<div class="lol-poem">${ch.poem.join("<br />")}</div>` : "";
-      const ending = ch.ending ? `<p class="lol-ending">${ch.ending}</p>` : "";
-      return `
-        <div class="nyt-section-block">
-          <h4 class="nyt-era-heading">${ch.heading}</h4>
-          ${paras}
-          ${poem}
-          ${ending}
-        </div>
-      `;
-    }
-
-    function render() {
-      if (tabsWrap) {
-        tabsWrap.style.display = showAll ? "none" : "flex";
-        tabsWrap.querySelectorAll(".nyt-era-tab").forEach((btn, i) => {
-          btn.classList.toggle("is-active", i === activeIdx);
-          btn.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
-        });
-      }
-      if (bodyEl) {
-        bodyEl.innerHTML = showAll
-          ? chapters.map(renderChapterHtml).join("")
-          : renderChapterHtml(chapters[activeIdx]);
-      }
-      if (scrollBox) scrollBox.scrollTop = 0;
-      if (pagerEl) pagerEl.style.display = showAll ? "none" : "flex";
-      if (prevBtn) prevBtn.disabled = activeIdx <= 0;
-      if (nextBtn) nextBtn.disabled = activeIdx >= chapters.length - 1;
-      if (countEl) countEl.textContent = `${activeIdx + 1} / ${chapters.length}`;
-      if (modeBtn) modeBtn.textContent = showAll ? "Chapter View" : "Full Story";
-    }
-
-    if (tabsWrap) {
-      tabsWrap.innerHTML = chapters
-        .map(
-          (ch, i) =>
-            `<button type="button" class="nyt-era-tab${i === 0 ? " is-active" : ""}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-lol-idx="${i}">${ch.tab}</button>`
-        )
-        .join("");
-
-      tabsWrap.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-lol-idx]");
-        if (!btn) return;
-        activeIdx = parseInt(btn.getAttribute("data-lol-idx"), 10) || 0;
-        render();
-      });
-    }
-
-    if (modeBtn) {
-      modeBtn.addEventListener("click", () => {
-        showAll = !showAll;
-        render();
-      });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        if (activeIdx > 0) {
-          activeIdx -= 1;
-          render();
-        }
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        if (activeIdx < chapters.length - 1) {
-          activeIdx += 1;
-          render();
-        }
-      });
-    }
-
-    render();
+    bodyEl.innerHTML = chapters
+      .map((ch) => {
+        const paras = ch.paragraphs.map((p) => `<p>${p}</p>`).join("");
+        const poem = ch.poem ? `<div class="lol-poem">${ch.poem.join("<br />")}</div>` : "";
+        const ending = ch.ending ? `<p class="lol-ending">${ch.ending}</p>` : "";
+        return `
+          <div class="nyt-section-block">
+            <h4 class="nyt-era-heading">${ch.heading}</h4>
+            ${paras}
+            ${poem}
+            ${ending}
+          </div>
+        `;
+      })
+      .join("");
   }
 
   initOriginReels();
