@@ -3386,6 +3386,22 @@ body.is-editing .ai-scope-lens {
   margin-bottom: 0.75rem;
 }
 
+.lol-photo-card {
+  margin: 1.25rem 0 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(24, 22, 18, 0.08);
+  cursor: zoom-in;
+}
+
+.lol-photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 .before-copy--sticky {
   position: sticky;
   top: 5.5rem;
