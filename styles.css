@@ -3378,7 +3378,7 @@ body.is-editing .ai-scope-lens {
 }
 
 .before-stage-card--choice .stage-media {
-  align-self: center;
+  align-self: end;
 }
 
 .before-stage-card--choice .stage-copy {
