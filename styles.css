@@ -3383,7 +3383,7 @@ body.is-editing .ai-scope-lens {
 
 .before-stage-card--choice .play-card,
 .before-stage-card--choice .nyt-card {
-  min-height: 820px;
+  height: 920px;
   display: flex;
   flex-direction: column;
 }
@@ -3395,15 +3395,29 @@ body.is-editing .ai-scope-lens {
 
 .before-stage-card--choice .play-stage {
   flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.before-stage-card--choice .play-stage img {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
 .before-stage-card--choice .nyt-reader-inner {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+}
+
+.before-stage-card--choice .nyt-scroll-box {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
 }
 
 .before-stage-card--choice .nyt-pager {
