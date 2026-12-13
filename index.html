@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=50" />
+  <link rel="stylesheet" href="styles.css?v=51" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -1198,14 +1198,14 @@
         <!-- Card 1: The Choice (Matches After Works .stage-card + Side Living Hourglass) -->
         <article class="stage-card before-stage-card before-stage-card--choice reveal" data-nyt-timeline>
           <div class="stage-copy before-copy--sticky">
-            <span class="stage-tag">May 5, 2022 · Early Storytelling</span>
-            <h3>The Choice</h3>
-            <p>
-              One of my earliest works of storytelling—and where I accidentally built the world for
+            <span class="stage-tag" data-edit-id="before-choice-tag">May 5, 2022 · Early Storytelling</span>
+            <h3 data-edit-id="before-choice-title">The Choice</h3>
+            <p data-edit-id="before-choice-p1">
+              One of my earliest works of storytelling, and where I accidentally built the world for
               <em>Where Winter Whispered</em>, as many of the settings I first conceived here later became its
               foundation.
             </p>
-            <p>
+            <p data-edit-id="before-choice-p2">
               It began as an English school homework assignment to write an ending for the classroom play
               <em>The Choice</em>, but along the way I saw great potential in the story and immersed myself in its
               adaptation to find out what could have really happened, without changing anything that was told in
@@ -1317,14 +1317,14 @@
         <!-- Card 2: 2021 GarageBand Soundtrack (Matches After Works .stage-card) -->
         <article class="stage-card before-stage-card reveal">
           <div class="stage-copy">
-            <span class="stage-tag">2021 · Soundtrack Experiment</span>
-            <h3>Early Soundtrack for Storytelling</h3>
-            <p>
+            <span class="stage-tag" data-edit-id="before-music-tag">2021 · Soundtrack Experiment</span>
+            <h3 data-edit-id="before-music-title">Early Soundtrack for Storytelling</h3>
+            <p data-edit-id="before-music-p1">
               I love soundtracks from movies, because they paint distinctive emotional journeys, and let me relive
               the movies countlessly. When I joined a music club in school, who teaches us how to use GarageBand
               from our iPad to make songs, I decided to make my first soundtrack piece. It was hard, because I
               never learned piano and the only instrument I know how to play is guitar, yet I let it not limit me,
-              and with courage, attempts, my ears, I made this piece.
+              and with courage, attempts, my ears, I learned how to tell stories through music.
             </p>
           </div>
 
@@ -1375,38 +1375,55 @@
           </div>
         </article>
 
-        <div class="future-grid reveal">
-          <div class="future-card">
-            <div>
-              <span class="badge-pill">Coming Next</span>
-              <h3>Early Stories &amp; Writing</h3>
-              <p>
-                Earlier fiction, essays, and storytelling experiments that led up to building the world of
-                <em>Where Winter Whispered</em>.
-              </p>
+        <!-- Card 3: The Line of Life (First Story, Age 13) -->
+        <article class="stage-card before-stage-card before-stage-card--choice reveal" data-lol-reader>
+          <div class="stage-copy before-copy--sticky">
+            <span class="stage-tag" data-edit-id="before-story-tag">Age 13 · First Story</span>
+            <h3 data-edit-id="before-story-title">The Line of Life</h3>
+            <p data-edit-id="before-story-p1">
+              The first story I ever wrote, created as an English school composition at age thirteen while attending
+              seventh grade on Vancouver Island, Canada. I later translated it into Chinese to share with the
+              Montessori school community where I spent my early childhood.
+            </p>
+            <p data-edit-id="before-story-p2">
+              Growing up across Guangzhou, spending a year and a half in Yinchuan in Northwest China at age five,
+              and then traveling with my father for six years across twenty to thirty countries and regions including
+              Antarctica, the Arctic, Africa, the Amazon rainforest, and the Galápagos Islands shaped the quiet
+              perspective behind this story.
+            </p>
+            <div class="lol-article-link-wrap">
+              <a
+                href="https://mp.weixin.qq.com/s/_zyrmKsKg2juw_QRnCDv4g"
+                target="_blank"
+                rel="noopener"
+                class="choice-link-pill"
+              >
+                Original WeChat Article &nearr;
+              </a>
             </div>
           </div>
-          <div class="future-card">
-            <div>
-              <span class="badge-pill">Coming Next</span>
-              <h3>Earlier Projects &amp; Experiments</h3>
-              <p>
-                Creative prototypes, game jam projects, and independent explorations built before the current
-                novel and studio chapter.
-              </p>
+
+          <div class="stage-media">
+            <div class="nyt-card">
+              <div class="nyt-kicker-row">
+                <span class="nyt-kicker">The Line of Life · English Original</span>
+                <div class="nyt-card-controls">
+                  <button type="button" class="nyt-mode-btn" data-lol-mode>Full Story</button>
+                </div>
+              </div>
+
+              <div class="nyt-era-nav" data-lol-tabs role="tablist" aria-label="Story chapters"></div>
+              <div class="nyt-scroll-box">
+                <div class="nyt-article-body lol-story-body" data-lol-body></div>
+              </div>
+              <div class="nyt-pager" data-lol-pager>
+                <button type="button" class="nyt-pager-btn" data-lol-prev>&larr; Previous</button>
+                <span class="nyt-pager-count" data-lol-count>1 / 5</span>
+                <button type="button" class="nyt-pager-btn" data-lol-next>Next &rarr;</button>
+              </div>
             </div>
           </div>
-          <div class="future-card">
-            <div>
-              <span class="badge-pill">Coming Next</span>
-              <h3>Travel &amp; Field Reflections</h3>
-              <p>
-                Observations from 30+ countries across six continents that shaped how I think about history,
-                culture, and worldbuilding.
-              </p>
-            </div>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
   </main>
@@ -1459,6 +1476,7 @@
   </div>
 
   <script src="choice-timeline.js?v=2"></script>
-  <script src="app.js?v=65"></script>
+  <script src="line-of-life.js?v=1"></script>
+  <script src="app.js?v=66"></script>
 </body>
 </html>
