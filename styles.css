@@ -3376,6 +3376,16 @@ body.is-editing .ai-scope-lens {
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
 }
 
+.before-stage-card--reverse {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+}
+
+.lol-top-link-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 0.75rem;
+}
+
 .before-copy--sticky {
   position: sticky;
   top: 5.5rem;
@@ -3518,10 +3528,11 @@ body.is-editing .ai-scope-lens {
 
 .nyt-card .nyt-dateline {
   margin: 0 0 0.95rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.94rem;
   color: var(--ink);
-  font-size: 0.98rem;
-  font-weight: 600;
-  font-style: italic;
 }
 
 .nyt-card .nyt-era-nav {
