@@ -3377,6 +3377,10 @@ body.is-editing .ai-scope-lens {
   align-items: stretch;
 }
 
+.before-stage-card--choice .stage-media {
+  align-self: center;
+}
+
 .before-stage-card--choice .stage-copy {
   display: flex;
   flex-direction: column;
