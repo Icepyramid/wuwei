@@ -3393,13 +3393,13 @@ body.is-editing .ai-scope-lens {
 
 .hg-widget--balanced {
   width: 100%;
-  max-width: 245px;
+  max-width: 300px;
   aspect-ratio: 3 / 4;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   background: #edf2f7;
   border: 1px solid rgba(112, 134, 158, 0.2);
-  box-shadow: 0 12px 30px rgba(48, 66, 88, 0.11);
+  box-shadow: 0 14px 36px rgba(48, 66, 88, 0.11);
 }
 
 .hg-widget--balanced .hg-canvas {
