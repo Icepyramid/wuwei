@@ -552,10 +552,17 @@
     (el) => !el.closest("#atlas-entry") && !el.closest("#reader-body") && !el.closest(".reader-footer") && !el.closest("#ai-reader") && !el.closest("#ai-scope-zoom") && !el.closest(".reel-bar")
   );
 
+  const claimedEditIds = new Set(
+    staticEditableEls.map((el) => el.getAttribute("data-edit-id")).filter(Boolean)
+  );
   const initialDomSnapshots = {};
   staticEditableEls.forEach((el, idx) => {
     // Prefer permanent named data-edit-id so reordering or adding cards never shifts saved user edits
-    const key = el.getAttribute("data-edit-id") || `el-${idx}`;
+    const explicit = el.getAttribute("data-edit-id");
+    let key = explicit || `el-${idx}`;
+    if (!explicit && claimedEditIds.has(key)) {
+      key = `auto-${idx}`;
+    }
     el.setAttribute("data-edit-key", key);
     el.setAttribute("data-editable", "true");
     initialDomSnapshots[key] = el.innerHTML;
@@ -2192,11 +2199,31 @@
       .join("");
   }
 
+  function initHeroWordLinks() {
+    const heroH1 = document.querySelector(".hero h1");
+    if (!heroH1) return;
+    heroH1.addEventListener("click", (e) => {
+      if (isEditing) return;
+      const targetEm = e.target.closest("em");
+      if (!targetEm || !heroH1.contains(targetEm)) return;
+      const ems = Array.from(heroH1.querySelectorAll("em"));
+      const idx = ems.indexOf(targetEm);
+      if (idx === 0) {
+        const www = document.getElementById("winter-whispered");
+        if (www) www.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (idx === 1) {
+        const afterLink = document.querySelector('.nav-links a[data-topic-link="fragile-world"]');
+        if (afterLink) afterLink.click();
+      }
+    });
+  }
+
   initOriginReels();
   initAiMicroscope();
   initDawPlayers();
   initChoiceTimeline();
   initLineOfLife();
+  initHeroWordLinks();
 
   initLivingWatercolor();
   loadInitialContent();
