@@ -218,11 +218,11 @@ button {
 }
 
 .hero h1 {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.45rem;
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 4.7vw, 4rem);
+  font-size: clamp(2.45rem, 4.6vw, 3.9rem);
   font-weight: 500;
-  line-height: 1.09;
+  line-height: 1.24;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
@@ -230,6 +230,104 @@ button {
 .hero h1 em {
   font-style: normal;
   color: var(--accent-terra);
+}
+
+.hero-stamp {
+  position: relative;
+  display: inline-block;
+  padding: 0.02em 0.3em 0.07em;
+  margin: 0 0.06em;
+  border-radius: 3px;
+  line-height: 1.05;
+  vertical-align: baseline;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  transition: transform 280ms ease, box-shadow 280ms ease, background-color 280ms ease, border-color 280ms ease;
+}
+
+.hero-stamp::before,
+.hero-stamp::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border-radius: 4px;
+  transition: inset 280ms ease, opacity 280ms ease;
+}
+
+.hero-stamp:hover {
+  transform: translateY(-1px);
+}
+
+.hero-stamp:hover::before,
+.hero-stamp:hover::after {
+  inset: -5px;
+}
+
+/* Story: warm Venetian terracotta bookplate stamp */
+.hero-stamp--story {
+  color: #a64422;
+  background-color: rgba(196, 94, 58, 0.055);
+  border: 1px solid rgba(166, 68, 34, 0.28);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(166, 68, 34, 0.14),
+    0 2px 10px rgba(166, 68, 34, 0.06);
+}
+
+.hero-stamp--story::before {
+  background:
+    linear-gradient(#a64422, #a64422) top left / 8px 1.5px no-repeat,
+    linear-gradient(#a64422, #a64422) top left / 1.5px 8px no-repeat,
+    linear-gradient(#a64422, #a64422) top right / 8px 1.5px no-repeat,
+    linear-gradient(#a64422, #a64422) top right / 1.5px 8px no-repeat,
+    linear-gradient(#a64422, #a64422) bottom left / 8px 1.5px no-repeat,
+    linear-gradient(#a64422, #a64422) bottom left / 1.5px 8px no-repeat,
+    linear-gradient(#a64422, #a64422) bottom right / 8px 1.5px no-repeat,
+    linear-gradient(#a64422, #a64422) bottom right / 1.5px 8px no-repeat;
+  opacity: 0.72;
+}
+
+.hero-stamp--story:hover {
+  background-color: rgba(196, 94, 58, 0.095);
+  border-color: rgba(166, 68, 34, 0.45);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(166, 68, 34, 0.24),
+    0 6px 18px rgba(166, 68, 34, 0.12);
+}
+
+/* World: misty winter slate-indigo bookplate stamp */
+.hero-stamp--world {
+  color: #244766;
+  background-color: rgba(42, 82, 118, 0.055);
+  border: 1px solid rgba(36, 71, 102, 0.28);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(36, 71, 102, 0.14),
+    0 2px 10px rgba(36, 71, 102, 0.06);
+}
+
+.hero-stamp--world::before {
+  background:
+    linear-gradient(#244766, #244766) top left / 8px 1.5px no-repeat,
+    linear-gradient(#244766, #244766) top left / 1.5px 8px no-repeat,
+    linear-gradient(#244766, #244766) top right / 8px 1.5px no-repeat,
+    linear-gradient(#244766, #244766) top right / 1.5px 8px no-repeat,
+    linear-gradient(#244766, #244766) bottom left / 8px 1.5px no-repeat,
+    linear-gradient(#244766, #244766) bottom left / 1.5px 8px no-repeat,
+    linear-gradient(#244766, #244766) bottom right / 8px 1.5px no-repeat,
+    linear-gradient(#244766, #244766) bottom right / 1.5px 8px no-repeat;
+  opacity: 0.72;
+}
+
+.hero-stamp--world:hover {
+  background-color: rgba(42, 82, 118, 0.095);
+  border-color: rgba(36, 71, 102, 0.45);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(36, 71, 102, 0.24),
+    0 6px 18px rgba(36, 71, 102, 0.12);
 }
 
 .hero-lead {
