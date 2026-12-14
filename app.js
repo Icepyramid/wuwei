@@ -2210,7 +2210,10 @@
       const idx = ems.indexOf(targetEm);
       if (idx === 0) {
         const www = document.getElementById("winter-whispered");
-        if (www) www.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (www) {
+          const top = www.getBoundingClientRect().top + window.scrollY - 108;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
       } else if (idx === 1) {
         const afterLink = document.querySelector('.nav-links a[data-topic-link="fragile-world"]');
         if (afterLink) afterLink.click();
