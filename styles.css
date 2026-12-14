@@ -222,26 +222,28 @@ button {
   font-family: var(--font-serif);
   font-size: clamp(2.45rem, 4.6vw, 3.9rem);
   font-weight: 500;
-  line-height: 1.24;
+  line-height: 1.36;
   letter-spacing: -0.025em;
   color: var(--ink);
+}
+
+.hero h1 > div {
+  margin-top: 0.14em;
 }
 
 .hero h1 em,
 .hero-stamp {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.16em;
-  padding: 0.04em 0.24em 0.09em;
+  display: inline-block;
+  padding: 0.12em 0.24em 0.08em;
   margin: 0 0.05em;
-  border-radius: 9px;
-  line-height: 1.04;
+  border-radius: 8px;
+  line-height: 1;
   vertical-align: baseline;
   font-style: normal;
   font-weight: 500;
   letter-spacing: -0.015em;
-  background: rgba(255, 255, 255, 0.74);
+  background: rgba(255, 255, 255, 0.72);
   transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease, background-color 240ms ease;
 }
 
@@ -250,10 +252,21 @@ button {
 .hero-stamp::before,
 .hero-stamp::after {
   display: inline-block;
-  font-size: 0.42em;
+  font-size: 0.4em;
   line-height: 1;
+  vertical-align: 0.18em;
   opacity: 0.68;
   transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.hero h1 em::before,
+.hero-stamp::before {
+  margin-right: 0.34em;
+}
+
+.hero h1 em::after,
+.hero-stamp::after {
+  margin-left: 0.34em;
 }
 
 .hero h1 em:hover,
