@@ -236,8 +236,47 @@ button {
   font-size: 1.12rem;
   line-height: 1.75;
   color: var(--ink-soft);
-  margin: 0 0 1.8rem;
+  margin: 0;
   max-width: 58ch;
+}
+
+.hero-portrait-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-portrait-placeholder {
+  width: 100%;
+  max-width: 370px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--border-strong);
+  background: rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-portrait-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hero-portrait-slot img {
+  width: 100%;
+  max-width: 370px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
 }
 
 .hero-actions {
@@ -311,6 +350,22 @@ button {
 .hero-showcase {
   display: grid;
   gap: 1.1rem;
+}
+
+.hero-showcase--below {
+  margin-top: 3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.hero-showcase--below .showcase-note {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+  .hero-showcase--below {
+    grid-template-columns: 1fr;
+  }
 }
 
 .showcase-card {
