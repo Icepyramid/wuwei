@@ -546,6 +546,28 @@ button {
   color: var(--winter-frost);
 }
 
+.showcase-card--before {
+  background: linear-gradient(160deg, #f3e8d7 0%, #eadbc5 100%);
+  color: #251d16;
+  border-color: rgba(176, 118, 72, 0.3);
+}
+
+.showcase-card--before:hover {
+  border-color: rgba(176, 118, 72, 0.52);
+}
+
+.showcase-card--before .showcase-kicker {
+  color: #a84d2d;
+}
+
+.showcase-card--before .showcase-desc {
+  color: #56483b;
+}
+
+.showcase-card--before .showcase-arrow {
+  color: #2c2219;
+}
+
 .showcase-thumb {
   width: 112px;
   height: 112px;
