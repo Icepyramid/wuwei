@@ -28,7 +28,7 @@
       title: "The Voice & The Court of Card",
       paragraphs: [
         "Predating the Tent, the Voice began as an imperial religious and administrative order placing Guidances beside local rulers. Once prophecy weakens conventional armies, because surprise, logistics, and secrets can all be queried, the Voice struggles to preserve authority through access, law, and moral framing.",
-        "Meanwhile, the Court of Card adjudicates disputes between buyers and contracted askers who sell their once in a decade opportunity, exposing the impossibility of verifying an unspoken question or a personalized answer.",
+        "Meanwhile, the Court of Card adjudicates disputes between buyers and contracted askers who sell their once-in-a-decade opportunity, exposing the impossibility of verifying an unspoken question or a personalized answer.",
       ],
     },
     lands: {
@@ -41,17 +41,17 @@
     },
     pink: {
       kicker: "Monetary Speculation",
-      title: "Pink & Time Lock Matter",
+      title: "Pink & Time-Lock Matter",
       paragraphs: [
         "When prophecy makes discovering new gold mines, or even alchemical gold, inevitable, gold collapses as a store of value. The Three Fruits (Tomato, Grape, and Strawberry) debate how to build a currency that survives total knowledge of its own origin.",
-        "The answer is Pink: time lock matter engineered to resist alteration until scheduled divisions. Yet even the perfect anti alchemy currency reveals a dark institutional truth. Power does not merely solve crises, it stages the crisis after the solution is ready.",
+        "The answer is Pink: time-lock matter engineered to resist alteration until scheduled divisions. Yet even the perfect anti-alchemy currency reveals a dark institutional truth. Power does not merely solve crises. It stages the crisis after the solution is ready.",
       ],
     },
     colorful: {
       kicker: "Philosophical Counterpoint",
       title: "Colorful Questions",
       paragraphs: [
-        "Against merchants and rulers who weaponize prophecy for leverage, Strawberry dreams of “colorful questions,” spending a once in a decade card on beauty, memory, unseen colors, or tenderness no ordinary science would ever chase.",
+        "Against merchants and rulers who weaponize prophecy for leverage, Strawberry dreams of “colorful questions,” spending a once-in-a-decade card on beauty, memory, unseen colors, or tenderness no ordinary science would ever chase.",
         "Even this ideal refuses easy sentimentality: if authorities encourage citizens to spend their rare opportunities on harmless private beauty, romance itself becomes a political safety valve that leaves power unchallenged.",
       ],
     },
