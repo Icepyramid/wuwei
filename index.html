@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=71" />
+  <link rel="stylesheet" href="styles.css?v=72" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -54,11 +54,24 @@
               </p>
             </div>
 
-            <!-- Portrait Slot -->
-            <div class="hero-portrait-slot" aria-label="Portrait photo placeholder">
-              <div class="hero-portrait-placeholder">
-                <span class="hero-portrait-label">Portrait photo space</span>
-              </div>
+            <!-- Portrait Stack (Profile Pic + Bamboo Grove Intro Photo) -->
+            <div class="hero-portrait-slot" aria-label="Portrait photos of Wu Wei">
+              <figure class="hero-photo-card hero-photo-card--primary">
+                <img
+                  src="assets/wuwei-profile.jpg"
+                  alt="Portrait of Wu Wei outdoors"
+                  data-lightbox-src="assets/wuwei-profile.jpg"
+                  data-lightbox-caption="Wu Wei"
+                />
+              </figure>
+              <figure class="hero-photo-card hero-photo-card--secondary">
+                <img
+                  src="assets/wuwei-bamboo.jpg"
+                  alt="Wu Wei holding a bamboo staff in a sunlit bamboo grove"
+                  data-lightbox-src="assets/wuwei-bamboo.jpg"
+                  data-lightbox-caption="Wu Wei in a bamboo grove"
+                />
+              </figure>
             </div>
           </div>
 
@@ -119,6 +132,14 @@
               <p class="about-meta">
                 Beijing &middot; Chengdu &middot; U.S. &amp; Canada &middot; Baret Scholars Inaugural Cohort (2024–2025)
               </p>
+              <figure class="about-photo">
+                <img
+                  src="assets/wuwei-baker-street.jpg"
+                  alt="Wu Wei at Baker Street station in London"
+                  data-lightbox-src="assets/wuwei-baker-street.jpg"
+                  data-lightbox-caption="Baker Street, London"
+                />
+              </figure>
             </div>
             <div class="about-copy">
               <p data-edit-id="el-22">
@@ -151,13 +172,23 @@
            ==================================================================== -->
       <section id="winter-whispered" class="section section--winter">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Where Winter Whispered</h2>
-          <p class="section-subtitle">
-            The central creative universe behind my work—an ongoing literary speculative novel grown from
-            372 Apple iCloud Notes across eleven research and story folders, tracing how a solitary prophetic
-            white tent atop a snowy mountain quietly reorganizes human psychology, markets, kingdoms, and truth itself.
-          </p>
+        <div class="section-header www-intro-grid reveal">
+          <div class="www-intro-copy">
+            <h2 class="section-title">Where Winter Whispered</h2>
+            <p class="section-subtitle">
+              The central creative universe behind my work—an ongoing literary speculative novel grown from
+              372 Apple iCloud Notes across eleven research and story folders, tracing how a solitary prophetic
+              white tent atop a snowy mountain quietly reorganizes human psychology, markets, kingdoms, and truth itself.
+            </p>
+          </div>
+          <figure class="www-intro-photo">
+            <img
+              src="assets/wuwei-www-lake.jpg"
+              alt="Wu Wei looking out across a misty mountain lake"
+              data-lightbox-src="assets/wuwei-www-lake.jpg"
+              data-lightbox-caption="Where Winter Whispered"
+            />
+          </figure>
         </div>
 
         <!-- Premise + Atmospheric Artwork -->
