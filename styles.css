@@ -384,6 +384,24 @@ button {
   transform: scale(1.02);
 }
 
+.photo-location-label {
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: right;
+}
+
+.photo-location-label--winter {
+  background: var(--winter-surface);
+  color: var(--winter-soft);
+  border-top-color: var(--winter-border);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -692,8 +710,6 @@ button {
   overflow: hidden;
   border: 1px solid var(--winter-border);
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
-  position: sticky;
-  top: 6.5rem;
   cursor: zoom-in;
 }
 
