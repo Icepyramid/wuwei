@@ -135,8 +135,8 @@ button {
 }
 
 .brand-cn {
-  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  font-size: 1.08rem;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.04rem;
   font-weight: 600;
   color: var(--ink);
   letter-spacing: 0.06em;
