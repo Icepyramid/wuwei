@@ -1320,6 +1320,14 @@ button {
   color: var(--winter-soft);
 }
 
+.www-archive-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 3rem;
+}
+
 .www-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1327,11 +1335,57 @@ button {
   margin-bottom: 3rem;
 }
 
+.www-archive-row .www-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0;
+  height: 100%;
+}
+
 .www-stat {
   padding: 1.25rem 1.3rem;
   border-radius: var(--radius-md);
   background: var(--winter-surface);
   border: 1px solid var(--winter-border);
+}
+
+.www-archive-row .www-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 1.55rem;
+}
+
+.www-notes-proof {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--winter-border);
+  background: var(--winter-surface);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  cursor: zoom-in;
+}
+
+.www-notes-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.www-notes-proof:hover img {
+  transform: scale(1.02);
+}
+
+@media (max-width: 780px) {
+  .www-archive-row {
+    grid-template-columns: 1fr;
+  }
+  .www-notes-proof {
+    max-width: 260px;
+    margin: 0 auto;
+  }
 }
 
 .www-stat strong {
