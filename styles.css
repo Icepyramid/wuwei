@@ -2091,6 +2091,12 @@ button {
   background: rgba(255, 255, 255, 0.18);
 }
 
+.editor-dock-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .editor-dock-btn--primary {
   background: var(--accent-terra);
   border-color: var(--accent-terra);

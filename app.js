@@ -657,12 +657,17 @@
 
     const toggleBtn = document.getElementById("editor-toggle-btn");
     const saveBtn = document.getElementById("editor-save-btn");
+    const undoBtn = document.getElementById("editor-undo-btn");
     const resetBtn = document.getElementById("editor-reset-btn");
     const statusEl = document.getElementById("editor-status");
     if (toggleBtn) toggleBtn.textContent = enabled ? "Done" : "Edit Text";
     if (saveBtn) saveBtn.hidden = !enabled;
+    if (undoBtn) undoBtn.hidden = !enabled;
     if (resetBtn) resetBtn.hidden = !enabled;
     if (statusEl) statusEl.textContent = enabled ? "Click any text to edit" : "";
+    if (enabled && typeof window.__wuweiSyncUndo === "function") {
+      window.__wuweiSyncUndo(true);
+    }
   }
 
   // Prevent anchor navigation while clicking inside editable hero cards
@@ -682,6 +687,7 @@
     dock.innerHTML = `
       <span class="editor-dock-status" id="editor-status"></span>
       <button type="button" class="editor-dock-btn editor-dock-btn--save" id="editor-save-btn" hidden>Save Changes</button>
+      <button type="button" class="editor-dock-btn" id="editor-undo-btn" hidden disabled>Undo Last</button>
       <button type="button" class="editor-dock-btn" id="editor-reset-btn" hidden>Reset</button>
       <button type="button" class="editor-dock-btn editor-dock-btn--primary" id="editor-toggle-btn">Edit Text</button>
     `;
@@ -689,8 +695,51 @@
 
     const toggleBtn = document.getElementById("editor-toggle-btn");
     const saveBtn = document.getElementById("editor-save-btn");
+    const undoBtn = document.getElementById("editor-undo-btn");
     const resetBtn = document.getElementById("editor-reset-btn");
     const statusEl = document.getElementById("editor-status");
+
+    const MAX_UNDO_STEPS = 40;
+    const undoStack = [];
+    let lastSavedState = null;
+
+    function updateUndoButtonState(hasPendingInput = false) {
+      if (!undoBtn) return;
+      const canUndo = undoStack.length > 0 || hasPendingInput;
+      undoBtn.disabled = !canUndo;
+    }
+
+    window.__wuweiSyncUndo = (initIfEmpty) => {
+      if (initIfEmpty && lastSavedState === null) {
+        lastSavedState = JSON.stringify(collectOverrides());
+      }
+      updateUndoButtonState(false);
+    };
+
+    function restoreOverridesSnapshot(snapshotJson) {
+      let data = { dom: {}, atlas: {}, excerpts: {} };
+      try {
+        data = JSON.parse(snapshotJson) || data;
+      } catch (_) {}
+
+      staticEditableEls.forEach((el) => {
+        const key = el.getAttribute("data-edit-key");
+        if (key && Object.prototype.hasOwnProperty.call(initialDomSnapshots, key)) {
+          el.innerHTML = initialDomSnapshots[key];
+        }
+      });
+      Object.keys(DEFAULT_ATLAS).forEach((k) => {
+        ATLAS_ENTRIES[k] = JSON.parse(JSON.stringify(DEFAULT_ATLAS[k]));
+      });
+      Object.keys(DEFAULT_EXCERPTS).forEach((k) => {
+        EXCERPTS[k] = JSON.parse(JSON.stringify(DEFAULT_EXCERPTS[k]));
+      });
+
+      applyOverrides(data);
+      renderAtlas(activeAtlasKey);
+      renderExcerpt(activeExcerptKey);
+      if (typeof refreshAiReader === "function") refreshAiReader(false);
+    }
 
     toggleBtn.addEventListener("click", () => {
       if (isEditing) {
@@ -700,10 +749,20 @@
       setEditingMode(!isEditing);
     });
 
-    async function persistOverrides(silent = false) {
+    async function persistOverrides(silent = false, recordHistory = true) {
       const payload = collectOverrides();
+      const currentState = JSON.stringify(payload);
+      if (recordHistory) {
+        if (lastSavedState !== null && currentState !== lastSavedState) {
+          undoStack.push(lastSavedState);
+          if (undoStack.length > MAX_UNDO_STEPS) undoStack.shift();
+        }
+        lastSavedState = currentState;
+      }
+      updateUndoButtonState(false);
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        localStorage.setItem(STORAGE_KEY, currentState);
       } catch (_) {}
 
       if (!silent) statusEl.textContent = "Saving...";
@@ -711,7 +770,7 @@
         const res = await fetch("/api/save-content", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: currentState,
         });
         if (res.ok) {
           statusEl.textContent = silent ? "Auto-saved" : "Saved to website files!";
@@ -728,10 +787,54 @@
     document.addEventListener("input", (e) => {
       if (!isEditing) return;
       if (!e.target || !e.target.closest || !e.target.closest('[data-editable="true"]')) return;
+      if (lastSavedState === null) {
+        lastSavedState = JSON.stringify(collectOverrides());
+      }
+      updateUndoButtonState(true);
       clearTimeout(autoSaveTimer);
       autoSaveTimer = setTimeout(() => {
-        persistOverrides(true);
+        persistOverrides(true, true);
       }, 900);
+    });
+
+    document.addEventListener("focusout", (e) => {
+      if (!isEditing) return;
+      if (!e.target || !e.target.closest || !e.target.closest('[data-editable="true"]')) return;
+      if (e.relatedTarget === undoBtn) return;
+      if (autoSaveTimer) {
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = null;
+        persistOverrides(true, true);
+      }
+    });
+
+    undoBtn.addEventListener("click", async () => {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = null;
+
+      const currentState = JSON.stringify(collectOverrides());
+      let targetState = null;
+
+      if (lastSavedState !== null && currentState !== lastSavedState) {
+        targetState = lastSavedState;
+      } else if (undoStack.length > 0) {
+        targetState = undoStack.pop();
+        lastSavedState = targetState;
+      }
+
+      if (targetState === null) {
+        updateUndoButtonState(false);
+        return;
+      }
+
+      restoreOverridesSnapshot(targetState);
+      updateUndoButtonState(false);
+
+      await persistOverrides(true, false);
+      statusEl.textContent = "Undid last change";
+      setTimeout(() => {
+        if (isEditing) statusEl.textContent = "Click any text to edit";
+      }, 2200);
     });
 
     saveBtn.addEventListener("click", async () => {
