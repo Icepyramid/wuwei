@@ -787,6 +787,17 @@ button {
   color: var(--ink);
 }
 
+.fw-philosophy blockquote > div:last-child,
+.fw-philosophy blockquote cite {
+  display: block;
+  margin-top: 0.75rem;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
