@@ -11,8 +11,8 @@
       kicker: "Core Premise & Epistemic Rule",
       title: "The White Tent on the Bearing",
       paragraphs: [
-        "High above the cloudbound peaks of Cloudsway stands a solitary white tent with no priests, idols, or throne—only a wooden box, a hanging cord, and a warning card: “Ponder before pulling.” A visitor holds a question silently in mind, pulls the cord, and receives an answer that burns to ash after being read.",
-        "Society repeats three rules as fact: one draw per decade, one question per card, and whatever is written comes to pass. Yet the deepest twist is epistemic: the Tent answers inside the boundaries of the asker’s own understanding—leaving room for misinterpretation, puppets, institutional staging, and human hands behind apparent divinity.",
+        "High above the cloudbound peaks of Cloudsway stands a solitary white tent with no priests, idols, or throne. Inside sit only a wooden box, a hanging cord, and a warning card: “Ponder before pulling.” A visitor holds a question silently in mind, pulls the cord, and receives an answer that burns to ash after being read.",
+        "Society repeats three rules as fact: one draw per decade, one question per card, and whatever is written comes to pass. Yet the deepest twist is epistemic: the Tent answers inside the boundaries of the asker’s own understanding, leaving room for misinterpretation, puppets, institutional staging, and human hands behind apparent divinity.",
       ],
     },
     tgs: {
@@ -20,38 +20,38 @@
       title: "True Goods Society (TGS)",
       paragraphs: [
         "Founded by merchants to protect trade routes (“camels from foxes”), the True Goods Society grows into the world’s premier coordinator of specialists, routes, and contracted questions. Its stated horizon is the Ultimate Sight: enough knowledge and abundance to free humanity from involuntary labor.",
-        "Its structural paradox drives much of the novel: perpetual progress demands constant sacrifice, discipline, and deferred happiness—meaning the Society may never allow humanity to actually arrive at the freedom it promises.",
+        "Its structural paradox drives much of the novel: perpetual progress demands constant sacrifice, discipline, and deferred happiness, meaning the Society may never allow humanity to actually arrive at the freedom it promises.",
       ],
     },
     voice: {
       kicker: "Old Authority & Statecraft",
       title: "The Voice & The Court of Card",
       paragraphs: [
-        "Predating the Tent, the Voice began as an imperial religious-administrative order placing Guidances beside local rulers. Once prophecy weakens conventional armies—because surprise, logistics, and secrets can be queried—the Voice struggles to preserve authority through access, law, and moral framing.",
-        "Meanwhile, the Court of Card adjudicates disputes between buyers and contracted askers who sell their once-a-decade opportunity—exposing the impossibility of verifying an unspoken question or a personalized answer.",
+        "Predating the Tent, the Voice began as an imperial religious and administrative order placing Guidances beside local rulers. Once prophecy weakens conventional armies, because surprise, logistics, and secrets can all be queried, the Voice struggles to preserve authority through access, law, and moral framing.",
+        "Meanwhile, the Court of Card adjudicates disputes between buyers and contracted askers who sell their once in a decade opportunity, exposing the impossibility of verifying an unspoken question or a personalized answer.",
       ],
     },
     lands: {
       kicker: "World Geography",
       title: "Fallspray, Silversand & The Table Sea",
       paragraphs: [
-        "Fallspray is a kingdom built around an immense falling-and-ascending water phenomenon where mist rises like clouds—later scarred by the Triple Years Drought. Beyond it lies Silversand, a reflective desert targeted by Hagon and Edal’s atmospheric “path above,” and Autumnpole, famed for purple apples and the Leaf King.",
-        "At the eastern edge stretches the nearly waveless Table Sea, where gravity weakens, air thins, and the horizon refuses ordinary curvature—a laboratory for mathematicians studying eclipses, cosmic rays, and the physics of value.",
+        "Fallspray is a kingdom built around an immense falling and ascending water phenomenon where mist rises like clouds, later scarred by the Triple Years Drought. Beyond it lies Silversand, a reflective desert targeted by Hagon and Edal’s atmospheric “path above,” and Autumnpole, famed for purple apples and the Leaf King.",
+        "At the eastern edge stretches the nearly waveless Table Sea, where gravity weakens, air thins, and the horizon refuses ordinary curvature, forming a laboratory for mathematicians studying eclipses, cosmic rays, and the physics of value.",
       ],
     },
     pink: {
       kicker: "Monetary Speculation",
-      title: "Pink & Time-Lock Matter",
+      title: "Pink & Time Lock Matter",
       paragraphs: [
-        "When prophecy makes discovering new gold mines—or even alchemical gold—inevitable, gold collapses as a store of value. The Three Fruits (Tomato, Grape, and Strawberry) debate how to build a currency that survives total knowledge of its own origin.",
-        "The answer is Pink: time-lock matter engineered to resist alteration until scheduled divisions. Yet even the perfect anti-alchemy currency reveals a dark institutional truth—power doesn’t merely solve crises; it stages the crisis after the solution is ready.",
+        "When prophecy makes discovering new gold mines, or even alchemical gold, inevitable, gold collapses as a store of value. The Three Fruits (Tomato, Grape, and Strawberry) debate how to build a currency that survives total knowledge of its own origin.",
+        "The answer is Pink: time lock matter engineered to resist alteration until scheduled divisions. Yet even the perfect anti alchemy currency reveals a dark institutional truth. Power does not merely solve crises, it stages the crisis after the solution is ready.",
       ],
     },
     colorful: {
       kicker: "Philosophical Counterpoint",
       title: "Colorful Questions",
       paragraphs: [
-        "Against merchants and rulers who weaponize prophecy for leverage, Strawberry dreams of “colorful questions”—spending a once-in-a-decade card on beauty, memory, unseen colors, or tenderness no ordinary science would ever chase.",
+        "Against merchants and rulers who weaponize prophecy for leverage, Strawberry dreams of “colorful questions,” spending a once in a decade card on beauty, memory, unseen colors, or tenderness no ordinary science would ever chase.",
         "Even this ideal refuses easy sentimentality: if authorities encourage citizens to spend their rare opportunities on harmless private beauty, romance itself becomes a political safety valve that leaves power unchallenged.",
       ],
     },
@@ -63,10 +63,10 @@
   const DEFAULT_EXCERPTS = {
     ch3: {
       title: "Chapter Three: Sunken Sun",
-      meta: "Opening passage — English Fable edition",
+      meta: "Opening passage · English Fable edition",
       paragraphs: [
         "Gold did not first lose its value when men discovered a new mine. It lost its value when they learned that a new mine could always be discovered.",
-        "Above the mountains of Cloudsway, where the snow moved sideways and the sun seemed no warmer than a painted coin, there stood a white tent. No one remembered seeing it built. Inside were no idols, no priests, and no throne—only a table, a wooden box, and a cord hanging from the box.",
+        "Above the mountains of Cloudsway, where the snow moved sideways and the sun seemed no warmer than a painted coin, there stood a white tent. No one remembered seeing it built. Inside were no idols, no priests, and no throne, only a table, a wooden box, and a cord hanging from the box.",
         "A visitor entered alone, held a question in mind, and pulled the cord. A card fell from the box with an answer written upon it. The question did not need to be spoken. This made lying difficult to detect and truth almost impossible to prove.",
         "In time, three rules came to be repeated as fact. A person could draw only once in ten years. A card answered only one question. Whatever was written upon it would come to pass. People who pulled too soon received blank cards. Cards that had been read burned of their own accord, and water would not put them out.",
         "The world had acquired one possession that could not be stolen, stored, or inherited. It could only be awaited. From that time onward, questions became money. And money, in return, became the question.",
@@ -75,13 +75,13 @@
     },
     ch1: {
       title: "Chapter One: Where Winter Whispered",
-      meta: "Excerpt — Dan meets the Merchant outside the white Tent",
+      meta: "Excerpt · Dan meets the Merchant outside the white Tent",
       paragraphs: [
         "His name was Dan, son of the Councilor of Fallspray. Wishing to see the world before he died unexpectedly someday, he left home at the age of sixteen and came to Cloudsway, upon the mountains, where a round white tent awaited the few. On a table inside rested a flipped card that read: “Ponder before pulling.”",
         "“What are you asking?” shouted the Merchant standing on the snowy ground before the entrance, holding the carved walking stick of the True Goods Society.",
         "“I want to know when I’ll die so I can plan my life well,” Dan answered. “I’m not afraid of death.”",
         "“Of course,” the Merchant smiled faintly, “but what about dying? Can you live to die? Leave this place. It’s not wise to know how a story ends before it begins.”",
-        "“How would you know? You didn’t ask—”",
+        "“How would you know? You didn’t ask...”",
         "“I did,” the Merchant replied in an unbelievably peaceful voice. “When I was a boy. I asked it, came back, asked the same question, and got the same answer. Then I knew my story had been decided. I was never free, yet I had years ahead. One day before I had enough fear, I would die... at least till today.”",
       ],
     },
