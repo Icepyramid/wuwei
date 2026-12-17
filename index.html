@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=76" />
+  <link rel="stylesheet" href="styles.css?v=77" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -42,7 +42,7 @@
         <div class="container">
           <div class="hero-grid">
             <div>
-              <h1>At the center is a <em class="hero-stamp hero-stamp--story">Story</em> and the <em class="hero-stamp hero-stamp--world">World</em> that grew out of it.</h1>
+              <h1 data-edit-id="el-0">At the center is a <em class="hero-stamp hero-stamp--story">Story</em> and the <em class="hero-stamp hero-stamp--world">World</em> that grew out of it.</h1>
               <p class="hero-lead" data-edit-id="el-1">
                 I’m <strong>Wu Wei</strong>, a speculative fiction writer, game designer, and founder.
                 At the heart of my work is <strong><em>Where Winter Whispered</em></strong>—a living novel and
@@ -75,8 +75,26 @@
             </div>
           </div>
 
-          <!-- Story-Centered Flagship Cards (Moved Below Hero Intro) -->
+          <!-- Three-Part Showcase Row (Before Works, Where Winter Whispered, Fragile World) -->
           <aside class="hero-showcase hero-showcase--below" aria-label="Featured works">
+            <a href="#before-www" class="showcase-card" data-topic-link="before-www">
+              <div class="showcase-thumb">
+                <img
+                  src="assets/before-line-of-life-photo.jpg"
+                  alt="Wu Wei at age thirteen outdoors in front of snowy mountains"
+                  style="object-position: center 25%;"
+                />
+              </div>
+              <div class="showcase-body">
+                <div class="showcase-kicker">Before Works</div>
+                <h2 class="showcase-title">Early Roots</h2>
+                <p class="showcase-desc" data-edit-id="before-card-desc">
+                  The Choice play adaptation, an original 2021 soundtrack, and The Line of Life written at age 13.
+                </p>
+                <span class="showcase-arrow">Explore early works &rarr;</span>
+              </div>
+            </a>
+
             <a href="#winter-whispered" class="showcase-card showcase-card--winter" data-topic-link="home" data-scroll-target="winter-whispered">
               <div class="showcase-thumb">
                 <img
@@ -86,11 +104,11 @@
                   onerror="this.style.display='none'"
                 />
               </div>
-              <div>
-                <div class="showcase-kicker">The novel</div>
+              <div class="showcase-body">
+                <div class="showcase-kicker">The Novel</div>
                 <h2 class="showcase-title">Where Winter Whispered</h2>
                 <p class="showcase-desc">
-                  The core speculative novel and living archive—asking what happens to people and civilization
+                  The core speculative novel and living archive asking what happens to people and civilization
                   when the future becomes scarce currency.
                 </p>
                 <span class="showcase-arrow">Enter the story atlas &rarr;</span>
@@ -104,20 +122,15 @@
                   alt="Fragile World board tiles and colored routes"
                 />
               </div>
-              <div>
-                <div class="showcase-kicker">Game &amp; Studio</div>
+              <div class="showcase-body">
+                <div class="showcase-kicker">After Works</div>
                 <h2 class="showcase-title">Fragile World</h2>
                 <p class="showcase-desc" data-edit-id="el-16">
-                  A zero-luck strategy board game created for the world of <em>Where Winter
-                  Whispered</em>—grown into a registered company and an in-development Godot digital demo.
+                  A strategy board game created for the world of <em>Where Winter
+                  Whispered</em> grown into a registered company and a Godot digital demo.
                 </p>
-                <span class="showcase-arrow">Follow the 3-stage journey &rarr;</span>
+                <span class="showcase-arrow">Follow the journey &rarr;</span>
               </div>
-            </a>
-
-            <a href="#before-www" class="showcase-note" data-topic-link="before-www">
-              <span>Earlier works from <strong>before Where Winter Whispered</strong> will be added next.</span>
-              <span class="badge-pill">Open &rarr;</span>
             </a>
           </aside>
         </div>
@@ -175,7 +188,7 @@
         <div class="section-header www-intro-grid reveal">
           <div class="www-intro-copy">
             <h2 class="section-title">Where Winter Whispered</h2>
-            <p class="section-subtitle">
+            <p class="section-subtitle" data-edit-id="auto-22">
               The central creative universe behind my work—an ongoing literary speculative novel grown from
               372 Apple iCloud Notes across eleven research and story folders, tracing how a solitary prophetic
               white tent atop a snowy mountain quietly reorganizes human psychology, markets, kingdoms, and truth itself.
@@ -403,7 +416,7 @@
 
         <!-- Creative Philosophy Statement -->
         <div class="fw-philosophy reveal">
-          <blockquote>
+          <blockquote data-edit-id="el-60">
             “Try telling stories of different genres in your world, see if you can tell romantic comedy, political
             sarcasm, dark detective stories in your world. What do people go and watch? What do they use to entertain?
             What do they discuss?”
