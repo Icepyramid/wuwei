@@ -562,6 +562,9 @@
     let key = explicit || `el-${idx}`;
     if (!explicit && claimedEditIds.has(key)) {
       key = `auto-${idx}`;
+      if (claimedEditIds.has(key)) {
+        key = `auto-slot-${idx}`;
+      }
     }
     el.setAttribute("data-edit-key", key);
     el.setAttribute("data-editable", "true");
