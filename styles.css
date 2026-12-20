@@ -902,6 +902,15 @@ button {
   height: 100%;
 }
 
+.stage-side-stack .media-pair {
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.stage-side-stack .media-frame--wide img {
+  aspect-ratio: 16 / 9;
+}
+
 .download-card--nested {
   margin-top: auto;
   padding: 1.45rem 1.55rem;
