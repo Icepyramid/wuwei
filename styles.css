@@ -1456,6 +1456,14 @@ button {
   gap: 1.5rem;
 }
 
+.www-premise-note,
+.www-premise-note div {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--winter-soft);
+}
+
 .www-quote {
   margin: 0;
   font-family: var(--font-serif);
