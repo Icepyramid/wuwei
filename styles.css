@@ -764,6 +764,14 @@ button {
   cursor: zoom-in;
 }
 
+.www-intro-photo--below-copy {
+  margin-top: 2rem;
+}
+
+.winter-panel--spine {
+  margin-top: 3rem;
+}
+
 .www-intro-photo img {
   display: block;
   width: 100%;
