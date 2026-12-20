@@ -735,6 +735,9 @@
     const MAX_UNDO_STEPS = 40;
     const undoStack = [];
     let lastSavedState = null;
+    const touchedDomKeys = new Set();
+    const touchedAtlasKeys = new Set();
+    const touchedExcerptKeys = new Set();
 
     function updateUndoButtonState(hasPendingInput = false) {
       if (!undoBtn) return;
@@ -782,7 +785,7 @@
       setEditingMode(!isEditing);
     });
 
-    async function persistOverrides(silent = false, recordHistory = true) {
+    async function persistOverrides(silent = false, recordHistory = true, forceFull = false) {
       const payload = collectOverrides();
       const currentState = JSON.stringify(payload);
       if (recordHistory) {
@@ -798,14 +801,41 @@
         localStorage.setItem(STORAGE_KEY, currentState);
       } catch (_) {}
 
+      let bodyToSend;
+      if (forceFull) {
+        bodyToSend = JSON.stringify({ mode: "replace", ...payload });
+      } else {
+        const deltaDom = {};
+        touchedDomKeys.forEach((k) => {
+          deltaDom[k] = Object.prototype.hasOwnProperty.call(payload.dom, k) ? payload.dom[k] : null;
+        });
+        const deltaAtlas = {};
+        touchedAtlasKeys.forEach((k) => {
+          deltaAtlas[k] = Object.prototype.hasOwnProperty.call(payload.atlas, k) ? payload.atlas[k] : null;
+        });
+        const deltaExcerpts = {};
+        touchedExcerptKeys.forEach((k) => {
+          deltaExcerpts[k] = Object.prototype.hasOwnProperty.call(payload.excerpts, k) ? payload.excerpts[k] : null;
+        });
+        bodyToSend = JSON.stringify({
+          mode: "merge",
+          dom: deltaDom,
+          atlas: deltaAtlas,
+          excerpts: deltaExcerpts,
+        });
+      }
+
       if (!silent) statusEl.textContent = "Saving...";
       try {
         const res = await fetch("/api/save-content", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: currentState,
+          body: bodyToSend,
         });
         if (res.ok) {
+          touchedDomKeys.clear();
+          touchedAtlasKeys.clear();
+          touchedExcerptKeys.clear();
           statusEl.textContent = silent ? "Auto-saved" : "Saved to website files!";
           setTimeout(() => {
             if (isEditing) statusEl.textContent = "Click any text to edit";
@@ -819,14 +849,23 @@
     let autoSaveTimer = null;
     document.addEventListener("input", (e) => {
       if (!isEditing) return;
-      if (!e.target || !e.target.closest || !e.target.closest('[data-editable="true"]')) return;
+      const editable = e.target && e.target.closest ? e.target.closest('[data-editable="true"]') : null;
+      if (!editable) return;
+      const key = editable.getAttribute("data-edit-key");
+      if (key) {
+        touchedDomKeys.add(key);
+      } else if (editable.closest("#atlas-entry")) {
+        touchedAtlasKeys.add(activeAtlasKey);
+      } else if (editable.closest("#reader-body")) {
+        touchedExcerptKeys.add(activeExcerptKey);
+      }
       if (lastSavedState === null) {
         lastSavedState = JSON.stringify(collectOverrides());
       }
       updateUndoButtonState(true);
       clearTimeout(autoSaveTimer);
       autoSaveTimer = setTimeout(() => {
-        persistOverrides(true, true);
+        persistOverrides(true, true, false);
       }, 900);
     });
 
@@ -837,7 +876,7 @@
       if (autoSaveTimer) {
         clearTimeout(autoSaveTimer);
         autoSaveTimer = null;
-        persistOverrides(true, true);
+        persistOverrides(true, true, false);
       }
     });
 
@@ -860,10 +899,25 @@
         return;
       }
 
+      // Mark any keys that differ between current and target as touched so merge updates only them
+      try {
+        const curObj = JSON.parse(currentState);
+        const tgtObj = JSON.parse(targetState);
+        new Set([...Object.keys(curObj.dom || {}), ...Object.keys(tgtObj.dom || {})]).forEach((k) => {
+          if ((curObj.dom || {})[k] !== (tgtObj.dom || {})[k]) touchedDomKeys.add(k);
+        });
+        new Set([...Object.keys(curObj.atlas || {}), ...Object.keys(tgtObj.atlas || {})]).forEach((k) => {
+          if (JSON.stringify((curObj.atlas || {})[k]) !== JSON.stringify((tgtObj.atlas || {})[k])) touchedAtlasKeys.add(k);
+        });
+        new Set([...Object.keys(curObj.excerpts || {}), ...Object.keys(tgtObj.excerpts || {})]).forEach((k) => {
+          if (JSON.stringify((curObj.excerpts || {})[k]) !== JSON.stringify((tgtObj.excerpts || {})[k])) touchedExcerptKeys.add(k);
+        });
+      } catch (_) {}
+
       restoreOverridesSnapshot(targetState);
       updateUndoButtonState(false);
 
-      await persistOverrides(true, false);
+      await persistOverrides(true, false, false);
       statusEl.textContent = "Undid last change";
       setTimeout(() => {
         if (isEditing) statusEl.textContent = "Click any text to edit";
@@ -896,7 +950,7 @@
         await fetch("/api/save-content", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ dom: {}, atlas: {}, excerpts: {} }),
+          body: JSON.stringify({ mode: "reset", dom: {}, atlas: {}, excerpts: {} }),
         });
       } catch (_) {}
       window.location.reload();
