@@ -772,6 +772,21 @@ button {
   margin-top: 3rem;
 }
 
+.inline-photo-trigger {
+  color: #eaf2fb;
+  text-decoration: underline;
+  text-decoration-color: var(--winter-frost);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.inline-photo-trigger:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
 .www-intro-photo img {
   display: block;
   width: 100%;
@@ -1316,6 +1331,37 @@ button {
   gap: 2.25rem;
   align-items: stretch;
   margin-bottom: 3rem;
+}
+
+.www-hero--premise-only {
+  grid-template-columns: 1fr;
+}
+
+.www-spine-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2rem;
+  align-items: stretch;
+  margin-top: 3rem;
+}
+
+.www-spine-grid .winter-panel--spine {
+  margin-top: 0;
+}
+
+.www-spine-grid .www-art-card {
+  height: 100%;
+  min-height: 440px;
+}
+
+@media (max-width: 900px) {
+  .www-spine-grid {
+    grid-template-columns: 1fr;
+  }
+  .www-spine-grid .www-art-card {
+    min-height: 320px;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .www-art-card {

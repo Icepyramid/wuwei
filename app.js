@@ -430,13 +430,13 @@
     });
   });
 
-  document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
-    el.addEventListener("click", () => {
-      if (isEditing) return;
-      const src = el.getAttribute("data-lightbox-src");
-      const caption = el.getAttribute("data-lightbox-caption") || "";
-      if (src) openLightbox(src, caption);
-    });
+  document.addEventListener("click", (e) => {
+    if (isEditing) return;
+    const el = e.target && e.target.closest ? e.target.closest("[data-lightbox-src]") : null;
+    if (!el) return;
+    const src = el.getAttribute("data-lightbox-src");
+    const caption = el.getAttribute("data-lightbox-caption") || "";
+    if (src) openLightbox(src, caption);
   });
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
