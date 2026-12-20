@@ -1355,15 +1355,15 @@ button {
 }
 
 .www-spine-grid--closing {
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 2.25rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2.75rem;
   align-items: start;
 }
 
 .www-spine-grid--closing .www-art-card--compact {
   height: auto;
   min-height: 0;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
 }
 
 .www-spine-grid--closing .www-art-card--compact img {
@@ -1373,11 +1373,10 @@ button {
 }
 
 .www-closing-note {
-  padding: 1.75rem 2rem;
-  border-radius: var(--radius-lg);
-  background: var(--winter-surface);
-  border: 1px solid var(--winter-border);
-  min-height: 300px;
+  padding: 0.25rem 0;
+  background: transparent;
+  border: 0;
+  min-height: 0;
 }
 
 .www-closing-title {
@@ -1391,8 +1390,8 @@ button {
 .www-closing-body,
 .www-closing-body div {
   margin: 0;
-  font-size: 1.04rem;
-  line-height: 1.78;
+  font-size: 1.05rem;
+  line-height: 1.75;
   color: var(--winter-soft);
 }
 
@@ -1400,6 +1399,7 @@ button {
   .www-spine-grid,
   .www-spine-grid--closing {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
   .www-spine-grid .www-art-card {
     min-height: 320px;
@@ -1407,8 +1407,8 @@ button {
   }
   .www-spine-grid--closing .www-art-card--compact {
     min-height: 0;
-    max-width: 300px;
-    aspect-ratio: 1 / 1;
+    max-width: none;
+    aspect-ratio: 4 / 3;
   }
 }
 
