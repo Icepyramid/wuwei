@@ -1452,8 +1452,8 @@ button {
   border: 1px solid var(--winter-border);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.4rem;
+  justify-content: flex-start;
+  gap: 1.5rem;
 }
 
 .www-quote {
