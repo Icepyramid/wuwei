@@ -2508,7 +2508,7 @@ body.is-editing .reader-card [data-editable="true"]:focus {
 }
 
 .easter-egg-trailer {
-  margin-top: 1.5rem;
+  margin-top: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
