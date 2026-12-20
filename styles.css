@@ -1692,15 +1692,22 @@ button {
   font-style: italic;
 }
 
-.reader-prose p {
-  margin: 0 0 1.1rem;
+.reader-prose,
+.reader-prose p,
+.reader-prose div {
   font-family: var(--font-serif);
   font-size: 1.13rem;
   line-height: 1.82;
   color: #25282e;
 }
 
-.reader-prose p:last-child {
+.reader-prose p,
+.reader-prose div {
+  margin: 0 0 1.1rem;
+}
+
+.reader-prose p:last-child,
+.reader-prose div:last-child {
   margin-bottom: 0;
 }
 

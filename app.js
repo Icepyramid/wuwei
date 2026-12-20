@@ -120,7 +120,7 @@
     if (titleEl) EXCERPTS[activeExcerptKey].title = titleEl.textContent.trim();
     if (metaEl) EXCERPTS[activeExcerptKey].meta = metaEl.textContent.trim();
     if (proseEl) {
-      const blocks = Array.from(proseEl.querySelectorAll("p, h4.reader-subheading"))
+      const blocks = Array.from(proseEl.querySelectorAll("p, div, h4.reader-subheading"))
         .map((el) => {
           if (el.matches("h4.reader-subheading")) {
             const t = el.textContent.trim();
