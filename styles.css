@@ -1354,13 +1354,61 @@ button {
   min-height: 440px;
 }
 
+.www-spine-grid--closing {
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.www-spine-grid--closing .www-art-card--compact {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.www-spine-grid--closing .www-art-card--compact img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.www-closing-note {
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--winter-surface);
+  border: 1px solid var(--winter-border);
+  min-height: 300px;
+}
+
+.www-closing-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--winter-ink);
+}
+
+.www-closing-body,
+.www-closing-body div {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.78;
+  color: var(--winter-soft);
+}
+
 @media (max-width: 900px) {
-  .www-spine-grid {
+  .www-spine-grid,
+  .www-spine-grid--closing {
     grid-template-columns: 1fr;
   }
   .www-spine-grid .www-art-card {
     min-height: 320px;
     aspect-ratio: 4 / 3;
+  }
+  .www-spine-grid--closing .www-art-card--compact {
+    min-height: 0;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
   }
 }
 
