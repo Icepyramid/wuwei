@@ -592,6 +592,17 @@
     initialDomSnapshots[key] = el.innerHTML;
   });
 
+  function ensureInlinePhotoTriggers() {
+    const wwwIntro = document.querySelector('[data-edit-key="auto-22"]');
+    if (!wwwIntro || wwwIntro.querySelector('.inline-photo-trigger')) return;
+    if (/academic research class/i.test(wwwIntro.innerHTML)) {
+      wwwIntro.innerHTML = wwwIntro.innerHTML.replace(
+        /(academic research class)/i,
+        '<span class="inline-photo-trigger" data-lightbox-src="assets/wuwei-www-research-class.jpg" data-lightbox-caption="Academic Research Class · Into Creative Writing">$1</span>'
+      );
+    }
+  }
+
   function applyOverrides(data) {
     if (!data || typeof data !== "object") return;
     if (data.dom && typeof data.dom === "object") {
@@ -602,6 +613,7 @@
         }
       });
     }
+    ensureInlinePhotoTriggers();
     if (data.atlas && typeof data.atlas === "object") {
       Object.keys(data.atlas).forEach((k) => {
         if (ATLAS_ENTRIES[k]) ATLAS_ENTRIES[k] = data.atlas[k];
