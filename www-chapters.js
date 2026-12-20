@@ -72,7 +72,7 @@ window.WWW_EXCERPTS = {
   },
   "ch2": {
     "title": "Chapter Two: Garden Path",
-    "meta": "Full chapter + Behind the Fairytale",
+    "meta": "Full chapter",
     "paragraphs": [
       "Once there was a little boy, who was asked by his father to determine the date of his death. He would succeed his father’s legacy if he could live long enough to make sure he could find an heir for the estate, or else if any of his brothers seemed to have a more reliable chance to settle the matter, they would get it.  He didn’t disappoint his father. He asked that question 40 years ago in the tent, after pulling the string which tied to a wooden box, a card fell out, and told him he would die 40 years later, on this day.",
       "Everyone cheered. His father’s legacy would pass on to him. Though some thought otherwise. One time he poured his tea to his dog, and the little companion died that afternoon. Or another time, as he was having a conversation with his father, a rock flew through breaking the window almost hitting his head.",
@@ -92,7 +92,7 @@ window.WWW_EXCERPTS = {
       "20 years left to achieve the alchemy of water, the Merchant stood on the Bearing, his last brother had died. Three deaths differ on each’s account, unanimously consistent on the dates they got. There were four in total, now there was only one remaining.",
       "The solution lay in the clouds, his best friend suggested, as he too pulled the string. The Merchant looked at his friend’s card, and he understood the new idea.",
       "[[CARD]]Fallspray.[[/CARD]]",
-      "“Ask the right question before the question was asked.” commented his friend as they left the mountain.",
+      "“Ask the right question before the question was asked,” commented his friend as they left the mountain.",
       "A decade ago, when his father was still alive, the little Merchant would be asked to recite all kingdoms’ specialization in goods. This was the fundamental requirement for any merchant. There were many specialized goods in Fallspray, such as fruits and flowers, but the ones related to the key location of their interest, were limited to a small amount. Because else from these goods, there was also a geographical phenomenon which could not be found elsewhere.",
       "Clouds above the ground, in respect to their past lives of a thousand meters fall. Gas ascended as liquid rushed in the opposite direction. One century later, they would understand there were no clouds, only small droplets and ice crystals that flew upwards and stayed in the air. Whiteness was men’s mistake.",
       "Three goods were associated with this particular famous cliff during the process where liquid came out inside the hollow caves to the melting waves below. From a cave to an ocean, there was water, but as importers of kingdoms, they knew what else was in that cave and the waves below. Silver and salt.",
@@ -147,8 +147,14 @@ window.WWW_EXCERPTS = {
       "The Fisherman remembered a day in his life, when all the thunders and clouds darkened the ocean. And all of a sudden, clouds started to shatter, and five minutes later, there was nothing but a blue impartial sky. The storm was reformed the next day, and poured into the waves. Everything seemed natural to everyone else, only the Fisherman kept waiting for more proofs, to justify it wasn’t simply a dream. The sudden storm-breaking never occurred again, instead gradually there was lesser storms in the kingdom. And for three years the people got used to this dry-becoming weather.",
       "Rain season lasted for two months, there was no rain. Many hated this silly peaceful sky, and some weren’t. The traders were happy, and the Veins demanded more Pink for each delivery. A kingdom that was specialized in fruits and flowers, transformed itself into ink-less font-printing, an area which other kingdoms were better at specializing. Until one day, as many smiled and the traders didn’t, because the Guidance made a journey to Silversand that resulted in a contract with a cloud maker.",
       "As the balloon disappeared into the ever-blue sky, the king asked the Guidance how had Silversand become. The latter remained silent. Instead, looking at the sky, reaching his palm.",
-      "“There’s wind now.”",
-      "__SUBHEADING__:Behind the Fairytale: Garden Path",
+      "“There’s wind now.”"
+    ]
+  },
+  "ch2_behind": {
+    "title": "Behind the Fairytale: Garden Path",
+    "meta": "Notes behind Chapter Two",
+    "paragraphs": [
+      "0. In case it was not clearly mentioned so far, a person can only ask one question at the tent per decade.",
       "1. The young merchant and his friend went to Fallspray. After months of experimenting, consulting and collaborating with chemical scholars, paying volunteers to get more cards from the Bearing, discovered how to make cloud seeds. The most common cloud seeding method is Silver iodide, which in the most simple and symbolic way to explain, is silver + salt. Another natural way to create cloud is through water. In the story, it was assumed that all these three ingredients were components of a cloud seed.",
       "2. They tested the cloud seeds on the Bearing, because of its geographic advantage: high altitude was logically easier for clouds to be formed, also the fact the Bearing was from time to time entirely surrounded by clouds, provided them the opportunity to observe possible reactions which cloud seeds may have on existing clouds. They discovered two scenarios, which were simplified and idealized in the story’s assumptions: 1. Cloud seeds can form clouds when placed in high altitude of atmosphere. 2. Cloud seeds can stimulate existing clouds to transform into rainfalls. In reality, cloud seeding could only perform the second scenario.",
       "3. For both scenarios, it requires a medium to carry the cloud seeds (in the story they were referred to as the “ingredients”) into high atmospheres, to either create clouds from an open sky, or enter passing clouds and turn them into rainfalls. For this purpose, they invented a type of mini hot air balloon based of weather balloons the scholars were using at that time.",
