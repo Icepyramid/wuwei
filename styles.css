@@ -4038,6 +4038,11 @@ body * {
   font-style: normal !important;
 }
 
+/* Prophetic words written on the Tent's card stay slanted in italic serif */
+body .reader-prose .card-voice {
+  font-style: italic !important;
+}
+
 .nyt-scroll-box::-webkit-scrollbar {
   width: 6px;
 }

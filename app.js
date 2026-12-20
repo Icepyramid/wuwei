@@ -122,9 +122,19 @@
     if (proseEl) {
       const blocks = Array.from(proseEl.querySelectorAll("p, h4.reader-subheading"))
         .map((el) => {
-          const t = el.textContent.trim();
-          if (!t) return "";
-          return el.matches("h4.reader-subheading") ? `__SUBHEADING__:${t}` : t;
+          if (el.matches("h4.reader-subheading")) {
+            const t = el.textContent.trim();
+            return t ? `__SUBHEADING__:${t}` : "";
+          }
+          let out = "";
+          el.childNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.classList && node.classList.contains("card-voice")) {
+              out += `[[CARD]]${node.textContent}[[/CARD]]`;
+            } else {
+              out += node.textContent || "";
+            }
+          });
+          return out.trim();
         })
         .filter(Boolean);
       if (blocks.length) {
@@ -218,7 +228,21 @@
         proseEl.appendChild(h4);
       } else {
         const p = document.createElement("p");
-        p.textContent = text;
+        if (text.includes("[[CARD]]")) {
+          const parts = text.split(/(\[\[CARD\]\][\s\S]*?\[\[\/CARD\]\])/g);
+          parts.forEach((part) => {
+            if (part.startsWith("[[CARD]]") && part.endsWith("[[/CARD]]")) {
+              const em = document.createElement("em");
+              em.className = "card-voice";
+              em.textContent = part.slice(8, -9);
+              p.appendChild(em);
+            } else if (part) {
+              p.appendChild(document.createTextNode(part));
+            }
+          });
+        } else {
+          p.textContent = text;
+        }
         proseEl.appendChild(p);
       }
     });
