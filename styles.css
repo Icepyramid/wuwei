@@ -1704,6 +1704,16 @@ button {
   margin-bottom: 0;
 }
 
+.reader-prose .reader-subheading {
+  margin: 2.6rem 0 1.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(26, 28, 32, 0.14);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #15171b;
+}
+
 .reader-footer {
   padding: 1rem 1.75rem;
   border-top: 1px solid rgba(26, 28, 32, 0.09);

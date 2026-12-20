@@ -58,32 +58,18 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. Story Excerpt Reader Data
+     2. Story Excerpt Reader Data (loaded from www-chapters.js)
      ------------------------------------------------------------------------ */
-  const DEFAULT_EXCERPTS = {
-    ch3: {
-      title: "Chapter Three: Sunken Sun",
-      meta: "Opening passage · English Fable edition",
-      paragraphs: [
-        "Gold did not first lose its value when men discovered a new mine. It lost its value when they learned that a new mine could always be discovered.",
-        "Above the mountains of Cloudsway, where the snow moved sideways and the sun seemed no warmer than a painted coin, there stood a white tent. No one remembered seeing it built. Inside were no idols, no priests, and no throne, only a table, a wooden box, and a cord hanging from the box.",
-        "A visitor entered alone, held a question in mind, and pulled the cord. A card fell from the box with an answer written upon it. The question did not need to be spoken. This made lying difficult to detect and truth almost impossible to prove.",
-        "In time, three rules came to be repeated as fact. A person could draw only once in ten years. A card answered only one question. Whatever was written upon it would come to pass. People who pulled too soon received blank cards. Cards that had been read burned of their own accord, and water would not put them out.",
-        "The world had acquired one possession that could not be stolen, stored, or inherited. It could only be awaited. From that time onward, questions became money. And money, in return, became the question.",
-        "The True Goods Society summoned three men to solve the problem. They were called Tomato, Grape, and Strawberry. Later histories named them the Three Fruits, as though they had ripened on the same branch and were destined to sit at the same table. In truth, they trusted one another only slightly more than they trusted the gold.",
-      ],
-    },
+  const DEFAULT_EXCERPTS = window.WWW_EXCERPTS || {
     ch1: {
       title: "Chapter One: Where Winter Whispered",
-      meta: "Excerpt · Dan meets the Merchant outside the white Tent",
-      paragraphs: [
-        "His name was Dan, son of the Councilor of Fallspray. Wishing to see the world before he died unexpectedly someday, he left home at the age of sixteen and came to Cloudsway, upon the mountains, where a round white tent awaited the few. On a table inside rested a flipped card that read: “Ponder before pulling.”",
-        "“What are you asking?” shouted the Merchant standing on the snowy ground before the entrance, holding the carved walking stick of the True Goods Society.",
-        "“I want to know when I’ll die so I can plan my life well,” Dan answered. “I’m not afraid of death.”",
-        "“Of course,” the Merchant smiled faintly, “but what about dying? Can you live to die? Leave this place. It’s not wise to know how a story ends before it begins.”",
-        "“How would you know? You didn’t ask...”",
-        "“I did,” the Merchant replied in an unbelievably peaceful voice. “When I was a boy. I asked it, came back, asked the same question, and got the same answer. Then I knew my story had been decided. I was never free, yet I had years ahead. One day before I had enough fear, I would die... at least till today.”",
-      ],
+      meta: "Full chapter",
+      paragraphs: [],
+    },
+    ch2: {
+      title: "Chapter Two: Garden Path",
+      meta: "Full chapter + Behind the Fairytale",
+      paragraphs: [],
     },
   };
 
@@ -91,7 +77,7 @@
   const EXCERPTS = JSON.parse(JSON.stringify(DEFAULT_EXCERPTS));
 
   let activeAtlasKey = "tent";
-  let activeExcerptKey = "ch3";
+  let activeExcerptKey = "ch1";
   let isEditing = false;
 
   const atlasTabs = document.querySelectorAll("[data-atlas]");
@@ -134,11 +120,15 @@
     if (titleEl) EXCERPTS[activeExcerptKey].title = titleEl.textContent.trim();
     if (metaEl) EXCERPTS[activeExcerptKey].meta = metaEl.textContent.trim();
     if (proseEl) {
-      const paras = Array.from(proseEl.querySelectorAll("p"))
-        .map((p) => p.textContent.trim())
+      const blocks = Array.from(proseEl.querySelectorAll("p, h4.reader-subheading"))
+        .map((el) => {
+          const t = el.textContent.trim();
+          if (!t) return "";
+          return el.matches("h4.reader-subheading") ? `__SUBHEADING__:${t}` : t;
+        })
         .filter(Boolean);
-      if (paras.length) {
-        EXCERPTS[activeExcerptKey].paragraphs = paras;
+      if (blocks.length) {
+        EXCERPTS[activeExcerptKey].paragraphs = blocks;
       } else {
         const rawLines = proseEl.innerText
           .split(/\n+/)
@@ -221,9 +211,16 @@
     titleEl.textContent = data.title;
     metaEl.textContent = data.meta;
     data.paragraphs.forEach((text) => {
-      const p = document.createElement("p");
-      p.textContent = text;
-      proseEl.appendChild(p);
+      if (text.startsWith("__SUBHEADING__:")) {
+        const h4 = document.createElement("h4");
+        h4.className = "reader-subheading";
+        h4.textContent = text.slice("__SUBHEADING__:".length).trim();
+        proseEl.appendChild(h4);
+      } else {
+        const p = document.createElement("p");
+        p.textContent = text;
+        proseEl.appendChild(p);
+      }
     });
     applyEditableFlag(titleEl, isEditing);
     applyEditableFlag(metaEl, isEditing);
