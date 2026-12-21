@@ -664,6 +664,30 @@
         const localRaw = localStorage.getItem(STORAGE_KEY);
         if (localRaw) loaded = JSON.parse(localRaw);
       } catch (_) {}
+    } else {
+      // Recover any Training Its AI edits saved in localStorage that missed server merge
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) {
+          const localData = JSON.parse(localRaw);
+          const recoveredDom = {};
+          if (localData && localData.dom) {
+            Object.keys(localData.dom).forEach((k) => {
+              if (/^perm-(9[4-9]|10[0-9]|110)$/.test(k) && !Object.prototype.hasOwnProperty.call(loaded.dom || {}, k)) {
+                loaded.dom[k] = localData.dom[k];
+                recoveredDom[k] = localData.dom[k];
+              }
+            });
+          }
+          if (Object.keys(recoveredDom).length > 0 && isLocalEnv) {
+            fetch("/api/save-content", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ mode: "merge", dom: recoveredDom }),
+            }).catch(() => {});
+          }
+        }
+      } catch (_) {}
     }
     if (loaded) applyOverrides(loaded);
     renderAtlas(activeAtlasKey);
