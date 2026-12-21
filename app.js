@@ -751,6 +751,9 @@
       }
       updateUndoButtonState(false);
     };
+    window.__wuweiMarkDomKey = (k) => {
+      if (k) touchedDomKeys.add(k);
+    };
 
     function restoreOverridesSnapshot(snapshotJson) {
       let data = { dom: {}, atlas: {}, excerpts: {} };
@@ -1324,8 +1327,14 @@
       const rP = reader.querySelector("p");
       const cH4 = card.querySelector("h4");
       const cP = card.querySelector("p");
-      if (rH4 && cH4) cH4.innerHTML = rH4.innerHTML;
-      if (rP && cP) cP.innerHTML = rP.innerHTML;
+      if (rH4 && cH4) {
+        cH4.innerHTML = rH4.innerHTML;
+        if (window.__wuweiMarkDomKey) window.__wuweiMarkDomKey(cH4.getAttribute("data-edit-key"));
+      }
+      if (rP && cP) {
+        cP.innerHTML = rP.innerHTML;
+        if (window.__wuweiMarkDomKey) window.__wuweiMarkDomKey(cP.getAttribute("data-edit-key"));
+      }
       syncClone();
     }
 
