@@ -790,7 +790,7 @@ button {
 .inline-info-trigger {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(26, 28, 32, 0.42);
+  text-decoration-color: var(--ink);
   text-underline-offset: 4px;
   text-decoration-thickness: 1.25px;
   cursor: pointer;
@@ -798,8 +798,8 @@ button {
 }
 
 .inline-info-trigger:hover {
-  color: #000000;
-  text-decoration-color: var(--ink);
+  color: var(--accent-blue);
+  text-decoration-color: var(--accent-blue);
 }
 
 .info-modal {
