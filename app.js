@@ -430,8 +430,35 @@
     });
   });
 
+  const infoModal = document.getElementById("info-modal");
+  const infoModalClose = document.getElementById("info-modal-close");
+
+  function openInfoModal() {
+    if (!infoModal) return;
+    infoModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeInfoModal() {
+    if (!infoModal || infoModal.hidden) return;
+    infoModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  if (infoModalClose) infoModalClose.addEventListener("click", closeInfoModal);
+  if (infoModal) {
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModal();
+    });
+  }
+
   document.addEventListener("click", (e) => {
     if (isEditing) return;
+    const infoEl = e.target && e.target.closest ? e.target.closest("[data-info-modal]") : null;
+    if (infoEl) {
+      openInfoModal();
+      return;
+    }
     const el = e.target && e.target.closest ? e.target.closest("[data-lightbox-src]") : null;
     if (!el) return;
     const src = el.getAttribute("data-lightbox-src");
@@ -446,6 +473,10 @@
     });
   }
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && infoModal && !infoModal.hidden) {
+      closeInfoModal();
+      return;
+    }
     if (!lightbox || !lightbox.classList.contains("is-open")) return;
     if (e.key === "Escape") {
       closeLightbox();
@@ -594,11 +625,17 @@
 
   function ensureInlinePhotoTriggers() {
     const wwwIntro = document.querySelector('[data-edit-key="auto-22"]');
-    if (!wwwIntro || wwwIntro.querySelector('.inline-photo-trigger')) return;
-    if (/academic research class/i.test(wwwIntro.innerHTML)) {
+    if (wwwIntro && !wwwIntro.querySelector('.inline-photo-trigger') && /academic research class/i.test(wwwIntro.innerHTML)) {
       wwwIntro.innerHTML = wwwIntro.innerHTML.replace(
         /(academic research class)/i,
         '<span class="inline-photo-trigger" data-lightbox-src="assets/wuwei-www-research-class.jpg" data-lightbox-caption="Academic Research Class · Into Creative Writing">$1</span>'
+      );
+    }
+    const fwStudio = document.querySelector('[data-edit-key="el-124"]');
+    if (fwStudio && !fwStudio.querySelector('.inline-info-trigger') && /Chengdu New Flying Technology Group/i.test(fwStudio.innerHTML)) {
+      fwStudio.innerHTML = fwStudio.innerHTML.replace(
+        /(Chengdu New Flying Technology Group\s*\(成都新飞翔科技集团有限公司\)|Chengdu New Flying Technology Group)/i,
+        '<span class="inline-info-trigger" data-info-modal="new-flying">$1</span>'
       );
     }
   }
