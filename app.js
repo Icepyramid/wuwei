@@ -346,54 +346,23 @@
     if (typeof lbOnPageChange === "function") lbOnPageChange(lbActiveDoc, lbDocPage);
   }
 
-  function fitLightboxPhoto() {
-    if (!lightbox || !lightboxImg) return;
-    if (lbActiveDoc || !lightbox.classList.contains("is-open")) {
-      lightboxImg.style.width = "";
-      lightboxImg.style.height = "";
-      return;
-    }
-    const natW = lightboxImg.naturalWidth;
-    const natH = lightboxImg.naturalHeight;
-    if (!natW || !natH) return;
-    const maxW = Math.min(1120, window.innerWidth * 0.9);
-    const maxH = window.innerHeight * 0.78;
-    const scale = Math.min(maxW / natW, maxH / natH, 1.15);
-    lightboxImg.style.width = `${Math.round(natW * scale)}px`;
-    lightboxImg.style.height = `${Math.round(natH * scale)}px`;
-  }
-
-  if (lightboxImg) {
-    lightboxImg.addEventListener("load", fitLightboxPhoto);
-  }
-  window.addEventListener("resize", fitLightboxPhoto);
-
   function openLightbox(src, caption) {
     if (!lightbox || !lightboxImg || !lightboxCaption) return;
     lbActiveDoc = null;
     lightbox.classList.remove("is-doc-mode");
     LB_SIZES.forEach((s) => lightbox.classList.remove(`is-size-${s}`));
     if (lightboxToolbar) lightboxToolbar.setAttribute("hidden", "");
-    lightboxImg.style.width = "";
-    lightboxImg.style.height = "";
     lightboxImg.src = src;
     lightboxImg.alt = caption || "Expanded project visual";
     lightboxCaption.textContent = caption || "";
     lightbox.classList.add("is-open");
     document.body.style.overflow = "hidden";
-    if (lightboxImg.complete && lightboxImg.naturalWidth) {
-      fitLightboxPhoto();
-    }
   }
 
   function openDocLightbox(docKey, startPage = 1) {
     if (!lightbox || !DOC_SPECS[docKey]) return;
     lbActiveDoc = docKey;
     lbDocPage = startPage;
-    if (lightboxImg) {
-      lightboxImg.style.width = "";
-      lightboxImg.style.height = "";
-    }
     lightbox.classList.add("is-doc-mode");
     if (lightboxToolbar) lightboxToolbar.removeAttribute("hidden");
     applyLightboxSize();
@@ -406,10 +375,6 @@
     if (!lightbox) return;
     lightbox.classList.remove("is-open", "is-doc-mode");
     if (lightboxToolbar) lightboxToolbar.setAttribute("hidden", "");
-    if (lightboxImg) {
-      lightboxImg.style.width = "";
-      lightboxImg.style.height = "";
-    }
     lbActiveDoc = null;
     document.body.style.overflow = "";
   }
@@ -663,7 +628,7 @@
     if (wwwIntro && !wwwIntro.querySelector('.inline-photo-trigger') && /academic research class/i.test(wwwIntro.innerHTML)) {
       wwwIntro.innerHTML = wwwIntro.innerHTML.replace(
         /(academic research class)/i,
-        '<span class="inline-photo-trigger" data-lightbox-src="assets/wuwei-www-research-class.jpg?v=2" data-lightbox-caption="Academic Research Class · Into Creative Writing">$1</span>'
+        '<span class="inline-photo-trigger" data-lightbox-src="assets/wuwei-www-research-class.jpg" data-lightbox-caption="Academic Research Class · Into Creative Writing">$1</span>'
       );
     }
     const fwStudio = document.querySelector('[data-edit-key="el-124"]');
