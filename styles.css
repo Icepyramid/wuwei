@@ -221,9 +221,9 @@ button {
 .hero h1 {
   margin: 0 0 1.45rem;
   font-family: var(--font-serif);
-  font-size: clamp(2.45rem, 4.6vw, 3.9rem);
+  font-size: clamp(2.15rem, 4.0vw, 3.7rem);
   font-weight: 500;
-  line-height: 1.36;
+  line-height: 1.38;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
