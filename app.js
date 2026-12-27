@@ -431,32 +431,45 @@
   });
 
   const infoModal = document.getElementById("info-modal");
+  const baretModal = document.getElementById("baret-modal");
   const infoModalClose = document.getElementById("info-modal-close");
+  const allInfoModals = [infoModal, baretModal].filter(Boolean);
 
-  function openInfoModal() {
-    if (!infoModal) return;
-    infoModal.hidden = false;
+  function openInfoModal(modalKey) {
+    const target = modalKey === "baret-scholars" ? baretModal : infoModal;
+    if (!target) return;
+    allInfoModals.forEach((m) => {
+      if (m !== target) m.hidden = true;
+    });
+    target.hidden = false;
     document.body.style.overflow = "hidden";
   }
 
   function closeInfoModal() {
-    if (!infoModal || infoModal.hidden) return;
-    infoModal.hidden = true;
-    document.body.style.overflow = "";
+    let anyOpen = false;
+    allInfoModals.forEach((m) => {
+      if (!m.hidden) {
+        m.hidden = true;
+        anyOpen = true;
+      }
+    });
+    if (anyOpen) document.body.style.overflow = "";
   }
 
   if (infoModalClose) infoModalClose.addEventListener("click", closeInfoModal);
-  if (infoModal) {
-    infoModal.addEventListener("click", (e) => {
-      if (e.target === infoModal) closeInfoModal();
+  allInfoModals.forEach((m) => {
+    m.addEventListener("click", (e) => {
+      if (e.target === m || (e.target && e.target.closest && e.target.closest("[data-info-modal-close]"))) {
+        closeInfoModal();
+      }
     });
-  }
+  });
 
   document.addEventListener("click", (e) => {
     if (isEditing) return;
     const infoEl = e.target && e.target.closest ? e.target.closest("[data-info-modal]") : null;
     if (infoEl) {
-      openInfoModal();
+      openInfoModal(infoEl.getAttribute("data-info-modal"));
       return;
     }
     const el = e.target && e.target.closest ? e.target.closest("[data-lightbox-src]") : null;
@@ -636,6 +649,13 @@
       fwStudio.innerHTML = fwStudio.innerHTML.replace(
         /(Chengdu New Flying Technology Group\s*\(成都新飞翔科技集团有限公司\)|Chengdu New Flying Technology Group)/i,
         '<span class="inline-info-trigger" data-info-modal="new-flying">$1</span>'
+      );
+    }
+    const aboutBaret = document.querySelector('[data-edit-key="el-17"]');
+    if (aboutBaret && !aboutBaret.querySelector('.inline-info-trigger') && /Baret Scholars/i.test(aboutBaret.innerHTML)) {
+      aboutBaret.innerHTML = aboutBaret.innerHTML.replace(
+        /(Baret Scholars)/i,
+        '<span class="inline-info-trigger" data-info-modal="baret-scholars">$1</span>'
       );
     }
   }
