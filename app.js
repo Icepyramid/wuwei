@@ -358,7 +358,7 @@
     if (!natW || !natH) return;
     const maxW = Math.min(1120, window.innerWidth * 0.9);
     const maxH = window.innerHeight * 0.78;
-    const scale = Math.min(maxW / natW, maxH / natH);
+    const scale = Math.min(maxW / natW, maxH / natH, 1.15);
     lightboxImg.style.width = `${Math.round(natW * scale)}px`;
     lightboxImg.style.height = `${Math.round(natH * scale)}px`;
   }
@@ -663,7 +663,7 @@
     if (wwwIntro && !wwwIntro.querySelector('.inline-photo-trigger') && /academic research class/i.test(wwwIntro.innerHTML)) {
       wwwIntro.innerHTML = wwwIntro.innerHTML.replace(
         /(academic research class)/i,
-        '<span class="inline-photo-trigger" data-lightbox-src="assets/wuwei-www-research-class.jpg" data-lightbox-caption="Academic Research Class · Into Creative Writing">$1</span>'
+        '<span class="inline-photo-trigger" data-lightbox-src="assets/wuwei-www-research-class.jpg?v=2" data-lightbox-caption="Academic Research Class · Into Creative Writing">$1</span>'
       );
     }
     const fwStudio = document.querySelector('[data-edit-key="el-124"]');
