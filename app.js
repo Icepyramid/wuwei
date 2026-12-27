@@ -611,6 +611,7 @@
     ".media-caption-float",
     ".btn",
     ".footer-note",
+    ".info-modal [data-edit-id]",
   ].join(", ");
 
   const staticEditableEls = Array.from(document.querySelectorAll(EDITABLE_SELECTOR)).filter(
